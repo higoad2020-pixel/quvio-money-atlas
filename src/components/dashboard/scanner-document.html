@@ -1742,20 +1742,14 @@
       animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Subtle dark charcoal scrollbars */
+    /* Hide scrollbars without disabling wheel, touch or keyboard scrolling. */
+    * {
+      scrollbar-width: none;
+    }
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #050505;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #262626;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3a3a3a;
+      display: none;
+      width: 0;
+      height: 0;
     }
   </style>
 <style>
