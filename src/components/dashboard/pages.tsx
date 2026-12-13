@@ -109,6 +109,7 @@ export function WithdrawPage() {
             <h2>Withdrawal details</h2>
           </div>
           <form
+            id="withdraw-form"
             onSubmit={(e) => {
               e.preventDefault();
               if (valid) {
@@ -176,9 +177,7 @@ export function WithdrawPage() {
                 </strong>
               </div>
             </div>
-            <Button type="submit" className="w-full" disabled={!valid}>
-              Review withdrawal <ArrowUpRight size={16} />
-            </Button>
+            <button type="submit" className="sr-only" tabIndex={-1} aria-hidden="true" />
           </form>
           {reviewed && (
             <Notice>
@@ -217,6 +216,14 @@ export function WithdrawPage() {
               <strong className="withdraw-summary-address">{address.trim()}</strong>
             </div>
           </Panel>
+          <Button
+            type="submit"
+            form="withdraw-form"
+            className="withdraw-submit w-full"
+            disabled={!valid}
+          >
+            Review withdrawal <ArrowUpRight size={16} />
+          </Button>
         </div>
       </div>
       <Panel className="mt-6">

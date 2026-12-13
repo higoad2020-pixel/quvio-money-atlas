@@ -1343,6 +1343,9 @@ td {
   font-size: 19px;
   font-weight: 600;
 }
+.withdraw-submit {
+  margin-top: 14px;
+}
 .withdraw-summary > div {
   display: flex;
   justify-content: space-between;
@@ -4286,6 +4289,9 @@ th {
   }
   .withdraw-balance > .withdraw-summary {
     order: 1;
+  }
+  .withdraw-balance > .withdraw-submit {
+    order: 2;
   }
   .investment-side-panels {
     display: contents;
