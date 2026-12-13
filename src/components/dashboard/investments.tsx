@@ -110,8 +110,8 @@ export function InvestmentsPage() {
   return (
     <div className="investments-page">
       <PageHeading
-        title="Investments"
-        description="Choose your horizon. Invest with perspective."
+        title="Activate Bot"
+        description="Select investment term, enter the amount and Activate your AI-managed Arbitrage trading bot."
       />
       <div className="investment-workspace">
         <Panel className="investment-builder">
@@ -121,7 +121,6 @@ export function InvestmentsPage() {
               <h2>A plan for your capital.</h2>
               <p>Explore an investment term and amount before you commit.</p>
             </div>
-            <span className="small-demo">DEMO PREVIEW</span>
           </div>
           <div className="investment-term-heading">
             <h3><label htmlFor="investment-days">Investment term</label></h3>

@@ -3925,9 +3925,6 @@ th {
   font-size: 11px;
   line-height: 1.8;
 }
-.investment-builder-heading .small-demo {
-  flex-shrink: 0;
-}
 .investment-term-heading {
   display: flex;
   justify-content: space-between;
