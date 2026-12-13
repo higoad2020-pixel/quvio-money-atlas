@@ -328,3 +328,20 @@ export function filterTeamMembers(level: TeamLevel, query: string) {
 export const referralSponsor = { name: "Lucas Bennett", code: "2PTCAT6B" };
 export const referralCode = "RDCU5EXI";
 export const referralLink = `https://sreltor.cc/register?ref=${referralCode}`;
+
+// Illustrative referral commission tiers only. Never use these as production referral records.
+export type ReferralLevel = {
+  level: number;
+  rate: string;
+  source: string;
+  members: number;
+  earned: number;
+};
+
+export const referralLevels: ReferralLevel[] = [
+  { level: 1, rate: "4–7%", source: "Direct invitations", members: 0, earned: 0 },
+  { level: 2, rate: "1.5%", source: "Team bonus", members: 0, earned: 0 },
+  { level: 3, rate: "1.5%", source: "Team bonus", members: 0, earned: 0 },
+  { level: 4, rate: "1.5%", source: "Team bonus", members: 0, earned: 0 },
+  { level: 5, rate: "0.5%", source: "Team bonus", members: 0, earned: 0 },
+];

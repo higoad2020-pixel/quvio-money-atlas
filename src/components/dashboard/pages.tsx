@@ -39,7 +39,11 @@ import {
   withdrawalQuote,
 } from "@/data/demo";
 import { TeamMembersPanel } from "@/components/dashboard/team-members";
-import { ReferralLinkCard, ReferralSponsorCard } from "@/components/dashboard/referral-link";
+import {
+  ReferralLevelCards,
+  ReferralLinkCard,
+  ReferralSponsorCard,
+} from "@/components/dashboard/referral-link";
 import {
   Panel,
   PageHeading,
@@ -448,6 +452,7 @@ export function ReferralsPage() {
       </div>
       <ReferralSponsorCard />
       <ReferralLinkCard />
+      <ReferralLevelCards />
       <Panel className="mt-6">
         <TeamMembersPanel />
       </Panel>
