@@ -4224,15 +4224,6 @@ th {
   font-size: 11px;
   line-height: 1.7;
 }
-.investment-activation-dialog .notice {
-  margin-bottom: 0;
-}
-.investment-activation-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 4px;
-}
 @media (max-width: 1177px) {
   .investment-workspace {
     grid-template-columns: minmax(0, 1fr);

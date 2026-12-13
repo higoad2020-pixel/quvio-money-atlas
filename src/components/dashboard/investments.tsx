@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
+import { Panel, PageHeading, Button, EmptyState } from "./shared";
 import {
   canActivateInvestmentPreview,
   demoPortfolio,
@@ -42,7 +41,6 @@ export function InvestmentsPage() {
   const tab = search.tab === "completed" ? "completed" : "active";
   const [amount, setAmount] = useState("");
   const [startDate, setStartDate] = useState<Date | null>(null);
-  const [activationOpen, setActivationOpen] = useState(false);
   const [activationError, setActivationError] = useState("");
   const [activeBot, setActiveBot] = useState<{ amount: number; term: string } | null>(null);
   useEffect(() => setStartDate(new Date()), []);
@@ -84,18 +82,11 @@ export function InvestmentsPage() {
       return;
     }
     setActivationError("");
-    setActivationOpen(true);
-  }
-
-  function confirmActivation() {
-    if (!preview || !canActivate) return;
-    setActiveBot({ amount: preview.principal, term });
-    setActivationOpen(false);
+    if (preview) setActiveBot({ amount: preview.principal, term });
   }
 
   function resetActivation() {
     setActiveBot(null);
-    setActivationOpen(false);
     setActivationError("");
   }
 
@@ -277,47 +268,6 @@ export function InvestmentsPage() {
           description="Your real positions will appear here once a provider is connected."
         />
       </Panel>
-      <Dialog open={activationOpen} onOpenChange={setActivationOpen}>
-        <DialogContent className="investment-activation-dialog">
-          <DialogTitle>Review demo bot activation</DialogTitle>
-          <DialogDescription>
-            Activation starts a session-only paper preview of this plan. It does not start a real
-            trading bot.
-          </DialogDescription>
-          <div className="detail-list">
-            <div>
-              <span>Selected plan</span>
-              <strong>{term} days</strong>
-            </div>
-            <div>
-              <span>Paper principal</span>
-              <strong>{preview?.valid ? money(preview.principal) : "—"}</strong>
-            </div>
-            <div>
-              <span>Daily display rate</span>
-              <strong>{rateLabel}</strong>
-            </div>
-            <div>
-              <span>Estimated total profit</span>
-              <strong>{preview?.valid ? money(preview.totalProfit) : "—"}</strong>
-            </div>
-            <div>
-              <span>Plan end date</span>
-              <strong>{planEndDate}</strong>
-            </div>
-          </div>
-          <Notice>
-            Confirming only shows the paper-bot status while you stay on this page. No exchange is
-            connected, no orders are placed, no funds move, and estimated profits are not earnings.
-          </Notice>
-          <div className="investment-activation-actions">
-            <Button variant="outline" onClick={() => setActivationOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={confirmActivation}>Activate demo bot</Button>
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
