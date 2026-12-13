@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Copy, CreditCard, QrCode, WalletCards } from "lucide-react";
+import { ArrowRight, Copy, CreditCard, QrCode } from "lucide-react";
 import { demoPortfolio, depositMethods, isDepositAmountValid, money } from "@/data/demo";
-import { PaymentMethodCards } from "./payment-methods";
+import { Panel } from "./shared";
+import { MethodIcon, PaymentMethodCards } from "./payment-methods";
 
 export function DepositPage() {
   const [amount, setAmount] = useState("100");
@@ -32,12 +33,14 @@ export function DepositPage() {
           <h1>Fund your account</h1>
           <p>Choose an amount and payment system.</p>
         </div>
-        <div className="deposit-balance-pill">
-          <WalletCards size={14} />
-          <span>
-            Available demo balance: <strong>{money(demoPortfolio.available)}</strong>
-          </span>
-        </div>
+        <Panel className="balance-panel deposit-balance-panel">
+          <p className="balance-method-label">
+            <MethodIcon symbol={selected.symbol} tone={selected.tone} />
+            Available demo balance
+          </p>
+          <strong className="financial">{money(demoPortfolio.available)}</strong>
+          <span className="small-demo">NOT REAL FUNDS</span>
+        </Panel>
       </div>
 
       <div className="deposit-entry-layout">
