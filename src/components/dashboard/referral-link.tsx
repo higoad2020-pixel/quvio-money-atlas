@@ -13,7 +13,6 @@ export function ReferralSponsorCard() {
         <span>Your sponsor</span>
         <strong>{referralSponsor.name}</strong>
       </div>
-      <span className="referral-sponsor-code">{referralSponsor.code}</span>
     </Panel>
   );
 }
