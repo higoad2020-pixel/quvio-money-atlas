@@ -1808,11 +1808,6 @@ body { zoom: 1.15; }
         </div>
       </div>
 
-      <!-- Table Footer Disclaimer -->
-      <div class="px-5 py-3 border-t border-[#1f1f1f] bg-black/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-neutral-500">
-        <span id="footerFeeNote">100% Real Bid/Ask: 0.20% round-trip fee + 0.02% slip buffer (zero fake quotes)</span>
-        <span id="apiSourceNote">Connecting to public exchange APIs...</span>
-      </div>
     </main>
   </div>
 
@@ -2195,8 +2190,6 @@ body { zoom: 1.15; }
         const paperEmptyStateEl = document.getElementById('paperEmptyState');
         const paperSummaryBadgeEl = document.getElementById('paperSummaryBadge');
 
-        const footerFeeNoteEl = document.getElementById('footerFeeNote');
-        const apiSourceNoteEl = document.getElementById('apiSourceNote');
 
         const routeModal = document.getElementById('routeModal');
         const copyConfirmMsg = document.getElementById('copyConfirmMsg');
@@ -2614,9 +2607,6 @@ body { zoom: 1.15; }
             );
           }
 
-          if (footerFeeNoteEl) {
-            footerFeeNoteEl.textContent = `100% Real Bid/Ask: ${(feePerLegPct * 2).toFixed(2)}% round-trip fee + ${slipBufferPct.toFixed(2)}% slip buffer (zero fake quotes)`;
-          }
           if (watchlistCountEl) {
             watchlistCountEl.textContent = `(${watchlist.size})`;
           }
@@ -2651,14 +2641,14 @@ body { zoom: 1.15; }
             const onlineVenues = ALL_VENUES.filter((v) => VENUE_META[v].online);
 
             if (onlineVenues.length >= 2) {
-              apiSourceNoteEl.textContent = `${PROXY_BASE_URL ? 'Edge Proxy → ' : 'Live APIs: '}${onlineVenues.map((v) => (v === 'DexPools' ? 'DexScreener' : v)).join(', ')}`;
+
               networkErrorBanner.classList.add('hidden');
             } else if (onlineVenues.length === 1) {
-              apiSourceNoteEl.textContent = `Only ${onlineVenues[0]} responded — need ≥2 venues for cross-exchange spreads`;
+
               networkErrorText.textContent = `Only ${onlineVenues[0]} responded from this browser. At least 2 live exchanges are needed to compute cross-exchange arbitrage (zero fake data is generated).`;
               networkErrorBanner.classList.remove('hidden');
             } else {
-              apiSourceNoteEl.textContent = 'External exchange APIs unreachable from this network/sandbox';
+
               networkErrorText.textContent = 'No public exchange APIs could be reached from this browser/sandbox. Open directly in a browser with internet access to stream 100% live exchange quotes.';
               networkErrorBanner.classList.remove('hidden');
             }
