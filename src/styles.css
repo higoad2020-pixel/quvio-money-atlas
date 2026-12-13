@@ -1167,11 +1167,14 @@ td {
   border: 0;
   background: transparent;
 }
-.withdraw-amount-input {
+.withdraw-amount-input,
+.investment-days-input input {
   appearance: textfield;
 }
 .withdraw-amount-input::-webkit-inner-spin-button,
-.withdraw-amount-input::-webkit-outer-spin-button {
+.withdraw-amount-input::-webkit-outer-spin-button,
+.investment-days-input input::-webkit-inner-spin-button,
+.investment-days-input input::-webkit-outer-spin-button {
   appearance: none;
   margin: 0;
 }

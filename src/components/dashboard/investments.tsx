@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { ArrowUpRight, CheckCircle2, Info, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
 import {
@@ -201,7 +201,6 @@ export function InvestmentsPage() {
               <div className="investment-estimate" key={label}>
                 <div>
                   <span>{label}</span>
-                  <Info size={13} aria-hidden="true" />
                 </div>
                 <strong>{value}</strong>
                 <small>{hint}</small>
