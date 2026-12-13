@@ -3288,9 +3288,14 @@ th {
 .deposit-form-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   margin-top: 18px;
+}
+.deposit-form-actions > .deposit-primary-button {
+  width: min(100%, 360px);
+  min-height: 46px;
+  font-size: 12px;
 }
 .deposit-back-button,
 .deposit-primary-button {
@@ -3388,8 +3393,22 @@ th {
 }
 .deposit-payment-overview {
   display: grid;
-  grid-template-columns: 125px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 15px;
+}
+.deposit-status-card > .deposit-qr-placeholder {
+  margin: 16px 0 12px;
+}
+.deposit-status-card > .deposit-address-card {
+  margin: 0 0 16px;
+  text-align: left;
+}
+.deposit-status-card > .deposit-address-card > div {
+  align-items: flex-start;
+  flex-direction: column;
+}
+.deposit-status-card > .deposit-address-card strong {
+  overflow-wrap: anywhere;
 }
 .deposit-qr-placeholder {
   min-height: 148px;
@@ -3693,7 +3712,7 @@ th {
     grid-template-columns: minmax(0, 1.8fr) minmax(220px, 0.8fr);
   }
   .deposit-payment-overview {
-    grid-template-columns: 105px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
   .deposit-instruction-grid {
     grid-template-columns: 1fr;
@@ -3716,9 +3735,9 @@ th {
   .deposit-payment-window {
     align-self: center;
   }
-  .deposit-status-orbit {
-    grid-row: 3 / 6;
-    margin: 10px auto;
+  .deposit-status-card > .deposit-qr-placeholder,
+  .deposit-status-card > .deposit-address-card {
+    grid-column: 1 / -1;
   }
   .deposit-status-card > h2 {
     align-self: end;

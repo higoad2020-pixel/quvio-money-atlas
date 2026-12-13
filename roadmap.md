@@ -82,3 +82,9 @@
 - [x] Verify selection, refreshed links, demo activation validation, and phone layout.
 - [x] Calculate custom-duration rates across 8–32 days and verify profit previews and demo activation.
 - [x] Apply the confirmed even 2.50%–4.00% rate formula to custom durations and all preset cards, replacing prior rates.
+
+# Deposit Continue and wallet details
+
+- [x] Remove Deposit Back buttons, center and widen Continue, and place QR and wallet details on the right after Continue.
+- [x] Verify the Deposit flow on desktop and phones.
+- [ ] Supply real deposit addresses and QR codes. Blocked: verified receiving addresses or a named payment provider are required.

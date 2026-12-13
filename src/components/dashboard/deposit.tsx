@@ -1,8 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Clock3,
@@ -58,13 +56,6 @@ export function DepositPage() {
           <div className="deposit-details-layout">
             <div className="deposit-details-main">
               <div className="deposit-payment-overview">
-                <div className="deposit-qr-placeholder">
-                  <span>
-                    <QrCode size={62} strokeWidth={1.35} />
-                  </span>
-                  <strong>QR unavailable</strong>
-                  <small>No wallet connected</small>
-                </div>
                 <div className="deposit-payment-fields">
                   <div className="deposit-summary-grid">
                     <div className="deposit-summary-card mint">
@@ -76,15 +67,6 @@ export function DepositPage() {
                       <span>DEPOSIT AMOUNT</span>
                       <strong>{money(Number(amount))}</strong>
                       <small>USD preview amount</small>
-                    </div>
-                  </div>
-                  <div className="deposit-address-card">
-                    <span>WALLET ADDRESS</span>
-                    <div>
-                      <strong>No address generated in this demo</strong>
-                      <button type="button" disabled aria-label="Copy deposit address">
-                        <Copy size={14} /> Copy
-                      </button>
                     </div>
                   </div>
                   <div className="deposit-warning" role="note">
@@ -125,13 +107,6 @@ export function DepositPage() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                className="deposit-back-button"
-                onClick={() => setDetailsOpen(false)}
-              >
-                <ArrowLeft size={15} /> Back
-              </button>
             </div>
 
             <aside className="deposit-status-card">
@@ -141,10 +116,22 @@ export function DepositPage() {
               <div className="deposit-payment-window">
                 <Clock3 size={14} /> No live payment window
               </div>
-              <div className="deposit-status-orbit" aria-hidden="true">
-                <span />
-                <ShieldCheck size={34} />
-              </div>
+                <div className="deposit-qr-placeholder">
+                  <span>
+                    <QrCode size={62} strokeWidth={1.35} />
+                  </span>
+                  <strong>QR unavailable</strong>
+                  <small>No wallet connected</small>
+                </div>
+                  <div className="deposit-address-card">
+                    <span>WALLET ADDRESS</span>
+                    <div>
+                      <strong>No address generated in this demo</strong>
+                      <button type="button" disabled aria-label="Copy deposit address">
+                        <Copy size={14} /> Copy
+                      </button>
+                    </div>
+                  </div>
               <h2>Wallet connection required</h2>
               <p>
                 A deposit address and payment status appear here only after a provider is connected.
@@ -241,9 +228,6 @@ export function DepositPage() {
         </section>
 
         <div className="deposit-form-actions">
-          <Link to="/" className="deposit-back-button">
-            <ArrowLeft size={15} /> Back
-          </Link>
           <button type="submit" className="deposit-primary-button">
             Continue <ArrowRight size={16} />
           </button>
