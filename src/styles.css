@@ -4113,6 +4113,17 @@ th {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 977.5px) {
+  .withdraw-balance {
+    order: -1;
+  }
+  .investment-side-panels {
+    display: contents;
+  }
+  .investment-side-panels > .balance-panel {
+    order: -1;
+  }
+}
 @media (max-width: 736px) {
   .investment-builder {
     padding: 20px 16px;

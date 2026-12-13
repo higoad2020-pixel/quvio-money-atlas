@@ -188,7 +188,7 @@ export function WithdrawPage() {
             </Notice>
           )}
         </Panel>
-        <div>
+        <div className="withdraw-balance">
           <Panel className="balance-panel">
             <p className="balance-method-label">
               <MethodIcon symbol={selected.symbol} tone={selected.tone} />
