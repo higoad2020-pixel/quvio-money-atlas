@@ -24,3 +24,8 @@
 
 - [x] Make both Scanner views readable and usable on narrow phone screens.
 - [x] Verify mobile controls, live result cards, popup overlays and desktop layout.
+
+# Scanner cut-off content
+
+- [x] Correct scaled mobile breakpoints and wrapping in both Scanner documents.
+- [x] Verify full result visibility and page scrolling in touch-enabled browsers.

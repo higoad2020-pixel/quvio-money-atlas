@@ -47,4 +47,4 @@ use the editor.
 - Size L2 book dialogs to their full content and include their height in source-checked iframe resize messages, so only the surrounding page scrolls; keep webhook dialogs within the host viewport.
 - Display Scanner dialogs above visible page content with a translucent backdrop and the chosen opaque panel color, so opening a popup never hides or replaces the surrounding dashboard.
 
-- Apply narrow-screen Scanner overrides inside both isolated documents, accounting for global content scaling, so cards, controls and full-content dialogs fit phone widths without changing market calculations.
+- Apply narrow-screen Scanner overrides inside both isolated documents, with scale-adjusted breakpoints and a host-requested height measurement, so cards, controls and full-content dialogs fit phone widths without changing market calculations.

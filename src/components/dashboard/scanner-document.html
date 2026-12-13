@@ -259,19 +259,19 @@
   }
   .container {
     width: 100%;
-    @media (width >= 40rem) {
+    @media (width >= 46rem) {
       max-width: 40rem;
     }
-    @media (width >= 48rem) {
+    @media (width >= 55.2rem) {
       max-width: 48rem;
     }
-    @media (width >= 64rem) {
+    @media (width >= 73.6rem) {
       max-width: 64rem;
     }
-    @media (width >= 80rem) {
+    @media (width >= 92rem) {
       max-width: 80rem;
     }
-    @media (width >= 96rem) {
+    @media (width >= 110.4rem) {
       max-width: 96rem;
     }
   }
@@ -1209,7 +1209,7 @@
     --tw-outline-style: none;
     outline-style: none;
   }
-  @media (width >= 40rem) {
+  @media (width >= 46rem) {
     .sm\:flex {
       display: flex;
     }
@@ -1259,7 +1259,7 @@
       font-size: 11px;
     }
   }
-  @media (width >= 48rem) {
+  @media (width >= 55.2rem) {
     .md\:col-span-2 {
       grid-column: span 2 / span 2;
     }
@@ -1276,7 +1276,7 @@
       text-align: right;
     }
   }
-  @media (width >= 64rem) {
+  @media (width >= 73.6rem) {
     .lg\:col-span-2 {
       grid-column: span 2 / span 2;
     }
@@ -1318,7 +1318,7 @@
       text-align: left;
     }
   }
-  @media (width >= 80rem) {
+  @media (width >= 92rem) {
     .xl\:flex-row {
       flex-direction: row;
     }
@@ -1810,7 +1810,7 @@ html, body { background-color: #0a0a0a; min-height: 0; }
 
   <style>
     /* The embedded viewport includes the dashboard's 15% content scaling. */
-    @media (max-width: 640px) {
+    @media (max-width: 736px) {
       body > .w-full, #controlsBar, main, header, nav { min-width: 0; max-width: 100%; }
       button, input, select { min-height: 38px; }
       button svg { flex-shrink: 0; }
@@ -1821,6 +1821,8 @@ html, body { background-color: #0a0a0a; min-height: 0; }
         width: 100%;
       }
       header > div:last-child > * { min-width: 0; justify-content: center; }
+      header > div:last-child > div:first-child { grid-column: 1 / -1; }
+      header > div:last-child > div:first-child > div { flex-shrink: 0; }
       nav[aria-label="Scanner Strategy Modes"] > div:first-child {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1831,8 +1833,17 @@ html, body { background-color: #0a0a0a; min-height: 0; }
       section[aria-label="Live Arbitrage Summary"] > div { min-width: 0; padding: 14px; }
       section[aria-label="Live Arbitrage Summary"] > div > div { flex-wrap: wrap; gap: 8px; }
       section[aria-label="Live Arbitrage Summary"] .truncate { white-space: normal; overflow: visible; }
+      #toastStack { left: 12px; right: 12px; width: auto; max-width: none; }
+      #toastStack > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
       #controlsBar { padding: 12px; }
       #controlsBar div { min-width: 0; }
+      .grid > *, .flex > * { min-width: 0; }
+      .truncate { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+      #controlsBar input, #controlsBar select { max-width: 100%; }
+      #scannerRows, #triangularRows, #fundingRows, #paperLogRows { overflow-wrap: anywhere; }
+      #scannerRows > div > div:not(:first-child):not(:last-child) { align-items: flex-start; }
+      #scannerRows > div > div:not(:first-child):not(:last-child) > * { max-width: 100%; }
+      #panelPaper > div:first-child, #panelPaper > div:first-child > div { flex-wrap: wrap; }
       #controlsBar > div:first-child > div:last-child {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -4652,8 +4663,15 @@ html, body { background-color: #0a0a0a; min-height: 0; }
             const popupHeight = routeModal.classList.contains('hidden') ? 0 : routeModal.getBoundingClientRect().height;
             parent.postMessage({type:'quvio-scanner-height',height:Math.max(bodyHeight, popupHeight)},'*');
           };
+          // Repeat sizing when the host mounts or the mobile viewport changes.
+          window.addEventListener('message', event => {
+            if (event.source === parent && event.data?.type === 'quvio-scanner-measure') publishHeight();
+          });
+          window.addEventListener('resize', publishHeight);
+          document.fonts.ready.then(publishHeight);
           const contentObserver = new ResizeObserver(publishHeight);
           contentObserver.observe(document.body);
+          contentObserver.observe(document.body.firstElementChild);
           contentObserver.observe(routeModal);
           publishHeight();
 

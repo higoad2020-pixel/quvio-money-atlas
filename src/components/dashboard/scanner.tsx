@@ -58,6 +58,7 @@ function ScannerEmbed({
   function publishViewport() {
     const element = frame.current;
     if (!element) return;
+    element.contentWindow?.postMessage({ type: "quvio-scanner-measure" }, "*");
     const bounds = element.getBoundingClientRect();
     const navigation = window.document.querySelector('.mobile-bottom');
     const navigationBounds = navigation?.getBoundingClientRect();
