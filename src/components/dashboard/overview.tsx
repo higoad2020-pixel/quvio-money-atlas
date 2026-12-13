@@ -39,7 +39,7 @@ export function PortfolioCard() {
           <Wallet size={16} />
           Total portfolio value
         </span>
-        <span className="small-demo">DEMO BALANCE · USD</span>
+        <span className="small-demo">DEMO BALANCE</span>
       </div>
       <div className="portfolio-value financial">
         $48,250<span>.84</span>
@@ -51,19 +51,19 @@ export function PortfolioCard() {
         </span>
         <span>Not a real account balance</span>
       </p>
-      <div className="terminal-actions">
-        <Link to="/deposit">
-          <ArrowDownToLine size={13} />
-          Deposit
-        </Link>
-        <Link to="/withdraw">
-          <ArrowUpFromLine size={13} />
-          Withdraw
-        </Link>
-        <Link to="/investments">
-          <Layers size={13} />
-          Invest
-        </Link>
+      <div className="portfolio-bottom">
+        <div>
+          <span>Available balance</span>
+          <strong className="financial">{money(demoPortfolio.available)}</strong>
+        </div>
+        <div>
+          <span>Invested principal</span>
+          <strong className="financial">{money(demoPortfolio.invested)}</strong>
+        </div>
+        <div>
+          <span>Realized earnings</span>
+          <strong className="financial positive">{money(demoPortfolio.earnings)}</strong>
+        </div>
       </div>
       <div className="portfolio-decoration" aria-hidden>
         <div />
@@ -209,281 +209,118 @@ function Allocation() {
     </Panel>
   );
 }
-function TradeResults() {
-  return (
-    <Panel className="terminal-trades">
-      <div className="section-heading">
-        <div>
-          <h2>Trade results</h2>
-          <p>DECEMBER 13, 2026 · PROVIDER NOT CONNECTED</p>
-        </div>
-        <span className="small-demo">NO LIVE TRADES</span>
-      </div>
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              {["Asset", "Open", "Close", "Status", "Return"].map((label) => (
-                <th key={label}>{label}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {["BTC", "ETH", "SOL", "AVAX", "XRP"].map((asset) => (
-              <tr key={asset}>
-                <td>
-                  <span className="positive">{asset}</span>
-                  <small className="trade-asset-caption">No trade recorded</small>
-                </td>
-                <td>—</td>
-                <td>—</td>
-                <td className="muted">Not connected</td>
-                <td>—</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="terminal-note">
-        Actual trade results appear only when a verified provider is connected.
-      </p>
-    </Panel>
-  );
-}
-function ReferralSummary() {
-  return (
-    <Panel className="terminal-referral">
-      <div className="section-heading">
-        <h2>Referral</h2>
-        <Link className="text-link" to="/referrals">
-          Details <ArrowUpRight size={12} />
-        </Link>
-      </div>
-      <p className="terminal-copy">Share your invitation once the referral program is connected.</p>
-      <div className="terminal-referral-link">
-        <span>No referral link assigned</span>
-        <Button variant="outline" size="sm" disabled>
-          Copy
-        </Button>
-      </div>
-      <div className="terminal-mini-grid">
-        <div>
-          <span>Invited</span>
-          <strong>0</strong>
-        </div>
-        <div>
-          <span>Your code</span>
-          <strong className="muted">Not assigned</strong>
-        </div>
-        <div>
-          <span>Earned</span>
-          <strong>$0.00</strong>
-        </div>
-      </div>
-      <p className="terminal-note">
-        Commission rules are not configured. No fabricated referral records.
-      </p>
-    </Panel>
-  );
-}
-function RecordedCredits() {
-  const earnings = demoTransactions.filter((row) => row.type === "Earnings");
-  return (
-    <Panel className="terminal-credits">
-      <div className="section-heading">
-        <h2>Recorded earnings</h2>
-        <span className="small-demo">DEMO</span>
-      </div>
-      <p className="terminal-copy">Settled illustrative credits, not projected daily returns.</p>
-      <div className="terminal-credit-summary">
-        <div>
-          <span>Realized demo earnings</span>
-          <strong className="financial">{money(demoPortfolio.earnings)}</strong>
-        </div>
-        <div>
-          <span>Pending earnings</span>
-          <strong className="financial">$0.00</strong>
-        </div>
-      </div>
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Credited</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {earnings.map((row) => (
-              <tr key={row.id}>
-                <td>{row.date}</td>
-                <td className="financial positive">{money(row.amount)}</td>
-                <td>Completed</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <Link to="/earnings" className="terminal-bottom-link">
-        View earnings history <ArrowUpRight size={12} />
-      </Link>
-    </Panel>
-  );
-}
 export function OverviewPage() {
   return (
-    <div className="terminal-overview">
-      <h1 className="sr-only">Overview</h1>
-      <div className="terminal-grid">
-        <div className="terminal-column terminal-primary">
-          <PortfolioCard />
-          <Panel className="terminal-account-strip">
-            <span>
-              <span className="live-dot" /> Demo workspace
-            </span>
-            <span>All values are illustrative</span>
-            <Link to="/transactions">
-              Transaction history <ArrowUpRight size={12} />
+    <>
+      <PageHeading
+        title="Overview"
+        description="Welcome back, Jamie. Let’s look at the bigger picture."
+      >
+        <div className="heading-actions">
+          <span className="today-label">December 13, 2026</span>
+          <Button asChild>
+            <Link to="/deposit">
+              <Plus size={16} /> Add funds
             </Link>
-          </Panel>
-          <div className="terminal-metrics">
+          </Button>
+        </div>
+      </PageHeading>
+      <div className="overview-top">
+        <PortfolioCard />
+        <Panel className="quick-actions">
+          <div className="section-heading">
+            <h2>Quick actions</h2>
+            <ArrowUpRight size={17} />
+          </div>
+          <p>Your next move, one click away.</p>
+          <div className="quick-action-grid">
             {[
-              {
-                label: "Available balance",
-                value: money(demoPortfolio.available),
-                detail: "Demo funds",
-                positive: true,
-              },
-              {
-                label: "Realized earnings",
-                value: money(demoPortfolio.earnings),
-                detail: "Illustrative credits",
-                positive: false,
-              },
-              {
-                label: "Invested principal",
-                value: money(demoPortfolio.invested),
-                detail: "Demo portfolio",
-                positive: false,
-              },
-              {
-                label: "Referral rewards",
-                value: "$0.00",
-                detail: "Not connected",
-                positive: false,
-              },
-              {
-                label: "Active investments",
-                value: "0",
-                detail: "No verified products",
-                positive: false,
-              },
-              {
-                label: "Completed investments",
-                value: "0",
-                detail: "No positions recorded",
-                positive: false,
-              },
+              { name: "Deposit", to: "/deposit", icon: ArrowDownToLine },
+              { name: "Withdraw", to: "/withdraw", icon: ArrowUpFromLine },
+              { name: "Invest", to: "/investments", icon: Layers },
+              { name: "History", to: "/transactions", icon: ArrowRight },
             ].map((item) => (
-              <Panel
-                key={item.label}
-                className={`terminal-metric ${item.positive ? "metric-available" : ""}`}
-              >
-                <span>{item.label}</span>
-                <strong className="financial">{item.value}</strong>
-                <small>{item.detail}</small>
-              </Panel>
+              <Link key={item.name} to={item.to}>
+                <span>
+                  <item.icon size={20} />
+                </span>
+                {item.name}
+              </Link>
             ))}
           </div>
-          <Panel className="terminal-positions">
-            <div className="section-heading">
-              <div>
-                <h2>Active investments</h2>
-                <p>Verified positions and maturity details will appear here.</p>
-              </div>
-              <Link to="/investments" className="text-link">
-                View all <ArrowUpRight size={12} />
-              </Link>
-            </div>
-            <div className="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    {["Investment", "Principal", "Recorded value", "Maturity", "Status"].map(
-                      (label) => (
-                        <th key={label}>{label}</th>
-                      ),
-                    )}
-                  </tr>
-                </thead>
-              </table>
-            </div>
-            <div className="terminal-position-empty">
-              <Layers size={20} />
-              <span>No active positions. Investment products are not connected.</span>
-              <Link to="/investments">
-                Explore <ArrowUpRight size={12} />
-              </Link>
-            </div>
-          </Panel>
-          <Panel className="terminal-notifications">
-            <div className="section-heading">
-              <div>
-                <h2>Notifications & activity</h2>
-                <p>Illustrative deposits, withdrawals, and credits.</p>
-              </div>
-              <Link to="/transactions" className="text-link">
-                History <ArrowUpRight size={12} />
-              </Link>
-            </div>
-            <div className="terminal-notification-feed">
-              {demoTransactions.map((row) => (
-                <Link to="/transactions" className="terminal-notification" key={row.id}>
-                  <span className={row.amount > 0 ? "live-dot" : "notification-dot"} />
-                  <div>
-                    <strong>
-                      {row.type === "Earnings"
-                        ? "Demo earnings credited"
-                        : `Demo ${row.type.toLowerCase()} ${row.status === "Pending" ? "pending" : "recorded"}`}
-                      <span className="financial">
-                        {money(Math.abs(row.amount))} {row.asset}
-                      </span>
-                    </strong>
-                    <small>
-                      {row.date} · {row.id} · Illustrative record
-                    </small>
-                  </div>
-                  <ArrowUpRight size={12} />
-                </Link>
-              ))}
-            </div>
-          </Panel>
-          <Panel className="terminal-recent-transactions">
-            <div className="section-heading">
-              <h2>Recent transactions</h2>
-              <span className="small-demo">DEMO RECORDS</span>
-            </div>
-            <TransactionTable rows={demoTransactions.slice(0, 4)} compact />
-          </Panel>
-        </div>
-        <div className="terminal-column terminal-secondary">
-          <TradeResults />
-          <ReferralSummary />
-          <RecordedCredits />
-          <PerformanceChart />
-          <Panel className="terminal-people">
-            <div className="section-heading">
-              <h2>People you referred</h2>
-              <Link to="/referrals" className="text-link">
-                <ArrowUpRight size={12} />
-                <span className="sr-only">View referrals</span>
-              </Link>
-            </div>
-            <p>No referrals yet. Real records will appear when connected.</p>
-          </Panel>
-        </div>
+          <div className="quick-note">
+            <span className="live-dot" />
+            You're exploring a demo workspace
+          </div>
+        </Panel>
       </div>
-    </div>
+      <div className="stats-grid">
+        <StatCard
+          label="Total deposits"
+          value="$24,800.00"
+          icon={<ArrowDownToLine size={17} />}
+          detail="Illustrative lifetime deposits"
+        />
+        <StatCard
+          label="Total withdrawals"
+          value="$3,250.00"
+          icon={<ArrowUpFromLine size={17} />}
+          detail="Illustrative lifetime withdrawals"
+        />
+        <StatCard
+          label="Active investments"
+          value="0"
+          icon={<Layers size={17} />}
+          detail="No investment products connected"
+        />
+        <StatCard
+          label="Completed investments"
+          value="0"
+          icon={<CircleCheck size={17} />}
+          detail="Your completed positions appear here"
+        />
+      </div>
+      <div className="overview-middle">
+        <PerformanceChart />
+        <Allocation />
+      </div>
+      <Panel className="transactions-panel">
+        <div className="section-heading">
+          <div>
+            <h2>Recent transactions</h2>
+            <p>Your latest account activity, at a glance</p>
+          </div>
+          <Link to="/transactions" className="text-link">
+            View all <ArrowUpRight size={15} />
+          </Link>
+        </div>
+        <TransactionTable rows={demoTransactions.slice(0, 4)} compact />
+      </Panel>
+      <Panel className="active-investments">
+        <div className="section-heading">
+          <div>
+            <h2>Active investments</h2>
+            <p>Keep an eye on your investment journey</p>
+          </div>
+          <Link to="/investments" className="text-link">
+            Explore investments <ArrowUpRight size={15} />
+          </Link>
+        </div>
+        <div className="investment-empty">
+          <span className="stat-icon">
+            <Layers size={22} />
+          </span>
+          <div>
+            <h3>Your next chapter starts here</h3>
+            <p>No active positions. Verified investment products will appear once connected.</p>
+          </div>
+          <Button variant="outline" asChild>
+            <Link to="/investments">
+              View investments <ArrowRight size={14} />
+            </Link>
+          </Button>
+        </div>
+      </Panel>
+    </>
   );
 }

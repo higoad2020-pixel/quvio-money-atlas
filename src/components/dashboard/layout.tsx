@@ -137,12 +137,6 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
   return (
     <>
       <header className="topbar">
-        <Link to="/" className="terminal-header-brand" aria-label="Quvio dashboard">
-          <span className="brand-symbol">q</span>
-          <span>
-            quvio<small>®</small>
-          </span>
-        </Link>
         <div className="breadcrumb">
           <button className="icon-button mobile-menu" onClick={onMenu} aria-label="Open navigation">
             <Menu size={21} />
@@ -157,9 +151,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             aria-label="Search dashboard"
             onClick={() => setSearch(true)}
           >
-            <Search size={14} />
-            <span>Search anything</span>
-            <kbd>/</kbd>
+            <Search size={18} />
           </button>
           <span className="topbar-divider" />
           <button
@@ -231,7 +223,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   return (
     <div
-      className={`dashboard terminal-theme ${collapsed ? "is-collapsed" : ""}`}
+      className={`dashboard ${collapsed ? "is-collapsed" : ""}`}
       data-testid={hydrated ? "dashboard-ready" : "dashboard-loading"}
     >
       <Sidebar
@@ -242,36 +234,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       />
       <div className="main-shell">
         <Topbar onMenu={() => setMobileOpen(true)} />
-        <div
-          className="terminal-asset-strip"
-          aria-label="Asset watchlist, live prices not connected"
-        >
-          <span className="terminal-market-label">
-            ASSETS <span>OFFLINE</span>
-          </span>
-          {[
-            "BTC",
-            "ETH",
-            "SOL",
-            "AVAX",
-            "XRP",
-            "DOGE",
-            "TRX",
-            "ADA",
-            "BNB",
-            "USDT",
-            "LINK",
-            "DOT",
-            "LTC",
-          ].map((asset, index) => (
-            <span className="terminal-ticker-item" key={asset}>
-              <span className={`ticker-dot ticker-color-${index % 3}`} />
-              <strong>{asset}</strong>
-              <small>—</small>
-              <span>Not connected</span>
-            </span>
-          ))}
-        </div>
         <main className="main-content">
           {children}
           <footer className="page-footer">
@@ -280,19 +242,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               <ShieldCheck size={13} /> Demo workspace · No real funds
             </span>
           </footer>
-          <div className="terminal-disclosure">
-            <span>RISK & DEMO DISCLOSURE</span>
-            <p>
-              This is a visual demo, not investment advice. Balances and activity are illustrative,
-              and no real funds are connected. Cryptocurrency investments involve risk, including
-              loss of principal. Returns are not guaranteed.
-            </p>
-            <div>
-              <Link to="/support">Support</Link>
-              <Link to="/settings">Account settings</Link>
-              <Link to="/support">Contact</Link>
-            </div>
-          </div>
         </main>
       </div>
       <div className="demo-ribbon">
