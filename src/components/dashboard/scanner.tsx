@@ -65,7 +65,7 @@ function ScannerEmbed({
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow) return;
-      if (overview && event.data?.type === "quvio-scanner-height") {
+      if (event.data?.type === "quvio-scanner-height") {
         const height: unknown = event.data.height;
         if (typeof height === "number" && Number.isFinite(height) && height > 0) {
           setContentHeight(Math.ceil(height));
@@ -80,7 +80,7 @@ function ScannerEmbed({
     };
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
-  }, [onView, overview]);
+  }, [onView]);
 
   useEffect(restoreView, [search]);
 
@@ -94,7 +94,7 @@ function ScannerEmbed({
           ref={frame}
           title="Crypto Arbitrage Scanner"
           className="scanner-frame"
-          style={overview ? { height: contentHeight, minHeight: 0 } : undefined}
+          style={{ height: contentHeight }}
           srcDoc={document}
           sandbox="allow-scripts allow-downloads"
           onLoad={restoreView}

@@ -2233,8 +2233,7 @@ th {
   display: block;
   zoom: calc(1 / 1.15);
   width: 100%;
-  height: calc(100dvh - 207px);
-  min-height: 874px;
+  min-height: 0;
   border: none;
   border-radius: 0;
   background: var(--background);
