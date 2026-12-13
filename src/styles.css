@@ -172,6 +172,8 @@
 
 body {
   margin: 0;
+  /* Enlarge the entire workspace, including dialogs and fixed navigation. */
+  zoom: 1.15;
   font-family: var(--font-sans);
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
@@ -240,7 +242,7 @@ h3 {
 }
 .dashboard {
   --sidebar-width: 232px;
-  min-height: 100vh;
+  min-height: calc(100vh / 1.15);
 }
 .dashboard.is-collapsed {
   --sidebar-width: 78px;
@@ -1633,7 +1635,7 @@ td {
 .session-row + .form-hint {
   margin-top: 16px;
 }
-@media (min-width: 1500px) {
+@media (min-width: 1725px) {
   .dashboard {
     --sidebar-width: 250px;
   }
@@ -1675,7 +1677,7 @@ td {
     display: inline;
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1265px) {
   .dashboard {
     --sidebar-width: 204px;
   }
@@ -1739,7 +1741,7 @@ td {
     min-width: 130px;
   }
 }
-@media (max-width: 850px) {
+@media (max-width: 977.5px) {
   .overview-top,
   .overview-middle {
     grid-template-columns: 1fr;
@@ -1784,7 +1786,7 @@ td {
     margin-left: 56px;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 736px) {
   .dashboard,
   .dashboard.is-collapsed {
     --sidebar-width: 0px;
@@ -2448,12 +2450,12 @@ th {
   margin-top: 24px;
   font-size: 9px;
 }
-@media (min-width: 1500px) {
+@media (min-width: 1725px) {
   .main-content {
     padding-top: 32px;
   }
 }
-@media (max-width: 1050px) {
+@media (max-width: 1207.5px) {
   .dashboard {
     --sidebar-width: 164px;
   }
@@ -2480,7 +2482,7 @@ th {
     flex-wrap: wrap;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 920px) {
   .header-navigation {
     display: none;
   }
@@ -2498,7 +2500,7 @@ th {
     height: 240px;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 736px) {
   .dashboard {
     --sidebar-width: 0px;
   }
