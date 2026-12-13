@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getRouteApi, useHydrated } from "@tanstack/react-router";
 import scannerDocument from "./scanner-document.html?raw";
 import overviewScannerDocument from "./overview-scanner-document.html?raw";
@@ -51,6 +51,7 @@ function ScannerEmbed({
 }) {
   const hydrated = useHydrated();
   const frame = useRef<HTMLIFrameElement>(null);
+  const [contentHeight, setContentHeight] = useState(1);
   const currentSearch = useRef(search);
   currentSearch.current = search;
 
@@ -64,6 +65,13 @@ function ScannerEmbed({
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow) return;
+      if (overview && event.data?.type === "quvio-scanner-height") {
+        const height: unknown = event.data.height;
+        if (typeof height === "number" && Number.isFinite(height) && height > 0) {
+          setContentHeight(Math.ceil(height));
+        }
+        return;
+      }
       if (event.data?.type !== "quvio-scanner-view") return;
       const parsed = scannerViewSchema.safeParse(event.data.view);
       if (!parsed.success) return;
@@ -72,7 +80,7 @@ function ScannerEmbed({
     };
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
-  }, [onView]);
+  }, [onView, overview]);
 
   useEffect(restoreView, [search]);
 
@@ -86,6 +94,7 @@ function ScannerEmbed({
           ref={frame}
           title="Crypto Arbitrage Scanner"
           className="scanner-frame"
+          style={overview ? { height: contentHeight, minHeight: 0 } : undefined}
           srcDoc={document}
           sandbox="allow-scripts allow-downloads"
           onLoad={restoreView}

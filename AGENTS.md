@@ -43,3 +43,4 @@ use the editor.
 - Keep the uploaded AI convergence presentation in its own dashboard component with scoped styles and panel-local horizontal scrolling, so its standalone page rules cannot alter the surrounding dashboard.
 - Keep the supplied Scanner HTML in a script-and-download-only sandboxed iframe with precompiled local styles and validated URL view messages, so its document globals and exchange polling stay isolated from the dashboard.
 - Share the Scanner iframe host between overview and Scanner routes, with separate uploaded documents and route-specific URL state, so revising one presentation does not change the other.
+- Size the overview Scanner to its document content via source-checked resize messages and remove document viewport minimums, so the dashboard scrolls naturally without nested vertical scrolling.

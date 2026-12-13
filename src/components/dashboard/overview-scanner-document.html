@@ -1568,6 +1568,7 @@
   </style>
 <style>
 html, body { background-color: #0a0a0a; }
+html, body { min-height: 0; }
 body { zoom: 1.15; }
 * { scrollbar-width: none; }
 ::-webkit-scrollbar { display:none; width:0; height:0; }
@@ -1576,7 +1577,7 @@ body { zoom: 1.15; }
 
 <body class="bg-black text-emerald-50 font-sans min-h-screen overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
   <!-- Main Embed-Ready Pro Scanner Container -->
-  <div class="w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
+  <div class="w-full mx-auto">
 
     <!-- =====================================================================
          1. PRO FILTERS, CAPITAL, FEE/SLIPPAGE & VENUE TOGGLE WORKSPACE
@@ -3334,6 +3335,9 @@ body { zoom: 1.15; }
           if (booted) return;
           booted = true;
           document.body.dataset.scannerReady = 'true';
+          const publishHeight = () => parent.postMessage({type:'quvio-scanner-height',height:document.body.getBoundingClientRect().height},'*');
+          new ResizeObserver(publishHeight).observe(document.body);
+          publishHeight();
 
           renderVenueToggles();
           renderSpotTable();
