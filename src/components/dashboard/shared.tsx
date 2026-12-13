@@ -219,16 +219,13 @@ export function TransactionTable({
           {selected && (
             <div className="detail-list">
               {Object.entries(selected)
-                .filter(
-                  ([key]) =>
-                    selected.type !== "Withdrawal" || (key !== "type" && key !== "network"),
-                )
+                .filter(([key]) => key !== "network")
                 .map(([key, value]) => (
                   <div key={key}>
                     <span className="capitalize muted">
                       {key === "id"
                         ? "Tx Id"
-                        : key === "asset" && selected.type === "Withdrawal"
+                        : key === "asset"
                           ? "Payment System"
                           : key}
                     </span>
