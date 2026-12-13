@@ -1316,7 +1316,8 @@ td {
 .withdraw-balance .balance-panel {
   padding: 28px 28px 28px;
 }
-.withdraw-balance .balance-panel > strong {
+.withdraw-balance .balance-panel > strong,
+.investment-balance-desktop > strong {
   margin-bottom: 0;
   line-height: 1;
   padding-bottom: 2px;
