@@ -173,6 +173,7 @@ export function DepositPage() {
         </div>
       </div>
 
+      <div className="deposit-entry-layout">
       <form onSubmit={showDetails} noValidate>
         <section className="deposit-fund-card" aria-labelledby="fund-balance-title">
           <div className="deposit-card-title">
@@ -233,6 +234,25 @@ export function DepositPage() {
           </button>
         </div>
       </form>
+      <aside className="deposit-entry-side" aria-label="Demo deposit address">
+        <div className="deposit-qr-placeholder">
+          <DemoQr seed={selected.symbol + selected.network} />
+          <strong>Demo QR code</strong>
+          <small>Not scannable · for preview only</small>
+        </div>
+        <div className="deposit-address-card">
+          <span>WALLET ADDRESS</span>
+          <div>
+            <strong className="deposit-demo-address">
+              DEMO-{selected.network.replace(/\W/g, "").toUpperCase()}-NOT-A-REAL-ADDRESS
+            </strong>
+            <button type="button" disabled aria-label="Copy deposit address">
+              <Copy size={14} /> Copy
+            </button>
+          </div>
+        </div>
+      </aside>
+      </div>
     </div>
   );
 }
