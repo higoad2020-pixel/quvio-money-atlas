@@ -84,7 +84,7 @@ export function TeamMembersPanel() {
           <tbody>
             {rows.map((member) => (
               <tr key={member.id}>
-                <td data-label="Member">
+                <td className="team-member-cell">
                   <div className="team-member">
                     <span className="team-avatar">{member.name.charAt(0)}</span>
                     <span className="team-member-name">{member.name}</span>
