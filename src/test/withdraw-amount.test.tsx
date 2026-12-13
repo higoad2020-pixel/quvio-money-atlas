@@ -16,11 +16,23 @@ describe("Withdrawal amount currency", () => {
     for (const name of ["USDT BEP20 USDT", "USDT TRC20 USDT", "BNB BNB", "TRON TRX TRX"]) {
       fireEvent.click(screen.getByRole("radio", { name }));
       expect(screen.getByLabelText("Amount (USDT)")).toHaveValue(100);
-      expect(screen.getByText("97.50 USDT")).toBeInTheDocument();
+      expect(screen.getByText("100.00 USDT")).toBeInTheDocument();
+      expect(screen.getByText("0.00 USDT")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Max" }));
       expect(screen.getByLabelText("Amount (USDT)")).toHaveValue(12450);
       fireEvent.change(screen.getByLabelText("Amount (USDT)"), { target: { value: "100" } });
     }
+  });
+  it("only enables review at or above the 1 USDT minimum", () => {
+    render(<WithdrawPage />);
+    fireEvent.change(screen.getByLabelText("Wallet address"), {
+      target: { value: "demonstration-address" },
+    });
+    const amount = screen.getByLabelText("Amount (USDT)");
+    fireEvent.change(amount, { target: { value: "0.99" } });
+    expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeDisabled();
+    fireEvent.change(amount, { target: { value: "1" } });
+    expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeEnabled();
   });
 });

@@ -22,14 +22,18 @@ describe("Deposit options", () => {
   });
 });
 describe("Demo withdrawal preview", () => {
-  it("deducts the illustrative fee from net amount", () => {
-    expect(withdrawalQuote(100, 12450).net).toBe(97.5);
+  it("charges zero fee and preserves the full withdrawal amount", () => {
+    expect(withdrawalQuote(100, 12450)).toEqual({ fee: 0, net: 100, valid: true });
+  });
+  it("accepts the 1 USDT minimum and rejects amounts below it", () => {
+    expect(withdrawalQuote(1, 12450).valid).toBe(true);
+    expect(withdrawalQuote(0.99, 12450).valid).toBe(false);
   });
   it("rejects amounts above available demo balance", () => {
     expect(withdrawalQuote(12451, 12450).valid).toBe(false);
   });
-  it("rejects zero, negative, nonfinite and fee-only amounts", () => {
-    for (const amount of [0, -1, NaN, Infinity, 2.5])
+  it("rejects zero, negative and nonfinite amounts", () => {
+    for (const amount of [0, -1, NaN, Infinity])
       expect(withdrawalQuote(amount, 12450).valid).toBe(false);
   });
 });

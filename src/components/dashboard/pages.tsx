@@ -36,6 +36,7 @@ import {
   depositMethods,
   filterTransactions,
   money,
+  minimumWithdrawal,
   withdrawalQuote,
 } from "@/data/demo";
 import {
@@ -141,7 +142,7 @@ export function WithdrawPage() {
                 <input
                   type="number"
                   step="any"
-                  min="0"
+                  min={minimumWithdrawal}
                   placeholder="0.00"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
@@ -154,6 +155,7 @@ export function WithdrawPage() {
                   Max
                 </Button>
               </div>
+              <span className="field-hint">Minimum withdrawal: {minimumWithdrawal} USDT</span>
             </Field>
             <div className="detail-list">
               <div>
