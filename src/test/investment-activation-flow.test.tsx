@@ -31,6 +31,23 @@ describe("Activate Bot flow", () => {
     expect(screen.getByRole("status")).toHaveTextContent("8-day plan");
   });
 
+  it("lists the investment amount first and labels profit as estimated", async () => {
+    await renderInvestments();
+
+    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
+
+    const list = screen.getByText("Investment preview").closest("div")?.querySelector("dl");
+    expect(list).not.toBeNull();
+
+    const labels = [...(list?.querySelectorAll("dt") ?? [])].map((dt) => dt.textContent);
+    const values = [...(list?.querySelectorAll("dd") ?? [])].map((dd) => dd.textContent);
+
+    expect(labels.slice(0, 2)).toEqual(["Investment amount", "Deposit term"]);
+    expect(labels).toContain("Estimated total profit");
+    expect(labels).not.toContain("Total profit");
+    expect(values[0]).toBe("$100.00");
+  });
+
   it("asks for a valid amount instead of activating", async () => {
     await renderInvestments();
 

@@ -61,10 +61,11 @@ export function InvestmentsPage() {
       : `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 5 }).format(dailyRate)}%`;
   const paymentSystem = depositMethods[0]!.name;
   const previewRows: [string, string][] = [
+    ["Investment amount", preview?.valid ? money(preview.principal) : "—"],
     ["Deposit term", `${term} days`],
     ["Daily profit", ratePercent],
     ["Daily accrual", preview?.valid ? money(preview.dailyProfit) : "—"],
-    ["Total profit", preview?.valid ? money(preview.totalProfit) : "—"],
+    ["Estimated total profit", preview?.valid ? money(preview.totalProfit) : "—"],
     [
       "Total including principal",
       preview?.valid ? money(preview.principal + preview.totalProfit) : "—",
