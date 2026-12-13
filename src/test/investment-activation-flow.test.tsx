@@ -48,6 +48,28 @@ describe("Activate Bot flow", () => {
     expect(values[0]).toBe("$100.00");
   });
 
+  it("reinvests the chosen share of daily profit into the preview", async () => {
+    await renderInvestments();
+
+    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
+
+    const slider = screen.getByRole("slider", { name: "Compound reinvest" });
+    expect((slider as HTMLInputElement).value).toBe("0");
+
+    const values = () => {
+      const list = screen.getByText("Investment preview").closest("div")?.querySelector("dl");
+      return [...(list?.querySelectorAll("dd") ?? [])].map((dd) => dd.textContent);
+    };
+
+    expect(values()[4]).toBe("$20.00");
+
+    fireEvent.change(slider, { target: { value: "100" } });
+
+    expect((slider as HTMLInputElement).value).toBe("100");
+    expect(values()[0]).toBe("$100.00");
+    expect(values()[4]).toBe("$21.84");
+  });
+
   it("asks for a valid amount instead of activating", async () => {
     await renderInvestments();
 

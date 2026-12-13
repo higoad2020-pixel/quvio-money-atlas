@@ -75,4 +75,30 @@ describe("Investment plan previews", () => {
       expect(preview.totalProfit).toBe(0);
     }
   });
+
+  it("keeps the confirmed simple-interest figures when nothing is reinvested", () => {
+    expect(investmentPreview(100, "8", new Date(2026, 11, 13), 0).totalProfit).toBeCloseTo(20, 8);
+    expect(investmentPreview(100, "15", new Date(2026, 11, 13), 0).totalProfit).toBeCloseTo(44.0625, 8);
+  });
+
+  it("grows total profit as more of each day's profit is reinvested", () => {
+    const start = new Date(2026, 11, 13);
+    const half = investmentPreview(100, "8", start, 0.5);
+    const full = investmentPreview(100, "8", start, 1);
+    expect(half.totalProfit).toBeGreaterThan(20);
+    expect(full.totalProfit).toBeCloseTo(100 * (1.025 ** 8 - 1), 8);
+    expect(full.totalProfit).toBeGreaterThan(half.totalProfit);
+  });
+
+  it("clamps the reinvest share to the 0–100% range", () => {
+    const start = new Date(2026, 11, 13);
+    expect(investmentPreview(100, "8", start, -1).totalProfit).toBeCloseTo(20, 8);
+    expect(investmentPreview(100, "8", start, 2).totalProfit).toBeCloseTo(100 * (1.025 ** 8 - 1), 8);
+  });
+
+  it("reports the first day's accrual from the principal regardless of reinvestment", () => {
+    const start = new Date(2026, 11, 13);
+    expect(investmentPreview(100, "8", start, 0).dailyProfit).toBe(2.5);
+    expect(investmentPreview(100, "8", start, 1).dailyProfit).toBe(2.5);
+  });
 });

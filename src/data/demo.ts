@@ -18,15 +18,25 @@ export function investmentDailyRate(term: string): number | null {
   if (days < 8 || days > 32) return null;
   return 2.5 + ((days - 8) / 24) * 1.5;
 }
-// Simple-interest preview: daily profit is based on principal, not reinvested profits.
-export function investmentPreview(amount: number, term: string, startDate: Date) {
+// Simple-interest preview by default. `reinvest` (0–1) folds that share of each day's profit
+// back into the balance, so 0 keeps the confirmed simple-interest figures exactly.
+export function investmentPreview(amount: number, term: string, startDate: Date, reinvest = 0) {
   const rate = investmentDailyRate(term);
   const days = isInvestmentDuration(term) ? Number(term) : 0;
   const endDate = new Date(startDate);
   endDate.setDate(endDate.getDate() + days);
   const valid = rate !== null && Number.isFinite(amount) && amount > 0;
+  const share = Number.isFinite(reinvest) ? Math.min(1, Math.max(0, reinvest)) : 0;
   const dailyProfit = valid && rate !== null ? (amount * rate) / 100 : 0;
-  const totalProfit = valid && rate !== null ? (amount * days * rate) / 100 : 0;
+  let totalProfit = 0;
+  if (valid && rate !== null) {
+    let balance = amount;
+    for (let day = 0; day < days; day += 1) {
+      const profit = (balance * rate) / 100;
+      totalProfit += profit;
+      balance += profit * share;
+    }
+  }
   return { valid, dailyProfit, totalProfit, principal: valid ? amount : 0, endDate };
 }
 // Demo activation only validates the paper amount; it never starts a real bot or moves funds.

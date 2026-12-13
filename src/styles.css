@@ -4067,6 +4067,34 @@ th {
   font-size: 12px;
   color: var(--muted-foreground);
 }
+.investment-reinvest {
+  margin-top: 18px;
+}
+.investment-reinvest-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.investment-reinvest-heading span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--primary);
+}
+.investment-reinvest-slider {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.investment-reinvest-slider:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 .investment-stake-button {
   width: 100%;
   min-height: 48px;

@@ -41,10 +41,13 @@ export function InvestmentsPage() {
   const tab = search.tab === "completed" ? "completed" : "active";
   const [amount, setAmount] = useState("");
   const [startDate, setStartDate] = useState<Date | null>(null);
+  const [reinvest, setReinvest] = useState(0);
   const [activationError, setActivationError] = useState("");
   const [activeBot, setActiveBot] = useState<{ amount: number; term: string } | null>(null);
   useEffect(() => setStartDate(new Date()), []);
-  const preview = startDate ? investmentPreview(Number(amount), term, startDate) : null;
+  const preview = startDate
+    ? investmentPreview(Number(amount), term, startDate, reinvest / 100)
+    : null;
   const canActivate = Boolean(
     daysValid && preview?.valid && canActivateInvestmentPreview(preview.principal, demoPortfolio.available),
   );
@@ -181,6 +184,26 @@ export function InvestmentsPage() {
               }}
             />
             <span>USD</span>
+          </div>
+          <div className="investment-reinvest">
+            <div className="investment-reinvest-heading">
+              <label htmlFor="investment-reinvest">Compound reinvest</label>
+              <span className="financial">{reinvest}%</span>
+            </div>
+            <input
+              id="investment-reinvest"
+              className="investment-reinvest-slider"
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={reinvest}
+              aria-valuetext={`${reinvest}% of each day's profit reinvested`}
+              onChange={(event) => {
+                setReinvest(Number(event.target.value));
+                resetActivation();
+              }}
+            />
           </div>
           {activationError && (
             <p className="investment-activation-error" id="investment-activation-error" role="alert">
