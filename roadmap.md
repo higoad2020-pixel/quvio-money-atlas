@@ -66,3 +66,12 @@
 
 - [x] Calculate plan-based daily and total profit estimates and the prospective end date; explain principal return at term end.
 - [x] Test calculations and check desktop and phone plan summaries.
+
+# Demo bot activation
+
+- [x] Add plan review, explicit demo activation, active paper-bot status, and stop controls.
+- [x] Explain that activation places no real orders and moves no funds; test validation and the complete flow.
+
+# Real investment system
+
+- [ ] Connect a real investment provider and activate real investments safely. Blocked: the user must name the licensed provider or exchange and supply its integration details and credentials.

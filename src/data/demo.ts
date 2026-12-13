@@ -17,6 +17,16 @@ export function investmentPreview(amount: number, term: string, startDate: Date)
   const totalProfit = dailyProfit * days;
   return { valid, dailyProfit, totalProfit, principal: valid ? amount : 0, endDate };
 }
+// Demo activation only validates the paper amount; it never starts a real bot or moves funds.
+export function canActivateInvestmentPreview(amount: number, availableBalance: number) {
+  return (
+    Number.isFinite(amount) &&
+    amount > 0 &&
+    Number.isFinite(availableBalance) &&
+    availableBalance >= 0 &&
+    amount <= availableBalance
+  );
+}
 export const demoPortfolio = {
   total: 48250.84,
   available: 12450.0,

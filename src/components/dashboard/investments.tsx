@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { ArrowUpRight, Info, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Info, ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
-import { demoPortfolio, investmentTerms, investmentPreview, money } from "@/data/demo";
+import {
+  canActivateInvestmentPreview,
+  demoPortfolio,
+  investmentTerms,
+  investmentPreview,
+  money,
+} from "@/data/demo";
 import { MethodIcon } from "./payment-methods";
 
 const route = getRouteApi("/investments");
@@ -27,8 +33,45 @@ export function InvestmentsPage() {
   const [details, setDetails] = useState(false);
   const [amount, setAmount] = useState("");
   const [startDate, setStartDate] = useState<Date | null>(null);
+  const [activationOpen, setActivationOpen] = useState(false);
+  const [activationError, setActivationError] = useState("");
+  const [activeBot, setActiveBot] = useState<{ amount: number; term: string } | null>(null);
   useEffect(() => setStartDate(new Date()), []);
   const preview = startDate ? investmentPreview(Number(amount), term, startDate) : null;
+  const selectedPlan = investmentTerms.find((option) => option.days === term) ?? investmentTerms[0]!;
+  const canActivate = Boolean(
+    preview?.valid && canActivateInvestmentPreview(preview.principal, demoPortfolio.available),
+  );
+  const planEndDate = preview
+    ? new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(preview.endDate)
+    : "—";
+
+  function requestActivation() {
+    if (!canActivate) {
+      setActivationError(
+        `Enter an amount greater than $0 and no more than ${money(demoPortfolio.available)}.`,
+      );
+      return;
+    }
+    setActivationError("");
+    setActivationOpen(true);
+  }
+
+  function confirmActivation() {
+    if (!preview || !canActivate) return;
+    setActiveBot({ amount: preview.principal, term });
+    setActivationOpen(false);
+  }
+
+  function resetActivation() {
+    setActiveBot(null);
+    setActivationOpen(false);
+    setActivationError("");
+  }
 
   return (
     <div className="investments-page">
@@ -57,6 +100,7 @@ export function InvestmentsPage() {
                 to="/investments"
                 search={(prev) => ({ ...prev, term: days })}
                 resetScroll={false}
+                onClick={resetActivation}
                 className={`investment-term ${term === days ? "is-selected" : ""}`}
                 aria-current={term === days ? "true" : undefined}
               >
@@ -78,10 +122,20 @@ export function InvestmentsPage() {
               inputMode="decimal"
               placeholder="Enter an amount"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              aria-invalid={Boolean(activationError)}
+              aria-describedby={activationError ? "investment-activation-error" : undefined}
+              onChange={(e) => {
+                setAmount(e.target.value);
+                resetActivation();
+              }}
             />
             <span>USD</span>
           </div>
+          {activationError && (
+            <p className="investment-activation-error" id="investment-activation-error" role="alert">
+              {activationError}
+            </p>
+          )}
           <div className="investment-estimates">
             {[
               [
@@ -96,13 +150,7 @@ export function InvestmentsPage() {
               ],
               [
                 "Plan end date",
-                preview
-                  ? new Intl.DateTimeFormat("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    }).format(preview.endDate)
-                  : "—",
+                planEndDate,
                 "If the plan starts today",
               ],
             ].map(([label, value, hint]) => (
@@ -120,9 +168,27 @@ export function InvestmentsPage() {
             Principal{preview?.valid ? ` (${money(preview.principal)})` : ""} is returned at the end
             of the plan.
           </p>
+          {activeBot && (
+            <div className="investment-activation-status" role="status">
+              <span>
+                <CheckCircle2 size={17} /> Paper bot active
+              </span>
+              <strong>
+                {activeBot.term}-day plan · {money(activeBot.amount)} paper principal
+              </strong>
+              <p>
+                This session-only preview places no real orders, moves no funds, and creates no real
+                investment position. Estimated profits are not earnings.
+              </p>
+            </div>
+          )}
           <InvestmentBalance className="investment-balance-mobile" />
-          <Button className="investment-stake-button" disabled>
-            Activate Bot
+          <Button
+            className="investment-stake-button"
+            variant={activeBot ? "outline" : "default"}
+            onClick={activeBot ? resetActivation : requestActivation}
+          >
+            {activeBot ? "Stop demo bot" : "Activate Bot"}
           </Button>
           <p className="investment-provider-note">
             <ShieldCheck size={14} /> No provider connected. No funds will move.
@@ -195,6 +261,47 @@ export function InvestmentsPage() {
           description="Your real positions will appear here once a provider is connected."
         />
       </Panel>
+      <Dialog open={activationOpen} onOpenChange={setActivationOpen}>
+        <DialogContent className="investment-activation-dialog">
+          <DialogTitle>Review demo bot activation</DialogTitle>
+          <DialogDescription>
+            Activation starts a session-only paper preview of this plan. It does not start a real
+            trading bot.
+          </DialogDescription>
+          <div className="detail-list">
+            <div>
+              <span>Selected plan</span>
+              <strong>{term} days</strong>
+            </div>
+            <div>
+              <span>Paper principal</span>
+              <strong>{preview?.valid ? money(preview.principal) : "—"}</strong>
+            </div>
+            <div>
+              <span>Daily display rate</span>
+              <strong>{selectedPlan.rate} daily</strong>
+            </div>
+            <div>
+              <span>Estimated total profit</span>
+              <strong>{preview?.valid ? money(preview.totalProfit) : "—"}</strong>
+            </div>
+            <div>
+              <span>Plan end date</span>
+              <strong>{planEndDate}</strong>
+            </div>
+          </div>
+          <Notice>
+            Confirming only shows the paper-bot status while you stay on this page. No exchange is
+            connected, no orders are placed, no funds move, and estimated profits are not earnings.
+          </Notice>
+          <div className="investment-activation-actions">
+            <Button variant="outline" onClick={() => setActivationOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={confirmActivation}>Activate demo bot</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       <Dialog open={details} onOpenChange={setDetails}>
         <DialogContent>
           <DialogTitle>Before you invest</DialogTitle>

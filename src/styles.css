@@ -4108,6 +4108,50 @@ th {
   color: var(--primary-light);
   background: var(--accent);
 }
+.investment-activation-error {
+  margin: 9px 0 0;
+  color: var(--destructive);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.investment-activation-status {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid color-mix(in oklch, var(--primary) 35%, var(--border));
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--primary) 7%, var(--card));
+}
+.investment-activation-status > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary-light);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.investment-activation-status > strong {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+.investment-activation-status > p {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.investment-activation-dialog .notice {
+  margin-bottom: 0;
+}
+.investment-activation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
 @media (max-width: 1177px) {
   .investment-workspace {
     grid-template-columns: minmax(0, 1fr);
