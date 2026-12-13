@@ -4735,10 +4735,11 @@ th {
   }
   .team-members td {
     display: flex;
+    height: auto;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 5px 0;
+    padding: 4px 0;
     border: 0;
     font-size: 12px;
     text-align: right;
