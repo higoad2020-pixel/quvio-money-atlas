@@ -4437,7 +4437,6 @@ th {
   gap: 16px;
   margin-top: 18px;
   padding: 20px;
-  border: 1px solid var(--border);
   border-radius: 10px;
 }
 .position-card-head {
