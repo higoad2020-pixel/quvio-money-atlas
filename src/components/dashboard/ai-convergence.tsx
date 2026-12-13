@@ -183,9 +183,6 @@ export function AIConvergence() {
           </div>
         </div>
       </div>
-      <p className="pipeline-disclaimer">
-        Illustrative pipeline only. No AI modules or trading are connected.
-      </p>
       {activationRequested && (
         <p className="pipeline-disclaimer" role="status">
           Bot activation is unavailable in this demo. No bot has been activated and no trades will

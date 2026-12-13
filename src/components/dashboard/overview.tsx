@@ -172,9 +172,6 @@ export function PerformanceChart() {
           </ResponsiveContainer>
         </ClientOnly>
       </div>
-      <div className="chart-disclaimer">
-        Illustrative visualization only. Not historical performance.
-      </div>
     </Panel>
   );
 }
@@ -245,10 +242,6 @@ export function OverviewPage() {
                 {item.name}
               </Link>
             ))}
-          </div>
-          <div className="quick-note">
-            <span className="live-dot" />
-            You're exploring a demo workspace
           </div>
         </Panel>
         <AIConvergence />
