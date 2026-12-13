@@ -268,7 +268,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "TM-001",
     name: "Rolf Schneider",
-    email: "sc***@gmx.net",
+    email: "rolf.schneider@gmx.net",
     level: 1,
     rank: null,
     joined: "Oct 23, 2026",
@@ -279,7 +279,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "TM-002",
     name: "Maerka Fasesca",
-    email: "me***@yopmail.com",
+    email: "maerka.fasesca@yopmail.com",
     level: 1,
     rank: null,
     joined: "Sep 5, 2026",
@@ -290,7 +290,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "TM-003",
     name: "Raymond Wong",
-    email: "te***@outlook.com",
+    email: "raymond.wong@outlook.com",
     level: 1,
     rank: null,
     joined: "Aug 31, 2026",
@@ -301,7 +301,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "TM-004",
     name: "Vasyl Kovalyk",
-    email: "vk***@gmail.com",
+    email: "vasyl.kovalyk@gmail.com",
     level: 1,
     rank: null,
     joined: "Aug 30, 2026",
