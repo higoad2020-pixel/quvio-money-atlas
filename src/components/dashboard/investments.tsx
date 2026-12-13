@@ -41,13 +41,7 @@ const countdownFormat = (totalSeconds: number) => {
   return `${pad(Math.floor(totalSeconds / 3600))}:${pad(Math.floor((totalSeconds % 3600) / 60))}:${pad(totalSeconds % 60)}`;
 };
 
-function PositionCard({
-  position,
-  onReinvestChange,
-}: {
-  position: ActivePosition;
-  onReinvestChange: (value: number) => void;
-}) {
+function PositionCard({ position }: { position: ActivePosition }) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000);
@@ -77,10 +71,6 @@ function PositionCard({
     hour: "2-digit",
     minute: "2-digit",
   }).format(position.startedAt);
-  const reinvestOptions = [...new Set([0, 25, 50, 75, 100, position.reinvest])].sort(
-    (a, b) => a - b,
-  );
-
   return (
     <article className="position-card">
       <div className="position-card-head">
@@ -136,23 +126,6 @@ function PositionCard({
               in {countdownFormat(secondsLeft)} <em className="positive">+{money(data.nextAccrual)}</em>
             </strong>
           </div>
-        </div>
-        <div className="position-foot-compound">
-          <div>
-            <span>Compound</span>
-            <p>Share of daily profit reinvested into the deposit</p>
-          </div>
-          <select
-            aria-label="Compound reinvest for this position"
-            value={position.reinvest}
-            onChange={(event) => onReinvestChange(Number(event.target.value))}
-          >
-            {reinvestOptions.map((value) => (
-              <option key={value} value={value}>
-                {value} %
-              </option>
-            ))}
-          </select>
         </div>
       </div>
     </article>
@@ -409,12 +382,7 @@ export function InvestmentsPage() {
           </div>
         </div>
         {activeBot && tab === "active" ? (
-          <PositionCard
-            position={activeBot}
-            onReinvestChange={(value) =>
-              setActiveBot((current) => (current ? { ...current, reinvest: value } : current))
-            }
-          />
+          <PositionCard position={activeBot} />
         ) : (
           <>
             <div className="table-scroll">

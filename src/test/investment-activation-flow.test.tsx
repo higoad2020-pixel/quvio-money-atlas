@@ -93,19 +93,4 @@ describe("Activate Bot flow", () => {
     expect(card.queryByText("No active investments")).not.toBeInTheDocument();
   });
 
-  it("raises the position's projected total when the compound share changes", async () => {
-    await renderInvestments();
-
-    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
-    fireEvent.click(screen.getByRole("button", { name: "Activate Bot" }));
-
-    const card = within(screen.getByText("Your positions").closest("section")!);
-    expect(card.getByText("$120.00")).toBeInTheDocument();
-
-    fireEvent.change(card.getByLabelText("Compound reinvest for this position"), {
-      target: { value: "100" },
-    });
-
-    expect(card.getByText("$121.84")).toBeInTheDocument();
-  });
 });
