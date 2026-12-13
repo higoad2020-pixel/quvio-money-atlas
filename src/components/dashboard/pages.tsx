@@ -38,6 +38,7 @@ import {
   minimumWithdrawal,
   withdrawalQuote,
 } from "@/data/demo";
+import { TeamMembersPanel } from "@/components/dashboard/team-members";
 import {
   Panel,
   PageHeading,
@@ -448,7 +449,7 @@ export function ReferralsPage() {
         <div className="section-heading">
           <h2 className="referral-history-title">Referral history</h2>
         </div>
-        <EmptyState title="Your community starts here" />
+        <TeamMembersPanel />
       </Panel>
     </>
   );

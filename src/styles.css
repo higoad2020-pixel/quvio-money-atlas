@@ -4564,3 +4564,151 @@ th {
     white-space: normal;
   }
 }
+
+/* Team members panel (Referrals) */
+.team-members {
+  padding-bottom: 10px;
+}
+.team-members-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 4px 24px 16px;
+}
+.team-members-title h3 {
+  font-family: var(--font-heading);
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 600;
+}
+.team-members-title p {
+  color: var(--muted-foreground);
+  font-size: calc(10px * var(--text-scale));
+  margin-top: 5px;
+}
+.team-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: min(280px, 100%);
+  flex: 0 1 300px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.team-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--foreground);
+  font-size: calc(11px * var(--text-scale));
+}
+.team-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 24px 16px;
+}
+.team-level-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: calc(11px * var(--text-scale));
+  cursor: pointer;
+}
+.team-level-tab.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+.team-level-tab span {
+  font-size: calc(10px * var(--text-scale));
+  opacity: 0.8;
+}
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.team-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: calc(11px * var(--text-scale));
+  font-weight: 600;
+}
+.team-member-name {
+  font-size: calc(11px * var(--text-scale));
+  font-weight: 600;
+}
+.team-member svg {
+  color: var(--primary);
+}
+.team-email {
+  color: var(--muted-foreground);
+}
+.team-level-badge {
+  display: inline-flex;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: calc(9px * var(--text-scale));
+  font-weight: 600;
+}
+.team-earnings {
+  color: var(--muted-foreground);
+}
+.team-earnings.is-active {
+  color: var(--primary-light);
+  font-weight: 600;
+}
+.team-contract {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: calc(9px * var(--text-scale));
+  white-space: nowrap;
+}
+.team-contract.is-active {
+  background: color-mix(in oklch, var(--success) 12%, transparent);
+  border-color: transparent;
+  color: var(--success);
+}
+.team-empty {
+  padding: 26px 24px;
+  color: var(--muted-foreground);
+  font-size: calc(11px * var(--text-scale));
+}
+@media (max-width: 736px) {
+  .team-members-head {
+    padding: 4px 18px 14px;
+  }
+  .team-search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .team-levels {
+    padding: 0 18px 14px;
+  }
+}

@@ -241,3 +241,78 @@ export const pageHead = (title: string) => ({
     { name: "twitter:card", content: "summary" },
   ],
 });
+
+// Illustrative referral team roster only. Never use these as production referral records.
+export type TeamMember = {
+  id: string;
+  name: string;
+  email: string;
+  level: number;
+  rank: string | null;
+  joined: string;
+  invested: number | null;
+  earnings: number;
+  contract: "Active" | "No active contracts";
+};
+
+export const teamLevels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+export const teamMembers: TeamMember[] = [
+  {
+    id: "TM-001",
+    name: "Rolf Schneider",
+    email: "sc***@gmx.net",
+    level: 1,
+    rank: null,
+    joined: "Oct 23, 2026",
+    invested: null,
+    earnings: 0,
+    contract: "No active contracts",
+  },
+  {
+    id: "TM-002",
+    name: "Maerka Fasesca",
+    email: "me***@yopmail.com",
+    level: 1,
+    rank: null,
+    joined: "Sep 5, 2026",
+    invested: null,
+    earnings: 0,
+    contract: "No active contracts",
+  },
+  {
+    id: "TM-003",
+    name: "Raymond Wong",
+    email: "te***@outlook.com",
+    level: 1,
+    rank: null,
+    joined: "Aug 31, 2026",
+    invested: 1056,
+    earnings: 90.4,
+    contract: "Active",
+  },
+  {
+    id: "TM-004",
+    name: "Vasyl Kovalyk",
+    email: "vk***@gmail.com",
+    level: 1,
+    rank: null,
+    joined: "Aug 30, 2026",
+    invested: null,
+    earnings: 0,
+    contract: "No active contracts",
+  },
+];
+
+export function teamMemberCount(level: number) {
+  return teamMembers.filter((member) => member.level === level).length;
+}
+
+export function filterTeamMembers(level: number, query: string) {
+  const needle = query.trim().toLowerCase();
+  return teamMembers.filter(
+    (member) =>
+      member.level === level &&
+      (!needle || `${member.name} ${member.email}`.toLowerCase().includes(needle)),
+  );
+}
