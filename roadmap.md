@@ -83,6 +83,11 @@
 - [x] Calculate custom-duration rates across 8–32 days and verify profit previews and demo activation.
 - [x] Apply the confirmed even 2.50%–4.00% rate formula to custom durations and all preset cards, replacing prior rates.
 
+# Withdraw balance box spacing
+
+- [x] Make the "Available demo balance" box compact with equal space above the label and below the amount.
+- [x] Verify the box on desktop and phones without changing Deposit or Investments.
+
 # Deposit Continue and wallet details
 
 - [x] Remove Deposit Back buttons, center and widen Continue, and place QR and wallet details on the right after Continue.
