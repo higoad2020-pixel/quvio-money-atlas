@@ -22,13 +22,9 @@ export function ReferralLinkCard() {
   return (
     <Panel className="referral-link-card">
       <h3>Your Referral Link</h3>
-      <div className="referral-link-row">
-        <div className="referral-link-field">
-          <span className="referral-link-value">{referralLink}</span>
-        </div>
-        <span className="referral-link-action">
-          <CopyButton text={referralLink} label="Copy Link" />
-        </span>
+      <div className="referral-link-field">
+        <span className="referral-link-value">{referralLink}</span>
+        <CopyButton text={referralLink} label="Copy Link" />
       </div>
     </Panel>
   );
