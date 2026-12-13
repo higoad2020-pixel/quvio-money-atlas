@@ -1,26 +1,32 @@
 // Illustrative fixtures only. Never use these as production financial records.
 // User-supplied daily display rates for the demo, not verified or guaranteed returns.
-export const investmentTerms = [
-  { days: "8", rate: "2.50%" },
-  { days: "16", rate: "2.75%" },
-  { days: "24", rate: "3.00%" },
-  { days: "32", rate: "3.50%" },
-];
+export const investmentTerms = ["8", "16", "24", "32"].map((days) => ({
+  days,
+  rate: `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 5 }).format(investmentDailyRate(days) ?? 0)}%`,
+}));
 export function isInvestmentTerm(days: string) {
   return investmentTerms.some((plan) => plan.days === days);
 }
 export function isInvestmentDuration(days: string) {
   return /^\d+$/.test(days) && Number.isSafeInteger(Number(days)) && Number(days) > 0;
 }
+// User-confirmed linear daily rate: 2.50% at 8 days to 3.50% at 32 days.
+// Calculate using the full rate precision, never the rounded display string.
+export function investmentDailyRate(term: string): number | null {
+  if (!isInvestmentDuration(term)) return null;
+  const days = Number(term);
+  if (days < 8 || days > 32) return null;
+  return 2.5 + (days - 8) / 24;
+}
 // Simple-interest preview: daily profit is based on principal, not reinvested profits.
 export function investmentPreview(amount: number, term: string, startDate: Date) {
-  const plan = investmentTerms.find((option) => option.days === term);
+  const rate = investmentDailyRate(term);
   const days = isInvestmentDuration(term) ? Number(term) : 0;
   const endDate = new Date(startDate);
   endDate.setDate(endDate.getDate() + days);
-  const valid = Boolean(plan) && Number.isFinite(amount) && amount > 0;
-  const dailyProfit = valid && plan ? (amount * Number.parseFloat(plan.rate)) / 100 : 0;
-  const totalProfit = dailyProfit * days;
+  const valid = rate !== null && Number.isFinite(amount) && amount > 0;
+  const dailyProfit = valid && rate !== null ? (amount * rate) / 100 : 0;
+  const totalProfit = valid && rate !== null ? (amount * days * rate) / 100 : 0;
   return { valid, dailyProfit, totalProfit, principal: valid ? amount : 0, endDate };
 }
 // Demo activation only validates the paper amount; it never starts a real bot or moves funds.

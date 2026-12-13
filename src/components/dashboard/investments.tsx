@@ -8,7 +8,7 @@ import {
   demoPortfolio,
   investmentTerms,
   investmentPreview,
-  isInvestmentTerm,
+  investmentDailyRate,
   isInvestmentDuration,
   money,
 } from "@/data/demo";
@@ -35,7 +35,9 @@ export function InvestmentsPage() {
   const [daysInput, setDaysInput] = useState(term);
   useEffect(() => setDaysInput(term), [term]);
   const daysValid = isInvestmentDuration(daysInput);
-  const rateAvailable = isInvestmentTerm(term);
+  const dailyRate = investmentDailyRate(term);
+  const rateAvailable = dailyRate !== null;
+  const rateLabel = dailyRate === null ? "Not specified" : `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 5 }).format(dailyRate)}% daily`;
   const tab = search.tab === "completed" ? "completed" : "active";
   const [details, setDetails] = useState(false);
   const [amount, setAmount] = useState("");
@@ -45,7 +47,6 @@ export function InvestmentsPage() {
   const [activeBot, setActiveBot] = useState<{ amount: number; term: string } | null>(null);
   useEffect(() => setStartDate(new Date()), []);
   const preview = startDate ? investmentPreview(Number(amount), term, startDate) : null;
-  const selectedPlan = investmentTerms.find((option) => option.days === term);
   const canActivate = Boolean(
     daysValid && preview?.valid && canActivateInvestmentPreview(preview.principal, demoPortfolio.available),
   );
@@ -125,7 +126,7 @@ export function InvestmentsPage() {
           <input
             className="investment-days-slider"
             type="range"
-            min={1}
+            min={8}
             max={Math.max(32, Number(term))}
             step={1}
             value={Number(term)}
@@ -134,7 +135,7 @@ export function InvestmentsPage() {
             onChange={(event) => selectDays(event.target.value)}
           />
           <p id="investment-days-hint" className={`investment-days-hint ${!daysValid ? "is-invalid" : ""}`}>
-            {!daysValid ? "Enter a whole number of days greater than zero." : !rateAvailable ? "Custom term selected. Profit estimates and demo activation need a confirmed daily rate." : "Enter days or use the slider. Quick-select a plan below."}
+            {!daysValid ? "Enter a whole number of days greater than zero." : !rateAvailable ? "Daily rates are available for 8–32 days. Choose within this range for profit estimates and demo activation." : `Daily rate: ${rateLabel}. Choose days or quick-select a plan below.`}
           </p>
           <div className="investment-terms" aria-label="Investment term">
             {investmentTerms.map(({ days, rate }) => (
@@ -323,7 +324,7 @@ export function InvestmentsPage() {
             </div>
             <div>
               <span>Daily display rate</span>
-              <strong>{selectedPlan ? `${selectedPlan.rate} daily` : "Not specified"}</strong>
+              <strong>{rateLabel}</strong>
             </div>
             <div>
               <span>Estimated total profit</span>

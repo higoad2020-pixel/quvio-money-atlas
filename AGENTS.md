@@ -33,7 +33,7 @@ use the editor.
 
 ## Dashboard architecture
 
-- Synchronize investment days input, slider, and preset cards through the term search parameter; allow custom positive whole-day durations but leave their profits and activation unavailable until a rate is configured.
+- Synchronize investment days input, slider, and preset cards through the term search parameter; derive preset labels, previews and review dialogs from the same user-confirmed linear daily-rate function, preserving full precision and never extrapolating beyond its range.
 
 - Keep the reference-inspired Investments presentation in its own dashboard module; calculate only explicitly labeled simple-interest previews from user-supplied plans in src/data/demo.ts, leaving actual provider performance unavailable so estimates never imply executed returns.
 
