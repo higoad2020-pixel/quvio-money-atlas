@@ -14,9 +14,11 @@ export function DepositPage() {
   const amountIsValid = isDepositAmountValid(amount);
 
   useEffect(() => {
-    if (revealed && typeof sideRef.current?.scrollIntoView === "function") {
-      sideRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+    if (!revealed) return;
+    const side = sideRef.current;
+    if (!side || typeof side.scrollIntoView !== "function") return;
+    const isMobile = window.matchMedia("(max-width: 977.5px)").matches;
+    side.scrollIntoView({ behavior: "smooth", block: isMobile ? "start" : "nearest" });
   }, [revealed]);
 
   function showDetails(event: FormEvent<HTMLFormElement>) {
@@ -39,7 +41,6 @@ export function DepositPage() {
             Available demo balance
           </p>
           <strong className="financial">{money(demoPortfolio.available)}</strong>
-          <span className="small-demo">NOT REAL FUNDS</span>
         </Panel>
       </div>
 
