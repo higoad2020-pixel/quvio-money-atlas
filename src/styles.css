@@ -4298,7 +4298,7 @@ th {
   }
 }
 .deposit-demo-address { overflow-wrap: anywhere; font-family: var(--font-mono, monospace); font-size: 12px; }
-.deposit-entry-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.deposit-entry-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 35%); gap: 20px; align-items: start; }
 .deposit-entry-side { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 @media (max-width: 977.5px) { .deposit-entry-layout { grid-template-columns: minmax(0, 1fr); } }
 .deposit-entry-layout > form { max-width: none; width: 100%; margin: 0; }
