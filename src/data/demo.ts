@@ -10,13 +10,13 @@ export function isInvestmentTerm(days: string) {
 export function isInvestmentDuration(days: string) {
   return /^\d+$/.test(days) && Number.isSafeInteger(Number(days)) && Number(days) > 0;
 }
-// User-confirmed linear daily rate: 2.50% at 8 days to 3.50% at 32 days.
+// User-confirmed linear daily rate: 2.50% at 8 days to 4.00% at 32 days.
 // Calculate using the full rate precision, never the rounded display string.
 export function investmentDailyRate(term: string): number | null {
   if (!isInvestmentDuration(term)) return null;
   const days = Number(term);
   if (days < 8 || days > 32) return null;
-  return 2.5 + (days - 8) / 24;
+  return 2.5 + ((days - 8) / 24) * 1.5;
 }
 // Simple-interest preview: daily profit is based on principal, not reinvested profits.
 export function investmentPreview(amount: number, term: string, startDate: Date) {

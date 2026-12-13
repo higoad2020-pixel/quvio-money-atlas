@@ -81,4 +81,4 @@
 - [x] Add a synchronized days input and slider above the existing plan cards in Quvio colors.
 - [x] Verify selection, refreshed links, demo activation validation, and phone layout.
 - [x] Calculate custom-duration rates across 8–32 days and verify profit previews and demo activation.
-- [x] Apply the confirmed even 2.50%–3.50% rate formula to custom durations and all preset cards, replacing prior middle rates.
+- [x] Apply the confirmed even 2.50%–4.00% rate formula to custom durations and all preset cards, replacing prior rates.

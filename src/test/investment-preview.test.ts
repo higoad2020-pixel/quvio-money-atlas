@@ -10,15 +10,15 @@ describe("Investment plan previews", () => {
     const preview = investmentPreview(100, "15", new Date(2026, 11, 13));
     expect(preview.endDate).toEqual(new Date(2026, 11, 28));
     expect(preview.valid).toBe(true);
-    expect(preview.dailyProfit).toBeCloseTo(2.7916666667, 8);
-    expect(preview.totalProfit).toBe(41.875);
+    expect(preview.dailyProfit).toBe(2.9375);
+    expect(preview.totalProfit).toBe(44.0625);
   });
-  it.each([["12", 2.6666666667], ["20", 3], ["28", 3.3333333333]])("interpolates the daily rate for %s days", (days, rate) => {
+  it.each([["12", 2.75], ["20", 3.25], ["28", 3.75]])("interpolates the daily rate for %s days", (days, rate) => {
     expect(investmentDailyRate(days)).toBeCloseTo(rate, 8);
   });
   it("increases by the same amount each day across the full range", () => {
     for (let days = 8; days < 32; days += 1) {
-      expect(investmentDailyRate(String(days + 1))! - investmentDailyRate(String(days))!).toBeCloseTo(1 / 24, 10);
+      expect(investmentDailyRate(String(days + 1))! - investmentDailyRate(String(days))!).toBeCloseTo(1.5 / 24, 10);
     }
   });
   it("does not extrapolate rates beyond the supplied 8–32 day range", () => {
@@ -33,9 +33,9 @@ describe("Investment plan previews", () => {
   });
   it.each([
     ["8", 2.5, 20],
-    ["16", 2.8333333333, 45.3333333333],
-    ["24", 3.1666666667, 76],
-    ["32", 3.5, 112],
+    ["16", 3, 48],
+    ["24", 3.5, 84],
+    ["32", 4, 128],
   ])("calculates daily and full-term profit for %s days", (term, daily, total) => {
     const preview = investmentPreview(100, term, new Date(2026, 11, 13));
     expect(preview.dailyProfit).toBeCloseTo(daily, 8);
@@ -56,8 +56,8 @@ describe("Investment plan previews", () => {
 
   it("scales profit with the entered principal without compounding", () => {
     const preview = investmentPreview(200, "16", new Date(2026, 11, 13));
-    expect(preview.dailyProfit).toBeCloseTo(5.6666666667, 8);
-    expect(preview.totalProfit).toBeCloseTo(90.6666666667, 8);
+    expect(preview.dailyProfit).toBe(6);
+    expect(preview.totalProfit).toBe(96);
   });
 
   it("does not quote profits for invalid amounts", () => {
