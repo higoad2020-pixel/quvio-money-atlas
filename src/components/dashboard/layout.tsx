@@ -153,15 +153,6 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           <Link to="/scanner" className={path === "/scanner" ? "active" : ""}>
             Scanner
           </Link>
-          <Link
-            to="/investments"
-            className={path === "/investments" || path === "/" ? "active" : ""}
-          >
-            Portfolio
-          </Link>
-          <Link to="/earnings" className={path === "/earnings" ? "active" : ""}>
-            Earnings
-          </Link>
           <Link to="/support" className={path === "/support" ? "active" : ""}>
             Help
           </Link>
