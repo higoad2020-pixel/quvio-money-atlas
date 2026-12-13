@@ -323,3 +323,8 @@ export function filterTeamMembers(level: TeamLevel, query: string) {
       (!needle || `${member.name} ${member.email}`.toLowerCase().includes(needle)),
   );
 }
+
+// Illustrative referral sponsor and link only. Never use these as production referral records.
+export const referralSponsor = { name: "Lucas Bennett", code: "2PTCAT6B" };
+export const referralCode = "RDCU5EXI";
+export const referralLink = `https://quvio.com/register?ref=${referralCode}`;

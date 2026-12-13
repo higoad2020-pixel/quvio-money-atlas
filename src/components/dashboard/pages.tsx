@@ -39,6 +39,7 @@ import {
   withdrawalQuote,
 } from "@/data/demo";
 import { TeamMembersPanel } from "@/components/dashboard/team-members";
+import { ReferralLinkCard, ReferralSponsorCard } from "@/components/dashboard/referral-link";
 import {
   Panel,
   PageHeading,
@@ -445,6 +446,8 @@ export function ReferralsPage() {
           detail="No actual commissions recorded"
         />
       </div>
+      <ReferralSponsorCard />
+      <ReferralLinkCard />
       <Panel className="mt-6">
         <div className="section-heading">
           <h2 className="referral-history-title">Referral history</h2>

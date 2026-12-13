@@ -4712,3 +4712,116 @@ th {
     padding: 0 18px 14px;
   }
 }
+
+/* Referral sponsor and referral link cards (Referrals) */
+.referral-sponsor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 16px 20px;
+}
+.referral-sponsor-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--primary) 32%, var(--border));
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+.referral-sponsor-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.referral-sponsor-text span {
+  color: var(--muted-foreground);
+  font-size: calc(10px * var(--text-scale));
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.referral-sponsor-text strong {
+  font-family: var(--font-heading);
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 600;
+}
+.referral-sponsor-code {
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in oklch, var(--primary) 28%, var(--border));
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+  color: var(--primary-light);
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--text-scale));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.referral-link-card {
+  margin-top: 16px;
+  padding: 20px 24px 22px;
+}
+.referral-link-card h3 {
+  font-family: var(--font-heading);
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.referral-link-row {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.referral-link-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 380px;
+  min-width: 0;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--secondary);
+}
+.referral-link-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--foreground);
+  font-size: calc(12px * var(--text-scale));
+}
+.referral-code-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: calc(12px * var(--text-scale));
+}
+.referral-code-box strong {
+  color: var(--primary-light);
+  font-family: var(--font-mono);
+  font-size: calc(14px * var(--text-scale));
+  letter-spacing: 0.05em;
+}
+@media (max-width: 736px) {
+  .referral-sponsor {
+    padding: 14px 16px;
+  }
+  .referral-link-card {
+    padding: 16px 16px 18px;
+  }
+  .referral-code-box {
+    flex: 1 1 100%;
+  }
+}
