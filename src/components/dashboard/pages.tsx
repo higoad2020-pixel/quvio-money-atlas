@@ -13,7 +13,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowLeftRight,
-  Copy,
   ShieldCheck,
   Info,
   Plus,
@@ -444,53 +443,6 @@ export function ReferralsPage() {
           icon={<CircleDollarSign size={18} />}
           detail="No actual commissions recorded"
         />
-      </div>
-      <div className="two-column">
-        <Panel className="form-panel">
-          <h2>Your invitation, your community.</h2>
-          <p className="muted mt-3 mb-6">
-            Your unique referral details will be available once the referral program is connected.
-          </p>
-          <Field label="Referral code">
-            <input readOnly value="Not assigned" />
-          </Field>
-          <Field label="Referral link">
-            <div className="address-field">
-              <input readOnly value="No referral link available" />
-              <Button variant="ghost" disabled aria-label="Copy referral link">
-                <Copy size={16} />
-              </Button>
-            </div>
-          </Field>
-          <Notice>
-            No referral code or shareable link has been generated. Commission rates must come from
-            the real program.
-          </Notice>
-        </Panel>
-        <Panel className="form-panel">
-          <h2>How referrals work</h2>
-          <div className="instruction-list">
-            {[
-              ["Share your invitation", "Use your unique link once the program is available."],
-              [
-                "Meet program requirements",
-                "Qualification depends on the published program rules.",
-              ],
-              [
-                "Track actual commissions",
-                "Only recorded, earned commissions appear in your account.",
-              ],
-            ].map(([h, p], i) => (
-              <div key={h}>
-                <span>{i + 1}</span>
-                <div>
-                  <h3>{h}</h3>
-                  <p>{p}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Panel>
       </div>
       <Panel className="mt-6">
         <div className="section-heading">
