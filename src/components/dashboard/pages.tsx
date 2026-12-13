@@ -140,6 +140,7 @@ export function WithdrawPage() {
             <Field label={`Amount (${asset})`}>
               <div className="address-field">
                 <input
+                  className="withdraw-amount-input"
                   type="number"
                   step="any"
                   min={minimumWithdrawal}
