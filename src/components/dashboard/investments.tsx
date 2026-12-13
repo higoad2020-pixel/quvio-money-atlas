@@ -16,7 +16,6 @@ function InvestmentBalance({ className }: { className: string }) {
         Available demo balance
       </p>
       <strong className="financial">{money(demoPortfolio.available)}</strong>
-      <span className="small-demo">NOT REAL FUNDS</span>
     </Panel>
   );
 }

@@ -4128,7 +4128,21 @@ th {
   }
   .investment-balance-mobile {
     display: block;
-    margin: 20px 0 16px;
+    margin: 14px 0 10px;
+    padding: 12px 14px;
+  }
+  .investment-balance-mobile > .balance-method-label {
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 11px;
+  }
+  .investment-balance-mobile .deposit-method-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .investment-balance-mobile > strong {
+    font-size: 20px;
+    margin: 0;
   }
 }
 @media (max-width: 736px) {
