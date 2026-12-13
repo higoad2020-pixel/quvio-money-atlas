@@ -1325,10 +1325,12 @@ td {
   margin-top: 0;
 }
 .withdraw-balance .balance-panel {
-  padding: 24px 28px;
+  padding: 28px 28px 28px;
 }
 .withdraw-balance .balance-panel > strong {
   margin-bottom: 0;
+  line-height: 1;
+  padding-bottom: 2px;
 }
 .form-hint {
   font-size: 10px;
