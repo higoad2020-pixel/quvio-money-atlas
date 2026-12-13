@@ -4752,7 +4752,7 @@ th {
   padding: 8px 14px;
   border: 1px solid color-mix(in oklch, var(--primary) 28%, var(--border));
   border-radius: 8px;
-  background: color-mix(in oklch, var(--primary) 8%, transparent);
+  background: transparent;
   color: var(--primary-light);
   font-family: var(--font-mono);
   font-size: calc(12px * var(--text-scale));
