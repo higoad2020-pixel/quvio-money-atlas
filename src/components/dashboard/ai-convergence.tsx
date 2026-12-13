@@ -1,12 +1,16 @@
-import { Panel } from "./shared";
+import { useState } from "react";
+import { Button, Panel } from "./shared";
 
 /** Static presentation from the supplied HTML; no agents or trading are connected. */
 export function AIConvergence() {
+  const [activationRequested, setActivationRequested] = useState(false);
   return (
     <Panel className="ai-convergence">
       <div className="section-heading">
         <h2>Crypto AI Convergence</h2>
-        <span className="small-demo">DEMO</span>
+        <Button size="sm" onClick={() => setActivationRequested(true)}>
+          Activate bot
+        </Button>
       </div>
       <div
         className="pipeline-scroll"
@@ -240,6 +244,12 @@ export function AIConvergence() {
       <p className="pipeline-disclaimer">
         Illustrative pipeline only. No AI modules or trading are connected.
       </p>
+      {activationRequested && (
+        <p className="pipeline-disclaimer" role="status">
+          Bot activation is unavailable in this demo. No bot has been activated and no trades will
+          be placed.
+        </p>
+      )}
     </Panel>
   );
 }
