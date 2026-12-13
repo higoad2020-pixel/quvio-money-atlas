@@ -3038,11 +3038,16 @@ th {
 .deposit-balance-panel {
   flex: 0 0 auto;
   min-width: 260px;
-  padding: 16px 20px;
+  padding: 12px 20px 8px;
+}
+.deposit-balance-panel > p {
+  margin-top: 0;
+  margin-bottom: 5px;
 }
 .deposit-balance-panel > strong {
-  font-size: 24px;
+  font-size: 22px;
   margin-bottom: 0;
+  line-height: 1.15;
 }
 .deposit-page form {
   max-width: 1120px;
