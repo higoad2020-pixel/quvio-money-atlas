@@ -1,0 +1,131 @@
+// Illustrative fixtures only. Never use these as production financial records.
+export const demoPortfolio = {
+  total: 48250.84,
+  available: 12450.0,
+  invested: 35000,
+  earnings: 800.84,
+};
+export type Transaction = {
+  id: string;
+  type: string;
+  amount: number;
+  asset: string;
+  date: string;
+  status: string;
+  network: string;
+};
+export const demoTransactions: Transaction[] = [
+  {
+    id: "DEMO-008",
+    type: "Deposit",
+    amount: 2500,
+    asset: "USDT",
+    date: "2026-12-12",
+    status: "Completed",
+    network: "Ethereum",
+  },
+  {
+    id: "DEMO-007",
+    type: "Withdrawal",
+    amount: -450,
+    asset: "USDT",
+    date: "2026-12-11",
+    status: "Pending",
+    network: "Ethereum",
+  },
+  {
+    id: "DEMO-006",
+    type: "Earnings",
+    amount: 125.5,
+    asset: "USDT",
+    date: "2026-12-10",
+    status: "Completed",
+    network: "Ethereum",
+  },
+  {
+    id: "DEMO-005",
+    type: "Deposit",
+    amount: 1800,
+    asset: "USDT",
+    date: "2026-12-09",
+    status: "Completed",
+    network: "Tron",
+  },
+  {
+    id: "DEMO-004",
+    type: "Withdrawal",
+    amount: -320,
+    asset: "USDT",
+    date: "2026-12-08",
+    status: "Completed",
+    network: "Ethereum",
+  },
+  {
+    id: "DEMO-003",
+    type: "Deposit",
+    amount: 1000,
+    asset: "USDT",
+    date: "2026-12-07",
+    status: "Pending",
+    network: "Tron",
+  },
+  {
+    id: "DEMO-002",
+    type: "Earnings",
+    amount: 85.34,
+    asset: "USDT",
+    date: "2026-12-06",
+    status: "Completed",
+    network: "Ethereum",
+  },
+  {
+    id: "DEMO-001",
+    type: "Deposit",
+    amount: 4500,
+    asset: "USDT",
+    date: "2026-11-28",
+    status: "Completed",
+    network: "Ethereum",
+  },
+];
+export const money = (value: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+export function withdrawalQuote(amount: number, balance: number) {
+  const fee = 2.5;
+  return {
+    fee,
+    net: Math.max(0, amount - fee),
+    valid: Number.isFinite(amount) && amount > fee && amount <= balance,
+  };
+}
+export function filterTransactions(
+  rows: Transaction[],
+  type: string,
+  query: string,
+  from: string,
+  to: string,
+) {
+  return rows.filter(
+    (row) =>
+      (type === "All" || row.type === type) &&
+      `${row.type} ${row.asset} ${row.id}`.toLowerCase().includes(query.toLowerCase()) &&
+      (!from || row.date >= from) &&
+      (!to || row.date <= to),
+  );
+}
+export const pageHead = (title: string) => ({
+  meta: [
+    { title: `${title} · Quvio` },
+    {
+      name: "description",
+      content: `Quvio ${title.toLowerCase()} — a clearly labeled cryptocurrency dashboard demo.`,
+    },
+    { property: "og:title", content: `${title} · Quvio` },
+    {
+      property: "og:description",
+      content: "Your portfolio, in perspective. Cryptocurrency dashboard demo.",
+    },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ],
+});
