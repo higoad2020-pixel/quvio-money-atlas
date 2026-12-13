@@ -1355,20 +1355,20 @@ td {
   text-align: right;
 }
 .withdraw-summary > .withdraw-summary-wallet {
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
 }
 .withdraw-summary-wallet > span {
   flex-shrink: 0;
   font-size: 9px;
 }
-.withdraw-summary-address {
+.withdraw-summary > .withdraw-summary-wallet > .withdraw-summary-address {
   min-width: 0;
   overflow-x: auto;
   white-space: nowrap;
-  font-size: 7px;
-  text-align: right;
+  font-size: 10px;
+  text-align: left;
   scrollbar-width: none;
 }
 .withdraw-summary-address::-webkit-scrollbar {
