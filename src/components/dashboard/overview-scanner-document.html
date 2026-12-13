@@ -1598,6 +1598,21 @@ body { zoom: 1.15; }
       min-height: 0;
       overscroll-behavior: contain;
     }
+    /* Show the full L2 book; only the surrounding page scrolls. */
+    #routeModal {
+      position: absolute;
+      top: 0;
+      height: auto;
+      overflow: visible;
+      align-items: flex-start;
+    }
+    #routeModal > div {
+      max-height: none;
+    }
+    #routeModal > div > div:nth-child(2) {
+      overflow: visible;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 
@@ -3351,8 +3366,14 @@ body { zoom: 1.15; }
           if (booted) return;
           booted = true;
           document.body.dataset.scannerReady = 'true';
-          const publishHeight = () => parent.postMessage({type:'quvio-scanner-height',height:document.body.getBoundingClientRect().height},'*');
-          new ResizeObserver(publishHeight).observe(document.body);
+          const publishHeight = () => {
+            const bodyHeight = document.body.getBoundingClientRect().height;
+            const popupHeight = routeModal.classList.contains('hidden') ? 0 : routeModal.getBoundingClientRect().height;
+            parent.postMessage({type:'quvio-scanner-height',height:Math.max(bodyHeight, popupHeight)},'*');
+          };
+          const contentObserver = new ResizeObserver(publishHeight);
+          contentObserver.observe(document.body);
+          contentObserver.observe(routeModal);
           publishHeight();
 
           // Keep popup placement inside the visible portion of the host page.
@@ -3367,7 +3388,8 @@ body { zoom: 1.15; }
           let wasDialogOpen = false;
           const publishDialog = () => {
             const open = !routeModal.classList.contains('hidden') || !webhookModal.classList.contains('hidden');
-            if (open && !wasDialogOpen) parent.postMessage({ type: 'quvio-scanner-dialog', open: true }, '*');
+            publishHeight();
+            if (open && !wasDialogOpen) parent.postMessage({ type: 'quvio-scanner-dialog', open: true, full: !routeModal.classList.contains('hidden') }, '*');
             wasDialogOpen = open;
           };
           const dialogObserver = new MutationObserver(publishDialog);

@@ -84,7 +84,7 @@ function ScannerEmbed({
     const receive = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow) return;
       if (event.data?.type === "quvio-scanner-dialog" && event.data.open === true) {
-        frame.current?.scrollIntoView({ block: "center", behavior: "instant" });
+        frame.current?.scrollIntoView({ block: event.data.full === true ? "start" : "center", behavior: "instant" });
         publishViewport();
         return;
       }
