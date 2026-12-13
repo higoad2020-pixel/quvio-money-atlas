@@ -4769,14 +4769,20 @@ th {
   font-weight: 600;
   margin-bottom: 14px;
 }
+.referral-link-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.referral-link-action {
+  margin-left: auto;
+}
 .referral-link-field {
   display: flex;
   align-items: center;
   gap: 12px;
-  flex: 1 1 380px;
+  flex: 0 0 50%;
   min-width: 0;
-  width: 50%;
-  margin-inline: auto;
   padding: 8px 8px 8px 16px;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -4799,7 +4805,13 @@ th {
     padding: 16px 16px 18px;
   }
   .referral-link-field {
-    width: 100%;
+    flex: 0 0 100%;
+  }
+  .referral-link-row {
+    flex-wrap: wrap;
+  }
+  .referral-link-action {
+    margin-left: 0;
   }
 }
 
