@@ -126,3 +126,9 @@
 - [x] Verify the block updates with the entered amount on desktop and phones.
 - [x] Remove the Strategy overview heading, status tag, placeholder note and performance rows; set the Investment preview title to 19px.
 - [x] Verify the panel on desktop and phones.
+
+# Overview label cleanup
+
+- [x] Remove DEMO BALANCE, the not-a-real-balance line, the four stat-card disclaimers, and the "Demo workspace · No real funds" footer line from every page.
+- [x] Rename "Illustrative portfolio" to "Current portfolio" and "Completed investments" to "Total profit".
+- [x] Verify the Overview page and footer in the browser and run the tests.

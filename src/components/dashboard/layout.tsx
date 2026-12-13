@@ -250,9 +250,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           {children}
           <footer className="page-footer">
             <span>© 2026 Quvio. Your portfolio, in perspective.</span>
-            <span>
-              <ShieldCheck size={13} /> Demo workspace · No real funds
-            </span>
           </footer>
         </main>
       </div>

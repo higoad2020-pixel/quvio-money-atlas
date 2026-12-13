@@ -114,7 +114,7 @@ export function StatCard({
   label: string;
   value: string;
   icon: ReactNode;
-  detail: string;
+  detail?: string;
 }) {
   return (
     <Panel className="stat-card">
@@ -123,7 +123,7 @@ export function StatCard({
         <span className="stat-icon">{icon}</span>
       </div>
       <strong className="financial">{value}</strong>
-      <p>{detail}</p>
+      {detail ? <p>{detail}</p> : null}
     </Panel>
   );
 }

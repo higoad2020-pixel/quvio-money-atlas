@@ -40,7 +40,6 @@ export function PortfolioCard() {
           <Wallet size={16} />
           Total portfolio value
         </span>
-        <span className="small-demo">DEMO BALANCE</span>
       </div>
       <div className="portfolio-value financial">
         $48,250<span>.84</span>
@@ -48,9 +47,8 @@ export function PortfolioCard() {
       </div>
       <p className="portfolio-caption">
         <span className="positive">
-          <TrendingUp size={14} /> Illustrative portfolio
+          <TrendingUp size={14} /> Current portfolio
         </span>
-        <span>Not a real account balance</span>
       </p>
       <div className="portfolio-bottom">
         <div>
@@ -199,26 +197,14 @@ export function OverviewPage() {
               label="Total deposits"
               value="$24,800.00"
               icon={<ArrowDownToLine size={17} />}
-              detail="Illustrative lifetime deposits"
             />
             <StatCard
               label="Total withdrawals"
               value="$3,250.00"
               icon={<ArrowUpFromLine size={17} />}
-              detail="Illustrative lifetime withdrawals"
             />
-            <StatCard
-              label="Active investments"
-              value="0"
-              icon={<Layers size={17} />}
-              detail="No investment products connected"
-            />
-            <StatCard
-              label="Completed investments"
-              value="0"
-              icon={<CircleCheck size={17} />}
-              detail="Your completed positions appear here"
-            />
+            <StatCard label="Active investments" value="0" icon={<Layers size={17} />} />
+            <StatCard label="Total profit" value="0" icon={<CircleCheck size={17} />} />
           </div>
         </div>
         <PerformanceChart />
