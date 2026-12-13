@@ -132,12 +132,12 @@ export function WithdrawPage() {
               <input
                 required
                 minLength={12}
-                placeholder="Enter a destination wallet address"
+                placeholder={`Enter your ${selected.name} wallet address`}
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
               />
             </Field>
-            <Field label={`Amount (${asset})`}>
+            <Field label="Amount (USD)">
               <div className="address-field">
                 <input
                   className="withdraw-amount-input"
@@ -160,7 +160,7 @@ export function WithdrawPage() {
             </Field>
             <div className="detail-list">
               <div>
-                <span>Demo available balance</span>
+                <span>Available balance</span>
                 <strong className="financial">
                   {demoPortfolio.available.toFixed(2)} {asset}
                 </strong>

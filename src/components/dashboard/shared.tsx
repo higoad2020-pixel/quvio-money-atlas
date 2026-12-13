@@ -211,17 +211,30 @@ export function TransactionTable({
         </div>
       )}
       <Dialog open={!!selected} onOpenChange={(v) => !v && setSelected(null)}>
-        <DialogContent className="rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-md">
+        <DialogContent
+          className="rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-md"
+          aria-describedby={undefined}
+        >
           <DialogTitle>Transaction details</DialogTitle>
-          <DialogDescription>Illustrative demo record, not a real transaction.</DialogDescription>
           {selected && (
             <div className="detail-list">
-              {Object.entries(selected).map(([key, value]) => (
-                <div key={key}>
-                  <span className="capitalize muted">{key}</span>
-                  <span>{key === "amount" ? money(Number(value)) : value}</span>
-                </div>
-              ))}
+              {Object.entries(selected)
+                .filter(
+                  ([key]) =>
+                    selected.type !== "Withdrawal" || (key !== "type" && key !== "network"),
+                )
+                .map(([key, value]) => (
+                  <div key={key}>
+                    <span className="capitalize muted">
+                      {key === "id"
+                        ? "Tx Id"
+                        : key === "asset" && selected.type === "Withdrawal"
+                          ? "Payment System"
+                          : key}
+                    </span>
+                    <span>{key === "amount" ? money(Number(value)) : value}</span>
+                  </div>
+                ))}
             </div>
           )}
         </DialogContent>
