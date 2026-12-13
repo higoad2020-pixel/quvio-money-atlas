@@ -95,6 +95,11 @@
 - [x] Change the minimum withdrawal note to "Minimum withdrawal: 2 USD".
 - [x] Verify the summary on desktop and phones and run the withdrawal tests.
 
+# Withdraw payment preview
+
+- [x] Title the summary box "Payment preview", move it below the withdrawal button on phones, and drop the empty-address placeholder.
+- [x] Verify the title, ordering, and removed placeholder on desktop and phones.
+
 # Deposit Continue and wallet details
 
 - [x] Remove Deposit Back buttons, center and widen Continue, and place QR and wallet details on the right after Continue.

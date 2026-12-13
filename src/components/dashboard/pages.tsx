@@ -195,6 +195,7 @@ export function WithdrawPage() {
             <strong className="financial">{money(demoPortfolio.available)}</strong>
           </Panel>
           <Panel className="withdraw-summary">
+            <h3 className="withdraw-summary-title">Payment preview</h3>
             <div>
               <span>Amount</span>
               <strong className="financial">{money(Number(amount) || 0)}</strong>
@@ -213,9 +214,7 @@ export function WithdrawPage() {
             </div>
             <div className="withdraw-summary-wallet">
               <span>Wallet address</span>
-              <strong className="withdraw-summary-address">
-                {address.trim() || "Enter your wallet address"}
-              </strong>
+              <strong className="withdraw-summary-address">{address.trim()}</strong>
             </div>
           </Panel>
         </div>

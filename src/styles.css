@@ -1336,6 +1336,13 @@ td {
   margin-top: 14px;
   padding: 4px 20px;
 }
+.withdraw-summary-title {
+  margin: 0;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+}
 .withdraw-summary > div {
   display: flex;
   justify-content: space-between;
@@ -4272,7 +4279,13 @@ th {
 }
 @media (max-width: 977.5px) {
   .withdraw-balance {
+    display: contents;
+  }
+  .withdraw-balance > .balance-panel {
     order: -1;
+  }
+  .withdraw-balance > .withdraw-summary {
+    order: 1;
   }
   .investment-side-panels {
     display: contents;
