@@ -225,10 +225,6 @@ export function InvestmentsPage() {
               </div>
             ))}
           </div>
-          <p className="investment-provider-note">
-            Principal{preview?.valid ? ` (${money(preview.principal)})` : ""} is returned at the end
-            of the plan.
-          </p>
           {activeBot && (
             <div className="investment-activation-status" role="status">
               <span>
@@ -252,9 +248,6 @@ export function InvestmentsPage() {
           >
             {activeBot ? "Stop demo bot" : "Activate Bot"}
           </Button>
-          <p className="investment-provider-note">
-            <ShieldCheck size={14} /> No provider connected. No funds will move.
-          </p>
         </Panel>
         <aside className="investment-side-panels" aria-label="Investment information">
           <InvestmentBalance className="investment-balance-desktop" />

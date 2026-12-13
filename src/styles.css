@@ -3928,8 +3928,7 @@ th {
   letter-spacing: -0.8px;
   margin: 12px 0;
 }
-.investment-builder-heading p,
-.investment-provider-note {
+.investment-builder-heading p {
   color: var(--muted-foreground);
   font-size: 11px;
   line-height: 1.8;
@@ -4117,13 +4116,6 @@ th {
 }
 .investment-balance-mobile {
   display: none;
-}
-.investment-provider-note {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  margin: 12px 0 0;
 }
 .investment-side-panels {
   display: grid;
