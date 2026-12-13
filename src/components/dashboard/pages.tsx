@@ -449,9 +449,6 @@ export function ReferralsPage() {
       <ReferralSponsorCard />
       <ReferralLinkCard />
       <Panel className="mt-6">
-        <div className="section-heading">
-          <h2 className="referral-history-title">Referral history</h2>
-        </div>
         <TeamMembersPanel />
       </Panel>
     </>
