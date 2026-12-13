@@ -33,6 +33,7 @@ use the editor.
 
 ## Dashboard architecture
 
+- Share Deposit and Withdraw payment cards in `src/components/dashboard/payment-methods.tsx`, because both pages must retain identical options, uploaded logos, and selection styling.
 - Keep the existing React/Vite TanStack file router; do not add backend handlers, because Phase 1 is client-side presentation only.
 - Keep all illustrative financial fixtures in src/data/demo.ts, because demo values must never be confused with production records.
 - Share dashboard layout and presentation in src/components/dashboard; use individual route files for each page, because all navigation must be directly addressable.

@@ -4,7 +4,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  Check,
   CheckCircle2,
   Clock3,
   Copy,
@@ -16,22 +15,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import { demoPortfolio, depositMethods, isDepositAmountValid, money } from "@/data/demo";
-import usdtLogo from "@/assets/usdt.svg.asset.json";
-import trxLogo from "@/assets/trx.svg.asset.json";
-import bnbLogo from "@/assets/bnb.svg.asset.json";
-
-function MethodIcon({ symbol, tone }: { symbol: string; tone: string }) {
-  const logo = symbol === "USDT" ? usdtLogo : symbol === "BNB" ? bnbLogo : trxLogo;
-  return (
-    <img
-      className={`deposit-method-icon ${tone}`}
-      src={logo.url}
-      alt=""
-      width={32}
-      height={32}
-    />
-  );
-}
+import { MethodIcon, PaymentMethodCards } from "./payment-methods";
 
 export function DepositPage() {
   const [amount, setAmount] = useState("100");
@@ -248,37 +232,12 @@ export function DepositPage() {
             </span>
             <h2 id="payment-system-title">Payment System</h2>
           </div>
-          <div
-            className="deposit-method-grid"
-            role="radiogroup"
-            aria-label="Deposit payment system"
-          >
-            {depositMethods.map((method) => (
-              <label
-                className={`deposit-method-option ${selectedId === method.id ? "selected" : ""}`}
-                key={method.id}
-              >
-                <input
-                  type="radio"
-                  name="deposit-method"
-                  value={method.id}
-                  checked={selectedId === method.id}
-                  onChange={() => setSelectedId(method.id)}
-                />
-                <MethodIcon symbol={method.symbol} tone={method.tone} />
-                <span className="deposit-method-copy">
-                  <strong>{method.name}</strong>
-                  <small>{method.symbol}</small>
-                </span>
-                <span className="deposit-radio-mark" aria-hidden="true">
-                  {selectedId === method.id && <Check size={12} strokeWidth={3} />}
-                </span>
-              </label>
-            ))}
-          </div>
-          <div className="deposit-network-note">
-            <span /> {selected.network}
-          </div>
+          <PaymentMethodCards
+            value={selectedId}
+            onChange={setSelectedId}
+            name="deposit-method"
+            label="Deposit payment system"
+          />
         </section>
 
         <div className="deposit-form-actions">

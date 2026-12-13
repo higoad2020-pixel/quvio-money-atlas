@@ -3131,6 +3131,14 @@ th {
   gap: 12px;
   margin-top: 19px;
 }
+.withdraw-payment-methods {
+  margin-bottom: 20px;
+}
+.withdraw-payment-methods h3 {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
 .deposit-method-option {
   position: relative;
   min-width: 0;

@@ -33,6 +33,7 @@ import { Switch } from "@/components/ui/switch";
 import {
   demoPortfolio,
   demoTransactions,
+  depositMethods,
   filterTransactions,
   money,
   withdrawalQuote,
@@ -48,6 +49,7 @@ import {
   StatusBadge,
   StatCard,
 } from "./shared";
+import { PaymentMethodCards } from "./payment-methods";
 function Field({ label, children }: { label: string; children: ReactNode }) {
   const id = useId();
   const connect = (nodes: ReactNode): ReactNode =>
@@ -86,36 +88,12 @@ function AssetSelect({
     </Field>
   );
 }
-function NetworkSelect({
-  asset,
-  value,
-  onChange,
-}: {
-  asset: string;
-  value: string;
-  onChange: (v: string) => void;
-}) {
-  return (
-    <Field label="Network">
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {asset === "BTC" ? (
-          <option>Bitcoin</option>
-        ) : asset === "ETH" ? (
-          <option>Ethereum</option>
-        ) : (
-          <>
-            <option>Ethereum</option>
-            <option>Tron</option>
-          </>
-        )}
-      </select>
-    </Field>
-  );
-}
 export { DepositPage } from "./deposit";
 export function WithdrawPage() {
-  const [asset, setAsset] = useState("USDT");
-  const [network, setNetwork] = useState("Ethereum");
+  const [selectedId, setSelectedId] = useState("bep20-usdt");
+  const selected = depositMethods.find((method) => method.id === selectedId) ?? depositMethods[0]!;
+  const asset = selected.symbol;
+  const network = selected.network;
   const [address, setAddress] = useState("");
   const [amount, setAmount] = useState("");
   const [confirm, setConfirm] = useState(false);
@@ -141,16 +119,17 @@ export function WithdrawPage() {
               }
             }}
           >
-            <div className="form-grid">
-              <AssetSelect
-                value={asset}
-                onChange={(v) => {
-                  setAsset(v);
-                  setNetwork(v === "BTC" ? "Bitcoin" : "Ethereum");
+            <div className="withdraw-payment-methods">
+              <h3>Payment System</h3>
+              <PaymentMethodCards
+                value={selectedId}
+                onChange={(value) => {
+                  setSelectedId(value);
                   setAmount("");
                 }}
+                name="withdraw-method"
+                label="Withdrawal payment system"
               />
-              <NetworkSelect asset={asset} value={network} onChange={setNetwork} />
             </div>
             <Field label="Destination address">
               <input
