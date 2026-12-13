@@ -13,7 +13,6 @@ import {
   ArrowDownToLine,
   ArrowUpFromLine,
   ArrowUpRight,
-  ArrowRight,
   Layers,
   CircleCheck,
   Wallet,
@@ -25,8 +24,8 @@ import {
   Diamond,
   CircleDollarSign,
 } from "lucide-react";
-import { demoPortfolio, demoTransactions, money } from "@/data/demo";
-import { Panel, PageHeading, StatCard, TransactionTable, Button, EmptyState } from "./shared";
+import { demoPortfolio, money } from "@/data/demo";
+import { Panel, PageHeading, StatCard, Button } from "./shared";
 import { OverviewScanner } from "./scanner";
 const points = [
   34, 34.8, 34.4, 35.9, 36.1, 35.8, 38.8, 38.3, 37.6, 38, 37.6, 39.5, 39.1, 40.8, 39.8, 41.2, 42.1,
@@ -224,43 +223,6 @@ export function OverviewPage() {
         <PerformanceChart />
         <OverviewScanner />
       </div>
-      <Panel className="transactions-panel">
-        <div className="section-heading">
-          <div>
-            <h2>Recent transactions</h2>
-            <p>Your latest account activity, at a glance</p>
-          </div>
-          <Link to="/transactions" className="text-link">
-            View all <ArrowUpRight size={15} />
-          </Link>
-        </div>
-        <TransactionTable rows={demoTransactions.slice(0, 4)} compact />
-      </Panel>
-      <Panel className="active-investments">
-        <div className="section-heading">
-          <div>
-            <h2>Active investments</h2>
-            <p>Keep an eye on your investment journey</p>
-          </div>
-          <Link to="/investments" className="text-link">
-            Explore investments <ArrowUpRight size={15} />
-          </Link>
-        </div>
-        <div className="investment-empty">
-          <span className="stat-icon">
-            <Layers size={22} />
-          </span>
-          <div>
-            <h3>Your next chapter starts here</h3>
-            <p>No active positions. Verified investment products will appear once connected.</p>
-          </div>
-          <Button variant="outline" asChild>
-            <Link to="/investments">
-              View investments <ArrowRight size={14} />
-            </Link>
-          </Button>
-        </div>
-      </Panel>
     </>
   );
 }
