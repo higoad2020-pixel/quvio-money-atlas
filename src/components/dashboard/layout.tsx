@@ -145,6 +145,23 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           <ChevronRight size={13} />
           <strong>{current}</strong>
         </div>
+        <nav className="header-navigation" aria-label="Workspace shortcuts">
+          <Link to="/swap" className={path === "/swap" ? "active" : ""}>
+            Swap
+          </Link>
+          <Link
+            to="/investments"
+            className={path === "/investments" || path === "/" ? "active" : ""}
+          >
+            Portfolio
+          </Link>
+          <Link to="/earnings" className={path === "/earnings" ? "active" : ""}>
+            Earnings
+          </Link>
+          <Link to="/support" className={path === "/support" ? "active" : ""}>
+            Help
+          </Link>
+        </nav>
         <div className="topbar-actions">
           <button
             className="icon-button search-trigger"

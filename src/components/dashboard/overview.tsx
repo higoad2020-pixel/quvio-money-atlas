@@ -225,11 +225,40 @@ export function OverviewPage() {
           </Button>
         </div>
       </PageHeading>
-      <div className="overview-top">
-        <PortfolioCard />
+      <div className="mint-overview">
+        <div className="mint-account">
+          <PortfolioCard />
+          <div className="stats-grid">
+            <StatCard
+              label="Total deposits"
+              value="$24,800.00"
+              icon={<ArrowDownToLine size={17} />}
+              detail="Illustrative lifetime deposits"
+            />
+            <StatCard
+              label="Total withdrawals"
+              value="$3,250.00"
+              icon={<ArrowUpFromLine size={17} />}
+              detail="Illustrative lifetime withdrawals"
+            />
+            <StatCard
+              label="Active investments"
+              value="0"
+              icon={<Layers size={17} />}
+              detail="No investment products connected"
+            />
+            <StatCard
+              label="Completed investments"
+              value="0"
+              icon={<CircleCheck size={17} />}
+              detail="Your completed positions appear here"
+            />
+          </div>
+        </div>
+        <PerformanceChart />
         <Panel className="quick-actions">
           <div className="section-heading">
-            <h2>Quick actions</h2>
+            <h2>Manage your funds</h2>
             <ArrowUpRight size={17} />
           </div>
           <p>Your next move, one click away.</p>
@@ -253,35 +282,6 @@ export function OverviewPage() {
             You're exploring a demo workspace
           </div>
         </Panel>
-      </div>
-      <div className="stats-grid">
-        <StatCard
-          label="Total deposits"
-          value="$24,800.00"
-          icon={<ArrowDownToLine size={17} />}
-          detail="Illustrative lifetime deposits"
-        />
-        <StatCard
-          label="Total withdrawals"
-          value="$3,250.00"
-          icon={<ArrowUpFromLine size={17} />}
-          detail="Illustrative lifetime withdrawals"
-        />
-        <StatCard
-          label="Active investments"
-          value="0"
-          icon={<Layers size={17} />}
-          detail="No investment products connected"
-        />
-        <StatCard
-          label="Completed investments"
-          value="0"
-          icon={<CircleCheck size={17} />}
-          detail="Your completed positions appear here"
-        />
-      </div>
-      <div className="overview-middle">
-        <PerformanceChart />
         <Allocation />
       </div>
       <Panel className="transactions-panel">

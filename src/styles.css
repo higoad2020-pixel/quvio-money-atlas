@@ -83,31 +83,31 @@
   color-scheme: dark;
   --success: oklch(0.75 0.142 165);
   --warning: oklch(0.8 0.12 80);
-  --sidebar-surface: oklch(0.163 0.012 285);
-  --primary-light: oklch(0.748 0.139 293);
+  --sidebar-surface: oklch(0.155 0 0);
+  --primary-light: oklch(0.84 0.13 166);
   --asset-orange: oklch(0.76 0.16 65);
   --asset-blue: oklch(0.72 0.11 270);
   --overlay: oklch(0 0 0 / 65%);
   --radius: 0.75rem;
-  --background: oklch(0.144 0.009 285);
+  --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.187 0.015 285);
+  --card: oklch(0.18 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0.018 285);
+  --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.606 0.219 292.7);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.223 0.018 285);
-  --secondary-foreground: oklch(0.95 0.008 285);
-  --muted: oklch(0.223 0.018 285);
-  --muted-foreground: oklch(0.658 0.021 285);
-  --accent: oklch(0.29 0.055 292);
-  --accent-foreground: oklch(0.8 0.1 292);
+  --primary: oklch(0.79 0.16 165);
+  --primary-foreground: oklch(0.18 0.025 166);
+  --secondary: oklch(0.215 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.215 0 0);
+  --muted-foreground: oklch(0.67 0 0);
+  --accent: oklch(0.26 0.035 165);
+  --accent-foreground: oklch(0.84 0.13 166);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 7%);
   --input: oklch(1 0 0 / 10%);
-  --ring: oklch(0.606 0.219 292.7);
+  --ring: oklch(0.79 0.16 165);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -2149,4 +2149,399 @@ td {
 /* Keep screen-reader column labels inside the horizontally scrollable table. */
 th {
   position: relative;
+}
+
+/* Compact mint workspace, inspired by the supplied trading-screen reference. */
+.dashboard {
+  --sidebar-width: 184px;
+}
+.sidebar {
+  padding: 22px 14px 18px;
+}
+.brand {
+  margin: 0 8px 34px;
+  gap: 9px;
+}
+.brand-name {
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+.brand-symbol {
+  width: 29px;
+  height: 29px;
+  font-size: 27px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+.nav-caption {
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+.nav-item {
+  min-height: 37px;
+  font-size: 11px;
+  gap: 10px;
+  border-radius: 4px;
+}
+.nav-item svg {
+  width: 16px;
+  height: 16px;
+}
+.nav-item.active {
+  background: transparent;
+  color: var(--primary);
+}
+.nav-item.active:before {
+  left: -14px;
+  width: 2px;
+  height: 16px;
+}
+.active-dot {
+  display: none;
+}
+.sidebar-help {
+  padding: 12px;
+  background: var(--card);
+  border-radius: 5px;
+}
+.sidebar-help h3 {
+  font-size: 11px;
+}
+.sidebar-help p {
+  font-size: 9px;
+}
+.topbar {
+  height: 64px;
+  padding: 0 28px;
+  background: var(--sidebar-surface);
+  gap: 20px;
+}
+.header-navigation {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.header-navigation a {
+  padding: 7px 12px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  border-radius: 4px;
+}
+.header-navigation a.active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.header-navigation a:hover {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+.topbar-actions {
+  gap: 12px;
+}
+.main-content {
+  padding: 26px 28px 32px;
+  max-width: 1450px;
+}
+.page-heading {
+  margin-bottom: 23px;
+}
+.page-heading h1 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  margin-bottom: 5px;
+}
+.page-heading p {
+  font-size: 10px;
+}
+.panel {
+  border-radius: 5px;
+  background: linear-gradient(145deg, var(--card), var(--sidebar-surface));
+}
+.section-heading {
+  padding: 18px 20px 15px;
+}
+.section-heading h2 {
+  font-size: 13px;
+  font-weight: 500;
+}
+.section-heading p {
+  font-size: 9px;
+}
+.mint-overview {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 2fr);
+  gap: 18px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+.mint-account {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+.mint-account .portfolio-card {
+  padding: 18px 18px 0;
+  min-height: 0;
+  background: var(--card);
+}
+.mint-account .portfolio-top {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.mint-account .portfolio-value {
+  font-size: 30px;
+  margin-top: 14px;
+}
+.mint-account .portfolio-caption {
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 8px;
+}
+.mint-account .portfolio-bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 16px 0;
+  margin-top: 15px;
+}
+.mint-account .portfolio-bottom > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 0;
+  border-left: 0;
+}
+.mint-account .portfolio-bottom span {
+  font-size: 9px;
+}
+.mint-account .portfolio-bottom strong {
+  font-size: 11px;
+  margin-top: 0;
+}
+.mint-account .portfolio-decoration {
+  display: none;
+}
+.mint-account .stats-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.mint-account .stat-card {
+  padding: 12px;
+}
+.mint-account .stat-top {
+  font-size: 9px;
+  margin-bottom: 9px;
+}
+.mint-account .stat-icon {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+}
+.mint-account .stat-icon svg {
+  width: 13px;
+  height: 13px;
+}
+.mint-account .stat-card > strong {
+  font-size: 15px;
+}
+.mint-account .stat-card > p {
+  font-size: 8px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+.mint-overview .performance-panel {
+  min-height: 435px;
+  display: flex;
+  flex-direction: column;
+}
+.mint-overview .performance-chart {
+  height: 290px;
+  flex: 1;
+  margin-top: 18px;
+}
+.chart-ranges {
+  border: none;
+  background: transparent;
+}
+.chart-ranges button.active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.chart-summary > strong {
+  font-size: 22px;
+}
+.mint-overview .quick-actions {
+  display: block;
+}
+.mint-overview .quick-action-grid {
+  grid-template-columns: 1fr 1fr;
+  padding: 18px;
+  gap: 10px;
+}
+.mint-overview .quick-action-grid a {
+  flex-direction: row;
+  justify-content: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  gap: 8px;
+  font-size: 10px;
+}
+.mint-overview .quick-action-grid a > span {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+}
+.mint-overview .quick-action-grid a:hover {
+  background: var(--accent);
+}
+.mint-overview .quick-note {
+  margin: 0 18px;
+  font-size: 8px;
+}
+.mint-overview .allocation-panel {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  padding-bottom: 16px;
+  align-items: center;
+}
+.mint-overview .allocation-panel .section-heading {
+  grid-column: 1 / -1;
+}
+.mint-overview .allocation-donut {
+  width: 132px;
+  height: 132px;
+  margin: 8px auto;
+}
+.mint-overview .allocation-donut > div {
+  width: 109px;
+  height: 109px;
+}
+.mint-overview .allocation-legend {
+  padding: 0 22px 0 4px;
+}
+.transactions-panel {
+  margin-bottom: 18px;
+}
+.table-scroll th {
+  font-size: 9px;
+}
+.table-scroll td {
+  font-size: 10px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+.transaction-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 5px;
+}
+.investment-empty {
+  padding: 18px 20px;
+}
+.page-footer {
+  margin-top: 24px;
+  font-size: 9px;
+}
+@media (min-width: 1500px) {
+  .main-content {
+    padding-top: 32px;
+  }
+}
+@media (max-width: 1050px) {
+  .dashboard {
+    --sidebar-width: 164px;
+  }
+  .header-navigation {
+    gap: 0;
+  }
+  .header-navigation a {
+    padding: 6px 9px;
+  }
+  .main-content {
+    padding: 24px 20px;
+  }
+  .topbar {
+    padding: 0 20px;
+  }
+  .mint-overview {
+    grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.6fr);
+    gap: 12px;
+  }
+  .mint-overview .allocation-panel {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+  .mint-overview .performance-panel .section-heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .header-navigation {
+    display: none;
+  }
+  .mint-overview {
+    grid-template-columns: 1fr;
+  }
+  .mint-account {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .mint-overview .performance-panel {
+    min-height: 365px;
+  }
+  .mint-overview .performance-chart {
+    height: 240px;
+  }
+}
+@media (max-width: 640px) {
+  .dashboard {
+    --sidebar-width: 0px;
+  }
+  .sidebar {
+    width: 220px;
+  }
+  .topbar {
+    height: 60px;
+    padding: 0 16px;
+  }
+  .main-content {
+    padding: 22px 16px 120px;
+  }
+  .mint-account {
+    grid-template-columns: 1fr;
+  }
+  .mint-account .portfolio-value {
+    font-size: 34px;
+  }
+  .mint-account .portfolio-bottom {
+    grid-template-columns: 1fr;
+  }
+  .mint-overview .performance-panel {
+    min-height: 350px;
+  }
+  .mint-overview .performance-panel .section-heading {
+    gap: 12px;
+  }
+  .mint-overview .allocation-panel {
+    grid-template-columns: 135px minmax(0, 1fr);
+  }
+  .mint-overview .allocation-legend {
+    padding: 0 15px 0 0;
+  }
+  .mint-overview .allocation-donut {
+    width: 110px;
+    height: 110px;
+  }
+  .mint-overview .allocation-donut > div {
+    width: 90px;
+    height: 90px;
+  }
+  .mint-overview .quick-action-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }

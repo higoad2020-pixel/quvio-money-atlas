@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,11 +28,14 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Dashboard architecture
+
 - Keep the existing React/Vite TanStack file router; do not add backend handlers, because Phase 1 is client-side presentation only.
 - Keep all illustrative financial fixtures in src/data/demo.ts, because demo values must never be confused with production records.
 - Share dashboard layout and presentation in src/components/dashboard; use individual route files for each page, because all navigation must be directly addressable.
 - Store filters and tab state in validated URL search parameters, because shared and refreshed links must preserve views.
 - Financial forms only validate or preview inputs; never fabricate provider addresses, products, quotes, or successful transfers.
+- Use semantic tokens in src/styles.css for the shared mint-and-charcoal theme and the mint-overview grid for the chart-led overview, so every existing page shares one visual language without changing financial logic.
