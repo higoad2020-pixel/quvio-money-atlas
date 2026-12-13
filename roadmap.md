@@ -85,7 +85,7 @@
 
 # Withdraw balance box spacing
 
-- [x] Make the "Available demo balance" box compact with equal space above the label and below the amount.
+- [x] Give the "Available demo balance" box more room above the label, keeping the top and bottom space equal.
 - [x] Verify the box on desktop and phones without changing Deposit or Investments.
 
 # Deposit Continue and wallet details
