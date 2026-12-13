@@ -427,13 +427,13 @@ h3 {
   margin-left: var(--sidebar-width);
   transition: margin-left 0.2s;
 }
-/* Header and overview text scale: 1 everywhere else, 1.15 in these two scopes. */
+/* Header and overview text scale: 1 everywhere else, 1.20 in these two scopes. */
 :root {
   --text-scale: 1;
 }
 .topbar,
 .overview-page {
-  --text-scale: 1.15;
+  --text-scale: 1.2;
 }
 
 .topbar {

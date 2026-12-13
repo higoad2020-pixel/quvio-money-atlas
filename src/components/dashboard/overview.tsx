@@ -121,7 +121,7 @@ export function PerformanceChart() {
                 axisLine={false}
                 tickLine={false}
                 minTickGap={45}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 11.5 }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                 tickFormatter={(v) =>
                   range === "1Y"
                     ? ([
@@ -148,7 +148,7 @@ export function PerformanceChart() {
                 tickFormatter={(v) => `$${v / 1000}k`}
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 11.5 }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
               />
               <Tooltip
                 contentStyle={{
