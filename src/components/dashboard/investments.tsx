@@ -91,7 +91,7 @@ function PositionCard({
         </div>
         <div className="position-tile">
           <span>Term</span>
-          <strong>{position.term}d</strong>
+          <strong>{position.term} days</strong>
         </div>
         <div className="position-tile">
           <span>Earned</span>
@@ -296,7 +296,7 @@ export function InvestmentsPage() {
               >
                 <strong>
                   {days}
-                  <small>d</small>
+                  <small>days</small>
                 </strong>
                 <span>{rate} daily</span>
               </Link>
