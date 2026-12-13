@@ -1207,6 +1207,12 @@ td {
 .detail-list strong {
   font-weight: 500;
 }
+.withdraw-review-address {
+  min-width: 0;
+  max-width: 65%;
+  white-space: nowrap;
+  overflow-x: auto;
+}
 .wallet-placeholder {
   display: flex;
   flex-direction: column;

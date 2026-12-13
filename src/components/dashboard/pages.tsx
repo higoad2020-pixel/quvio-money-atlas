@@ -93,7 +93,6 @@ export function WithdrawPage() {
   const [selectedId, setSelectedId] = useState("bep20-usdt");
   const selected = depositMethods.find((method) => method.id === selectedId) ?? depositMethods[0]!;
   const asset = "USDT";
-  const network = selected.network;
   const [address, setAddress] = useState("");
   const [amount, setAmount] = useState("");
   const [confirm, setConfirm] = useState(false);
@@ -221,15 +220,13 @@ export function WithdrawPage() {
             </strong>
           </div>
           <div>
-            <span>Network</span>
-            <strong>{network}</strong>
+            <span>Wallet address</span>
+            <span className="withdraw-review-address" tabIndex={0} title={address}>
+              {address}
+            </span>
           </div>
           <div>
-            <span>Destination</span>
-            <span className="break-all text-right max-w-[65%]">{address}</span>
-          </div>
-          <div>
-            <span>Net amount</span>
+            <span>Total</span>
             <strong>
               {quote.net.toFixed(2)} {asset}
             </strong>
