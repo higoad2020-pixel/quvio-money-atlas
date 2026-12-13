@@ -16,11 +16,11 @@ describe("Referral commission tiers", () => {
   it("lists five levels with the supplied rates", () => {
     expect(referralLevels.map((level) => level.level)).toEqual([1, 2, 3, 4, 5]);
     expect(referralLevels.map((level) => level.rate)).toEqual([
-      "4–7%",
-      "1.5%",
-      "1.5%",
-      "1.5%",
-      "0.5%",
+      "6%",
+      "3%",
+      "2%",
+      "2%",
+      "1%",
     ]);
   });
 

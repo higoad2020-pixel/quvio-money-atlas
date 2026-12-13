@@ -339,9 +339,9 @@ export type ReferralLevel = {
 };
 
 export const referralLevels: ReferralLevel[] = [
-  { level: 1, rate: "4–7%", source: "Direct invitations", members: 0, earned: 0 },
-  { level: 2, rate: "1.5%", source: "Team bonus", members: 0, earned: 0 },
-  { level: 3, rate: "1.5%", source: "Team bonus", members: 0, earned: 0 },
-  { level: 4, rate: "1.5%", source: "Team bonus", members: 0, earned: 0 },
-  { level: 5, rate: "0.5%", source: "Team bonus", members: 0, earned: 0 },
+  { level: 1, rate: "6%", source: "Direct invitations", members: 0, earned: 0 },
+  { level: 2, rate: "3%", source: "Team bonus", members: 0, earned: 0 },
+  { level: 3, rate: "2%", source: "Team bonus", members: 0, earned: 0 },
+  { level: 4, rate: "2%", source: "Team bonus", members: 0, earned: 0 },
+  { level: 5, rate: "1%", source: "Team bonus", members: 0, earned: 0 },
 ];
