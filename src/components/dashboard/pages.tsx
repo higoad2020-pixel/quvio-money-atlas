@@ -131,7 +131,7 @@ export function WithdrawPage() {
                 label="Withdrawal payment system"
               />
             </div>
-            <Field label="Destination address">
+            <Field label="Wallet address">
               <input
                 required
                 minLength={12}
@@ -175,13 +175,13 @@ export function WithdrawPage() {
                 </strong>
               </div>
               <div>
-                <span>Illustrative fee</span>
+                <span>Fee</span>
                 <span className="financial">
                   {quote.fee.toFixed(2)} {asset}
                 </span>
               </div>
               <div>
-                <span>You would receive</span>
+                <span>You will receive</span>
                 <strong className="financial">
                   {quote.net.toFixed(2)} {asset}
                 </strong>
@@ -205,16 +205,6 @@ export function WithdrawPage() {
             <p>Available demo balance</p>
             <strong className="financial">{money(demoPortfolio.available)}</strong>
             <span className="small-demo">NOT REAL FUNDS</span>
-          </Panel>
-          <Panel className="form-panel mt-6">
-            <h2>A moment to double-check</h2>
-            <p className="muted mt-4 leading-7">
-              Verify your destination address and network. Network fees may change. The final fee
-              and any withdrawal limits must come from your connected provider.
-            </p>
-            <Notice>
-              This preview checks input format only, not ownership or on-chain address validity.
-            </Notice>
           </Panel>
         </div>
       </div>
