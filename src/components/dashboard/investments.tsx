@@ -3,7 +3,8 @@ import { Link, getRouteApi } from "@tanstack/react-router";
 import { ArrowUpRight, Info, ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
-import { investmentTerms, investmentPreview, money } from "@/data/demo";
+import { demoPortfolio, investmentTerms, investmentPreview, money } from "@/data/demo";
+import { MethodIcon } from "./payment-methods";
 
 const route = getRouteApi("/investments");
 
@@ -119,39 +120,13 @@ export function InvestmentsPage() {
           </p>
         </Panel>
         <aside className="investment-side-panels" aria-label="Investment information">
-          <Panel className="investment-how">
-            <div className="section-heading">
-              <h2>How investing works</h2>
-              <button className="text-link" onClick={() => setDetails(true)}>
-                View guide <ArrowUpRight size={13} />
-              </button>
-            </div>
-            <ol>
-              <li>
-                <span>1</span>
-                <div>
-                  Choose your term<small>8, 16, 24 or 32 days</small>
-                </div>
-              </li>
-              <li>
-                <span>2</span>
-                <div>
-                  Set your amount<small>Preview your allocation in USD</small>
-                </div>
-              </li>
-              <li>
-                <span>3</span>
-                <div>
-                  Review the details<small>Verified rates, fees and risks</small>
-                </div>
-              </li>
-              <li>
-                <span>4</span>
-                <div>
-                  Track your investment<small>Once a provider is connected</small>
-                </div>
-              </li>
-            </ol>
+          <Panel className="balance-panel">
+            <p className="balance-method-label">
+              <MethodIcon symbol="USDT" tone="tether" />
+              Available demo balance
+            </p>
+            <strong className="financial">{money(demoPortfolio.available)}</strong>
+            <span className="small-demo">NOT REAL FUNDS</span>
           </Panel>
           <Panel className="investment-strategy">
             <div className="section-heading">
