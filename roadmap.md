@@ -34,3 +34,8 @@
 
 - [x] Place the supplied live terminal above the existing Overview Scanner in an isolated document.
 - [x] Verify terminal controls, sizing and mobile layout without changing either Scanner.
+
+# Published mobile terminal
+
+- [x] Give the terminal explicit available-width sizing and a stacked mobile toolbar.
+- [x] Verify phone widths, orientation changes, full content height and desktop controls.

@@ -50,8 +50,10 @@ function ScannerEmbed({
   overview?: boolean;
 }) {
   const hydrated = useHydrated();
+  const container = useRef<HTMLElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [contentHeight, setContentHeight] = useState(1);
+  const [contentWidth, setContentWidth] = useState<number>();
   const currentSearch = useRef(search);
   currentSearch.current = search;
 
@@ -110,14 +112,19 @@ function ScannerEmbed({
     if (!hydrated) return;
     let pending = 0;
     const update = () => {
+      const available = container.current?.getBoundingClientRect().width;
+      if (available && available > 0) setContentWidth(available);
       cancelAnimationFrame(pending);
       pending = requestAnimationFrame(publishViewport);
     };
+    const observer = new ResizeObserver(update);
+    if (container.current) observer.observe(container.current);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
     return () => {
       cancelAnimationFrame(pending);
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -127,6 +134,7 @@ function ScannerEmbed({
 
   return (
     <section
+      ref={container}
       className={overview ? "scanner-page overview-scanner" : "scanner-page"}
       aria-label="Scanner"
     >
@@ -135,7 +143,7 @@ function ScannerEmbed({
           ref={frame}
           title="Crypto Arbitrage Scanner"
           className="scanner-frame"
-          style={{ height: contentHeight }}
+          style={{ height: contentHeight, width: contentWidth }}
           srcDoc={document}
           sandbox="allow-scripts allow-downloads"
           onLoad={() => {

@@ -948,11 +948,13 @@
   </style>
 <style>
 html, body { min-height:0; background:#0a0a0a; }
-body { zoom:1.15; display:block; }
-main { width:100%; max-width:none; }
+body { zoom:1.15; display:block; width:auto; }
+main { width:100%; max-width:none; min-width:0; }
+main .grid > *, main .flex > * { min-width:0; }
 @media(max-width:736px) {
- main > header { flex-wrap:wrap; }
- main > header > div:last-child { flex-wrap:wrap; width:100%; }
+ main > header { display:grid; grid-template-columns:minmax(0,1fr); }
+ main > header > div:last-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+ main > header button { width:100%; white-space:normal; overflow-wrap:anywhere; }
  main section .flex { flex-wrap:wrap; min-width:0; }
  main section .flex > * { min-width:0; max-width:100%; }
  .truncate { white-space:normal; overflow:visible; overflow-wrap:anywhere; }
@@ -2090,7 +2092,11 @@ main { width:100%; max-width:none; }
   </script>
 <script>
 (() => {
- const publish = () => parent.postMessage({type:'quvio-terminal-height',height:document.body.getBoundingClientRect().height},'*');
+ const publish = () => {
+  const main = document.querySelector('main');
+  const height = Math.max(document.body.getBoundingClientRect().height, main?.getBoundingClientRect().bottom || 0);
+  parent.postMessage({type:'quvio-terminal-height',height},'*');
+ };
  const observer = new ResizeObserver(publish);
  observer.observe(document.body); observer.observe(document.querySelector('main'));
  window.addEventListener('message',event=>{if(event.source===parent && event.data?.type==='quvio-terminal-measure')publish();});
