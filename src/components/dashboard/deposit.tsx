@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Copy, CreditCard, QrCode, Sparkles, WalletCards } from "lucide-react";
+import { ArrowRight, Copy, CreditCard, QrCode, WalletCards } from "lucide-react";
 import { demoPortfolio, depositMethods, isDepositAmountValid, money } from "@/data/demo";
 import { PaymentMethodCards } from "./payment-methods";
 
@@ -42,13 +42,7 @@ export function DepositPage() {
 
       <div className="deposit-entry-layout">
         <form onSubmit={showDetails} noValidate>
-          <section className="deposit-fund-card" aria-labelledby="fund-balance-title">
-            <div className="deposit-card-title">
-              <span className="deposit-title-icon">
-                <Sparkles size={17} />
-              </span>
-              <h2 id="fund-balance-title">Fund Balance</h2>
-            </div>
+          <section className="deposit-fund-card">
             <label className="deposit-amount-label" htmlFor="deposit-amount">
               DEPOSIT AMOUNT (USD)
             </label>
@@ -126,6 +120,8 @@ export function DepositPage() {
                     <Copy size={14} /> Copy
                   </button>
                 </div>
+              </div>
+              <div className="deposit-send-box">
                 <p className="deposit-send-note">
                   Send {money(Number(amount))} {selected.name} to this address.
                 </p>

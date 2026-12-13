@@ -20,7 +20,10 @@ describe("Deposit wallet details reveal", () => {
     expect(screen.getByText("WALLET ADDRESS")).toBeInTheDocument();
     expect(screen.getByText("Demo QR code")).toBeInTheDocument();
     expect(screen.getByText("DEMO-BNBSMARTCHAIN-NOT-A-REAL-ADDRESS")).toBeInTheDocument();
-    expect(screen.getByText("Send $100.00 USDT BEP20 to this address.")).toBeInTheDocument();
+    const sendBox = screen.getByText("Send $100.00 USDT BEP20 to this address.").parentElement!;
+    expect(sendBox.className).toBe("deposit-send-box");
+    expect(sendBox.querySelector(".deposit-address-card")).toBeNull();
+    expect(screen.queryByText("Fund Balance")).toBeNull();
     const summary = screen.getByText("AMOUNT").parentElement!;
     expect(within(summary).getByText("$100.00")).toBeInTheDocument();
     expect(within(summary).getByText("USDT BEP20")).toBeInTheDocument();

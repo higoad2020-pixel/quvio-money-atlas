@@ -3107,6 +3107,9 @@ th {
   letter-spacing: 0.8px;
   color: var(--deposit-ink);
 }
+.deposit-fund-card > .deposit-amount-label:first-child {
+  margin-top: 0;
+}
 .deposit-amount-input {
   min-height: 50px;
   display: flex;
@@ -4329,9 +4332,15 @@ th {
   letter-spacing: -0.2px;
   color: var(--deposit-ink);
 }
+.deposit-send-box {
+  padding: 12px 14px;
+  border: 1px solid var(--deposit-line);
+  border-radius: 10px;
+  background: var(--deposit-soft);
+}
 .deposit-send-note {
-  margin: 9px 0 0;
-  font-size: 9px;
+  margin: 0;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.6;
   color: var(--deposit-accent);
