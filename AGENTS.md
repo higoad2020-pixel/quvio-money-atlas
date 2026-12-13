@@ -35,3 +35,5 @@ use the editor.
 - Share dashboard layout and presentation in src/components/dashboard; use individual route files for each page, because all navigation must be directly addressable.
 - Store filters and tab state in validated URL search parameters, because shared and refreshed links must preserve views.
 - Financial forms only validate or preview inputs; never fabricate provider addresses, products, quotes, or successful transfers.
+
+- Use the screenshot-inspired terminal-theme scope for dashboard presentation, because compact styling must not change the financial preview rules.
