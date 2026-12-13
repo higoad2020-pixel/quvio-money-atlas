@@ -289,7 +289,7 @@ export function InvestmentsPage() {
         </div>
         <EmptyState
           title={`No ${tab} investments`}
-          description="Your real positions will appear here once a provider is connected."
+          description="Your positions will appear here once AI Bot activated."
         />
       </Panel>
     </div>

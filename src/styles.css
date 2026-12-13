@@ -3952,7 +3952,7 @@ th {
   margin-bottom: 12px;
 }
 .investment-term-heading h3 {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 .investment-term-heading > span {
@@ -4052,7 +4052,7 @@ th {
 }
 .investment-amount-label {
   display: block;
-  font-size: 11px;
+  font-size: 14px;
   margin: 24px 0 10px;
 }
 .investment-amount-input {
@@ -4223,6 +4223,9 @@ th {
 }
 .investment-positions {
   margin-top: 24px;
+}
+.investment-positions .section-heading h2 {
+  font-size: 14px;
 }
 .investment-positions .segmented a {
   display: flex;
