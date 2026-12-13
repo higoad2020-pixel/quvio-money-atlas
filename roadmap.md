@@ -56,3 +56,8 @@
 
 - [x] Restyle Investments with reference-inspired term cards, amount and summary tiles, and supporting panels in Quvio colors.
 - [x] Verify desktop and phone layouts, term selection, and existing position tabs without inventing provider returns.
+
+# Investment daily rates
+
+- [x] Replace the four investment terms and display the user's confirmed daily percentages.
+- [x] Check term selection and daily labels on desktop and phones.

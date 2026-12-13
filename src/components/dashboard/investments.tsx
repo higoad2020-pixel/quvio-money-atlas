@@ -3,13 +3,13 @@ import { Link, getRouteApi } from "@tanstack/react-router";
 import { ArrowUpRight, Info, ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
+import { investmentTerms } from "@/data/demo";
 
 const route = getRouteApi("/investments");
-const terms = ["30", "60", "90", "120"];
 
 export function InvestmentsPage() {
   const search = route.useSearch();
-  const term = terms.includes(search.term ?? "") ? search.term : "30";
+  const term = investmentTerms.some((option) => option.days === search.term) ? search.term : "8";
   const tab = search.tab === "completed" ? "completed" : "active";
   const [details, setDetails] = useState(false);
   const [amount, setAmount] = useState("");
@@ -35,7 +35,7 @@ export function InvestmentsPage() {
             <span>Days</span>
           </div>
           <div className="investment-terms" aria-label="Investment term">
-            {terms.map((days) => (
+            {investmentTerms.map(({ days, rate }) => (
               <Link
                 key={days}
                 to="/investments"
@@ -48,7 +48,7 @@ export function InvestmentsPage() {
                   {days}
                   <small>d</small>
                 </strong>
-                <span>Rate unavailable</span>
+                <span>{rate} daily</span>
               </Link>
             ))}
           </div>
@@ -101,7 +101,7 @@ export function InvestmentsPage() {
               <li>
                 <span>1</span>
                 <div>
-                  Choose your term<small>30, 60, 90 or 120 days</small>
+                  Choose your term<small>8, 16, 24 or 32 days</small>
                 </div>
               </li>
               <li>

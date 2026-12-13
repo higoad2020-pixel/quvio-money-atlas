@@ -1,4 +1,11 @@
 // Illustrative fixtures only. Never use these as production financial records.
+// User-supplied daily display rates for the demo, not verified or guaranteed returns.
+export const investmentTerms = [
+  { days: "8", rate: "2.50%" },
+  { days: "16", rate: "2.75%" },
+  { days: "24", rate: "3.00%" },
+  { days: "32", rate: "3.50%" },
+];
 export const demoPortfolio = {
   total: 48250.84,
   available: 12450.0,
