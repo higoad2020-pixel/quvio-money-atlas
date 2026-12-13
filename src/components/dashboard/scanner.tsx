@@ -37,9 +37,6 @@ export function ScannerPage() {
 
   return (
     <section className="scanner-page" aria-label="Scanner">
-      <p className="scanner-context">
-        Market data depends on public exchange availability. Paper logs are temporary; no orders are placed.
-      </p>
       {hydrated ? (
         <iframe
           ref={frame}
