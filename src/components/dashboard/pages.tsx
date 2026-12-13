@@ -92,7 +92,7 @@ export { DepositPage } from "./deposit";
 export function WithdrawPage() {
   const [selectedId, setSelectedId] = useState("bep20-usdt");
   const selected = depositMethods.find((method) => method.id === selectedId) ?? depositMethods[0]!;
-  const asset = selected.symbol;
+  const asset = "USDT";
   const network = selected.network;
   const [address, setAddress] = useState("");
   const [amount, setAmount] = useState("");
@@ -123,10 +123,7 @@ export function WithdrawPage() {
               <h3>Payment System</h3>
               <PaymentMethodCards
                 value={selectedId}
-                onChange={(value) => {
-                  setSelectedId(value);
-                  setAmount("");
-                }}
+                onChange={setSelectedId}
                 name="withdraw-method"
                 label="Withdrawal payment system"
               />
@@ -153,25 +150,17 @@ export function WithdrawPage() {
                 <Button
                   type="button"
                   variant="ghost"
-                  onClick={() =>
-                    setAmount(asset === "USDT" ? String(demoPortfolio.available) : "0")
-                  }
+                  onClick={() => setAmount(String(demoPortfolio.available))}
                 >
                   Max
                 </Button>
               </div>
             </Field>
-            {asset !== "USDT" && (
-              <p className="form-hint">
-                No {asset} withdrawal balance is connected. Select USDT to explore the demo
-                calculation.
-              </p>
-            )}
             <div className="detail-list">
               <div>
                 <span>Demo available balance</span>
                 <strong className="financial">
-                  {asset === "USDT" ? "12,450.00 USDT" : `0.00 ${asset}`}
+                  {demoPortfolio.available.toFixed(2)} {asset}
                 </strong>
               </div>
               <div>
@@ -187,7 +176,7 @@ export function WithdrawPage() {
                 </strong>
               </div>
             </div>
-            <Button type="submit" className="w-full" disabled={!valid || asset !== "USDT"}>
+            <Button type="submit" className="w-full" disabled={!valid}>
               Review withdrawal <ArrowUpRight size={16} />
             </Button>
           </form>
