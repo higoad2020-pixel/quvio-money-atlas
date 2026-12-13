@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import {
-  AlertTriangle,
-  ArrowRight,
-  Copy,
-  CreditCard,
-  Info,
-  QrCode,
-  Sparkles,
-  WalletCards,
-} from "lucide-react";
+import { ArrowRight, Copy, CreditCard, QrCode, Sparkles, WalletCards } from "lucide-react";
 import { demoPortfolio, depositMethods, isDepositAmountValid, money } from "@/data/demo";
 import { PaymentMethodCards } from "./payment-methods";
 
@@ -106,7 +97,7 @@ export function DepositPage() {
 
           <div className="deposit-form-actions">
             <button type="submit" className="deposit-primary-button">
-              Continue <ArrowRight size={16} />
+              Deposit <ArrowRight size={16} />
             </button>
           </div>
         </form>
@@ -114,9 +105,12 @@ export function DepositPage() {
         <aside className="deposit-entry-side" aria-label="Deposit payment details" ref={sideRef}>
           {revealed ? (
             <>
-              <span className="deposit-preview-badge">
-                <Info size={12} /> DEMO PREVIEW
-              </span>
+              <h2 className="deposit-side-title">Payment Detail</h2>
+              <div className="deposit-amount-summary">
+                <span>AMOUNT</span>
+                <strong>{money(Number(amount))}</strong>
+                <small>{selected.name}</small>
+              </div>
               <div className="deposit-qr-placeholder">
                 <DemoQr seed={selected.symbol + selected.network} />
                 <strong>Demo QR code</strong>
@@ -132,26 +126,17 @@ export function DepositPage() {
                     <Copy size={14} /> Copy
                   </button>
                 </div>
+                <p className="deposit-send-note">
+                  Send {money(Number(amount))} {selected.name} to this address.
+                </p>
               </div>
-              <div className="deposit-amount-summary">
-                <span>AMOUNT</span>
-                <strong>{money(Number(amount))}</strong>
-                <small>{selected.name}</small>
-              </div>
-              <p className="deposit-side-note">
-                <AlertTriangle size={14} />
-                <span>
-                  Do not send funds. Paykassa will supply the verified {selected.name} address once
-                  it is connected.
-                </span>
-              </p>
             </>
           ) : (
             <div className="deposit-side-empty">
               <QrCode size={22} />
               <strong>Wallet address and QR code</strong>
               <small>
-                Enter an amount, choose a payment system, then click Continue to see them here.
+                Enter an amount, choose a payment system, then click Deposit to see them here.
               </small>
             </div>
           )}

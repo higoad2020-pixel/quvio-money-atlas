@@ -3293,7 +3293,7 @@ th {
   margin-top: 18px;
 }
 .deposit-form-actions > .deposit-primary-button {
-  width: min(100%, 360px);
+  width: 100%;
   min-height: 46px;
   font-size: 12px;
 }
@@ -4322,6 +4322,20 @@ th {
 .deposit-side-empty > svg { opacity: 0.5; }
 .deposit-side-empty strong { font-size: 10px; color: var(--foreground); }
 .deposit-side-empty small { font-size: 8px; line-height: 1.6; }
+.deposit-side-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  color: var(--deposit-ink);
+}
+.deposit-send-note {
+  margin: 9px 0 0;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--deposit-accent);
+}
 .deposit-amount-summary {
   display: grid;
   gap: 4px;
