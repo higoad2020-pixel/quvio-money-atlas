@@ -252,7 +252,7 @@ export type TeamMember = {
   joined: string;
   invested: number | null;
   earnings: number;
-  contract: "Active" | "No active contracts";
+  contract: "Active" | "No active bots";
 };
 
 // Referral levels run L1 to L5; "all" shows every member regardless of level.
@@ -274,7 +274,7 @@ export const teamMembers: TeamMember[] = [
     joined: "Oct 23, 2026",
     invested: null,
     earnings: 0,
-    contract: "No active contracts",
+    contract: "No active bots",
   },
   {
     id: "TM-002",
@@ -285,7 +285,7 @@ export const teamMembers: TeamMember[] = [
     joined: "Sep 5, 2026",
     invested: null,
     earnings: 0,
-    contract: "No active contracts",
+    contract: "No active bots",
   },
   {
     id: "TM-003",
@@ -307,7 +307,7 @@ export const teamMembers: TeamMember[] = [
     joined: "Aug 30, 2026",
     invested: null,
     earnings: 0,
-    contract: "No active contracts",
+    contract: "No active bots",
   },
 ];
 
