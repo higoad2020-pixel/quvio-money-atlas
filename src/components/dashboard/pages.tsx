@@ -104,7 +104,7 @@ export function WithdrawPage() {
       <div className="two-column withdraw-two-column">
         <Panel className="form-panel">
           <div className="section-heading">
-            <h2>Withdrawal details</h2>
+            <h2 className="withdraw-details-title">Withdrawal details</h2>
           </div>
           <form
             id="withdraw-form"
@@ -206,7 +206,7 @@ export function WithdrawPage() {
       </div>
       <Panel className="mt-6">
         <div className="section-heading">
-          <h2>Withdrawal history</h2>
+          <h2 className="withdraw-history-title">Withdrawal history</h2>
         </div>
         <TransactionTable rows={demoTransactions.filter((r) => r.type === "Withdrawal")} />
       </Panel>

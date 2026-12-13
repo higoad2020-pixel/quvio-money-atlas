@@ -3218,8 +3218,17 @@ th {
 }
 .withdraw-payment-methods h3 {
   color: var(--foreground);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
+}
+.withdraw-two-column .form-field > label {
+  font-size: 14px;
+}
+.section-heading .withdraw-details-title {
+  font-size: 19px;
+}
+.section-heading .withdraw-history-title {
+  font-size: 14px;
 }
 .deposit-method-option {
   position: relative;
