@@ -1598,6 +1598,14 @@ body { zoom: 1.15; }
       min-height: 0;
       overscroll-behavior: contain;
     }
+    body.scanner-popup-open > div:not(#routeModal):not(#webhookModal) {
+      visibility: hidden;
+    }
+    body.scanner-popup-open #routeModal,
+    body.scanner-popup-open #webhookModal {
+      background: #0a0a0a;
+      backdrop-filter: none;
+    }
     /* Show the full L2 book; only the surrounding page scrolls. */
     #routeModal {
       position: absolute;
@@ -3389,7 +3397,8 @@ body { zoom: 1.15; }
           const publishDialog = () => {
             const open = !routeModal.classList.contains('hidden') || !webhookModal.classList.contains('hidden');
             publishHeight();
-            if (open && !wasDialogOpen) parent.postMessage({ type: 'quvio-scanner-dialog', open: true, full: !routeModal.classList.contains('hidden') }, '*');
+            document.body.classList.toggle('scanner-popup-open', open);
+            if (open !== wasDialogOpen) parent.postMessage({ type: 'quvio-scanner-dialog', open, full: !routeModal.classList.contains('hidden') }, '*');
             wasDialogOpen = open;
           };
           const dialogObserver = new MutationObserver(publishDialog);
