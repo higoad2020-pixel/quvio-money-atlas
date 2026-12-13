@@ -52,7 +52,6 @@ function ScannerEmbed({
   const hydrated = useHydrated();
   const frame = useRef<HTMLIFrameElement>(null);
   const [contentHeight, setContentHeight] = useState(1);
-  const [popupOpen, setPopupOpen] = useState(false);
   const currentSearch = useRef(search);
   currentSearch.current = search;
 
@@ -85,7 +84,6 @@ function ScannerEmbed({
     const receive = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow) return;
       if (event.data?.type === "quvio-scanner-dialog" && typeof event.data.open === "boolean") {
-        setPopupOpen(event.data.open);
         if (event.data.open) frame.current?.scrollIntoView({ block: event.data.full === true ? "start" : "center", behavior: "instant" });
         publishViewport();
         return;
@@ -106,11 +104,6 @@ function ScannerEmbed({
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
   }, [onView]);
-
-  useEffect(() => {
-    window.document.body.classList.toggle("scanner-popup-open", popupOpen);
-    return () => window.document.body.classList.remove("scanner-popup-open");
-  }, [popupOpen]);
 
   useEffect(() => {
     if (!hydrated) return;

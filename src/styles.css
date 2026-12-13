@@ -2221,15 +2221,6 @@ th {
 .scanner-page {
   min-width: 0;
 }
-body.scanner-popup-open {
-  background-color: #0a0a0a;
-}
-body.scanner-popup-open .dashboard {
-  visibility: hidden;
-}
-body.scanner-popup-open .scanner-page {
-  visibility: visible;
-}
 .overview-scanner {
   grid-column: 1 / -1;
 }

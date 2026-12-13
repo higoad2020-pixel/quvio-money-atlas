@@ -1781,12 +1781,9 @@ html, body { background-color: #0a0a0a; min-height: 0; }
       min-height: 0;
       overscroll-behavior: contain;
     }
-    body.scanner-popup-open > div:not(#routeModal):not(#webhookModal) {
-      visibility: hidden;
-    }
     body.scanner-popup-open #routeModal,
     body.scanner-popup-open #webhookModal {
-      background: #0a0a0a;
+      background: rgba(0, 0, 0, 0.35);
       backdrop-filter: none;
     }
     /* Popup color sampled from the supplied reference. */

@@ -45,4 +45,4 @@ use the editor.
 - Share the Scanner iframe host between overview and Scanner routes, with separate uploaded documents and route-specific URL state, so revising one presentation does not change the other.
 - Size both Scanner presentations to their document content via source-checked resize messages and remove document viewport minimums, so each page scrolls naturally without nested vertical scrolling.
 - Size L2 book dialogs to their full content and include their height in source-checked iframe resize messages, so only the surrounding page scrolls; keep webhook dialogs within the host viewport.
-- Use source-checked popup state to hide surrounding dashboard and Scanner content until close, and clean up on unmount, so only the popup is shown without trapping the page in a hidden state.
+- Display Scanner dialogs above visible page content with a translucent backdrop and the chosen opaque panel color, so opening a popup never hides or replaces the surrounding dashboard.
