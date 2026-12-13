@@ -48,3 +48,4 @@ use the editor.
 - Display Scanner dialogs above visible page content with a translucent backdrop and the chosen opaque panel color, so opening a popup never hides or replaces the surrounding dashboard.
 
 - Apply narrow-screen Scanner overrides inside both isolated documents, with scale-adjusted breakpoints and a host-requested height measurement, so cards, controls and full-content dialogs fit phone widths without changing market calculations.
+- Keep the uploaded Overview terminal in its own script-only sandbox with local styles and source-checked content sizing, so its polling and globals cannot affect either Scanner; label calculated results as paper estimates.

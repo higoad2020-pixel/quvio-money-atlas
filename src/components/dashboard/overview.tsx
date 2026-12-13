@@ -27,6 +27,7 @@ import {
 import { demoPortfolio, money } from "@/data/demo";
 import { Panel, PageHeading, StatCard, Button } from "./shared";
 import { OverviewScanner } from "./scanner";
+import { ArbitrageTerminal } from "./arbitrage-terminal";
 const points = [
   34, 34.8, 34.4, 35.9, 36.1, 35.8, 38.8, 38.3, 37.6, 38, 37.6, 39.5, 39.1, 40.8, 39.8, 41.2, 42.1,
   41.9, 43.8, 43.1, 44.9, 44.3, 46, 44.8, 45.2, 47.2, 46.5, 48.25,
@@ -221,6 +222,7 @@ export function OverviewPage() {
           </div>
         </div>
         <PerformanceChart />
+        <ArbitrageTerminal />
         <OverviewScanner />
       </div>
     </>

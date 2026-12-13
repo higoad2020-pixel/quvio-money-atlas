@@ -29,3 +29,8 @@
 
 - [x] Correct scaled mobile breakpoints and wrapping in both Scanner documents.
 - [x] Verify full result visibility and page scrolling in touch-enabled browsers.
+
+# Overview terminal
+
+- [x] Place the supplied live terminal above the existing Overview Scanner in an isolated document.
+- [x] Verify terminal controls, sizing and mobile layout without changing either Scanner.
