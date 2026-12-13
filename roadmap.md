@@ -124,3 +124,5 @@
 
 - [x] Add an "Investment preview" block to the Strategy overview box with term, daily profit, daily accrual, total profit, total including principal, payment system and plan end date.
 - [x] Verify the block updates with the entered amount on desktop and phones.
+- [x] Remove the Strategy overview heading, status tag, placeholder note and performance rows; set the Investment preview title to 19px.
+- [x] Verify the panel on desktop and phones.

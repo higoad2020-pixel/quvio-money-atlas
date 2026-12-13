@@ -259,19 +259,6 @@ export function InvestmentsPage() {
         <aside className="investment-side-panels" aria-label="Investment information">
           <InvestmentBalance className="investment-balance-desktop" />
           <Panel className="investment-strategy">
-            <div className="section-heading">
-              <h2>Strategy overview</h2>
-              <span className="investment-status-dot">Not connected</span>
-            </div>
-            <p>Verified performance will appear here.</p>
-            <dl>
-              {["Capital at open", "Session P&L", "Capital at close", "Investors"].map((label) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>—</dd>
-                </div>
-              ))}
-            </dl>
             <div className="investment-preview">
               <h3>Investment preview</h3>
               <dl className="investment-preview-list">
