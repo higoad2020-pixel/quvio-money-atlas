@@ -210,10 +210,8 @@ export function InvestmentsPage() {
               </p>
             </div>
           )}
-          <InvestmentBalance className="investment-balance-mobile" />
         </Panel>
         <aside className="investment-side-panels" aria-label="Investment information">
-          <InvestmentBalance className="investment-balance-desktop" />
           <Panel className="investment-strategy">
             <div className="investment-preview">
               <h3>Investment preview</h3>
@@ -227,6 +225,8 @@ export function InvestmentsPage() {
               </dl>
             </div>
           </Panel>
+          <InvestmentBalance className="investment-balance-desktop" />
+          <InvestmentBalance className="investment-balance-mobile" />
           <Button
             className="investment-stake-button"
             disabled={!daysValid || !rateAvailable}
