@@ -28,7 +28,7 @@ const navigation = [
   { label: "Overview", to: "/", icon: LayoutDashboard },
   { label: "Deposit", to: "/deposit", icon: ArrowDownToLine },
   { label: "Withdraw", to: "/withdraw", icon: ArrowUpFromLine },
-  { label: "Investments", to: "/investments", icon: Layers },
+  { label: "Activate Bot", to: "/investments", icon: Layers },
   { label: "Earnings", to: "/earnings", icon: ChartNoAxesCombined },
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Referrals", to: "/referrals", icon: Users },

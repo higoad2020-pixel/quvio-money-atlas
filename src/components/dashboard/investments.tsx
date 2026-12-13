@@ -122,7 +122,7 @@ export function InvestmentsPage() {
           </p>
           <InvestmentBalance className="investment-balance-mobile" />
           <Button className="investment-stake-button" disabled>
-            Investing unavailable · {term}-day term
+            Activate Bot
           </Button>
           <p className="investment-provider-note">
             <ShieldCheck size={14} /> No provider connected. No funds will move.
