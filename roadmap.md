@@ -89,4 +89,6 @@
 - [x] Verify the Deposit flow on desktop and phones.
 - [x] Keep the wallet address and QR code hidden until Continue is clicked, then reveal them on the right.
 - [x] Verify the hidden and revealed states on desktop and phones.
+- [x] Add an AMOUNT summary card below the wallet address showing the entered amount and the selected payment system, revealed with the wallet details on Continue.
+- [x] Remove the "Send only ..." line and verify the card on desktop and phones.
 - [ ] Supply real deposit addresses and QR codes. Blocked: the user will connect Paykassa later; until then no address or QR can be generated.

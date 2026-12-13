@@ -133,7 +133,11 @@ export function DepositPage() {
                   </button>
                 </div>
               </div>
-              <p className="deposit-send-only">Send only {selected.name}.</p>
+              <div className="deposit-amount-summary">
+                <span>AMOUNT</span>
+                <strong>{money(Number(amount))}</strong>
+                <small>{selected.name}</small>
+              </div>
               <p className="deposit-side-note">
                 <AlertTriangle size={14} />
                 <span>

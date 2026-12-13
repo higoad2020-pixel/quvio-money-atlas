@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DepositPage } from "@/components/dashboard/pages";
 
@@ -17,8 +17,9 @@ describe("Deposit wallet details reveal", () => {
     expect(screen.getByText("WALLET ADDRESS")).toBeInTheDocument();
     expect(screen.getByText("Demo QR code")).toBeInTheDocument();
     expect(screen.getByText("DEMO-BNBSMARTCHAIN-NOT-A-REAL-ADDRESS")).toBeInTheDocument();
-    expect(screen.getByText("Send only USDT BEP20.")).toBeInTheDocument();
-    expect(screen.queryByText("Send only USDT TRC20.")).toBeNull();
+    const summary = screen.getByText("AMOUNT").parentElement!;
+    expect(within(summary).getByText("$100.00")).toBeInTheDocument();
+    expect(within(summary).getByText("USDT BEP20")).toBeInTheDocument();
     expect(screen.queryByText("Wallet address and QR code")).toBeNull();
   });
 
@@ -40,7 +41,8 @@ describe("Deposit wallet details reveal", () => {
     fireEvent.click(screen.getByRole("radio", { name: "USDT TRC20 USDT" }));
 
     expect(screen.getByText("DEMO-TRON-NOT-A-REAL-ADDRESS")).toBeInTheDocument();
-    expect(screen.getByText("Send only USDT TRC20.")).toBeInTheDocument();
-    expect(screen.queryByText("Send only USDT BEP20.")).toBeNull();
+    const summary = screen.getByText("AMOUNT").parentElement!;
+    expect(within(summary).getByText("USDT TRC20")).toBeInTheDocument();
+    expect(within(summary).queryByText("USDT BEP20")).toBeNull();
   });
 });
