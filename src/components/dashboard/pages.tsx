@@ -107,9 +107,7 @@ export function WithdrawPage() {
         <Panel className="form-panel">
           <div className="section-heading">
             <h2>Withdrawal details</h2>
-            <span className="small-demo">PREVIEW ONLY</span>
           </div>
-          <Notice>No withdrawal will be submitted. Amounts and fees shown are illustrative.</Notice>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -195,7 +193,6 @@ export function WithdrawPage() {
               Available demo balance
             </p>
             <strong className="financial">{money(demoPortfolio.available)}</strong>
-            <span className="small-demo">NOT REAL FUNDS</span>
           </Panel>
         </div>
       </div>
