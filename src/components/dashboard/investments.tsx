@@ -211,14 +211,6 @@ export function InvestmentsPage() {
             </div>
           )}
           <InvestmentBalance className="investment-balance-mobile" />
-          <Button
-            className="investment-stake-button"
-            disabled={!daysValid || !rateAvailable}
-            variant={activeBot ? "outline" : "default"}
-            onClick={activeBot ? resetActivation : requestActivation}
-          >
-            {activeBot ? "Stop demo bot" : "Activate Bot"}
-          </Button>
         </Panel>
         <aside className="investment-side-panels" aria-label="Investment information">
           <InvestmentBalance className="investment-balance-desktop" />
@@ -235,6 +227,14 @@ export function InvestmentsPage() {
               </dl>
             </div>
           </Panel>
+          <Button
+            className="investment-stake-button"
+            disabled={!daysValid || !rateAvailable}
+            variant={activeBot ? "outline" : "default"}
+            onClick={activeBot ? resetActivation : requestActivation}
+          >
+            {activeBot ? "Stop demo bot" : "Activate Bot"}
+          </Button>
         </aside>
       </div>
       <Panel className="investment-positions">
