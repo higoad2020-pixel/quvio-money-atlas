@@ -119,3 +119,8 @@
 - [x] Move the "Available demo balance" box outside the bordered Payment Detail box, keeping it above it in the same right column.
 - [x] Move the "Available demo balance" box up to the top-right of the Deposit page, above the Payment Detail box.
 - [ ] Supply real deposit addresses and QR codes. Blocked: the user will connect Paykassa later; until then no address or QR can be generated.
+
+# Investment preview in Strategy overview
+
+- [x] Add an "Investment preview" block to the Strategy overview box with term, daily profit, daily accrual, total profit, total including principal, payment system and plan end date.
+- [x] Verify the block updates with the entered amount on desktop and phones.

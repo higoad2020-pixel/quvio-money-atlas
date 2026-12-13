@@ -60,6 +60,13 @@ describe("Investment plan previews", () => {
     expect(preview.totalProfit).toBe(96);
   });
 
+  it("reports the confirmed 8-day $100 preview figures", () => {
+    const preview = investmentPreview(100, "8", new Date(2026, 11, 13));
+    expect(preview.dailyProfit).toBe(2.5);
+    expect(preview.totalProfit).toBe(20);
+    expect(preview.principal + preview.totalProfit).toBe(120);
+  });
+
   it("does not quote profits for invalid amounts", () => {
     for (const amount of [0, -1, NaN, Infinity]) {
       const preview = investmentPreview(amount, "8", new Date(2026, 11, 13));

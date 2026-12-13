@@ -6,6 +6,7 @@ import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
 import {
   canActivateInvestmentPreview,
   demoPortfolio,
+  depositMethods,
   investmentTerms,
   investmentPreview,
   investmentDailyRate,
@@ -57,6 +58,23 @@ export function InvestmentsPage() {
         year: "numeric",
       }).format(preview.endDate)
     : "—";
+  const ratePercent =
+    dailyRate === null
+      ? "—"
+      : `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 5 }).format(dailyRate)}%`;
+  const paymentSystem = depositMethods[0]!.name;
+  const previewRows: [string, string][] = [
+    ["Deposit term", `${term} days`],
+    ["Daily profit", ratePercent],
+    ["Daily accrual", preview?.valid ? money(preview.dailyProfit) : "—"],
+    ["Total profit", preview?.valid ? money(preview.totalProfit) : "—"],
+    [
+      "Total including principal",
+      preview?.valid ? money(preview.principal + preview.totalProfit) : "—",
+    ],
+    ["Payment System", paymentSystem],
+    ["Plan end date", planEndDate],
+  ];
 
   function requestActivation() {
     if (!daysValid || !rateAvailable) return;
@@ -254,6 +272,17 @@ export function InvestmentsPage() {
                 </div>
               ))}
             </dl>
+            <div className="investment-preview">
+              <h3>Investment preview</h3>
+              <dl className="investment-preview-list">
+                {previewRows.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
             <Button
               variant="outline"
               className="investment-guide-button"

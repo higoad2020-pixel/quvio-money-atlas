@@ -4210,6 +4210,40 @@ th {
   font-size: 10px;
   min-height: 38px;
 }
+.investment-preview {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+}
+.investment-preview > h3 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-bottom: 4px;
+}
+.investment-strategy .investment-preview-list {
+  display: grid;
+  gap: 0;
+}
+.investment-strategy .investment-preview-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 55%, transparent);
+  font-size: 11px;
+}
+.investment-strategy .investment-preview-list > div:last-child {
+  border-bottom: 0;
+}
+.investment-strategy .investment-preview-list dt {
+  color: var(--muted-foreground);
+}
+.investment-strategy .investment-preview-list dd {
+  font-family: var(--font-mono);
+  text-align: right;
+}
 .investment-positions {
   margin-top: 24px;
 }
