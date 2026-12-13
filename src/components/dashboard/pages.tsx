@@ -207,7 +207,6 @@ export function WithdrawPage() {
       <Panel className="mt-6">
         <div className="section-heading">
           <h2>Withdrawal history</h2>
-          <span className="small-demo">DEMO RECORDS</span>
         </div>
         <TransactionTable rows={demoTransactions.filter((r) => r.type === "Withdrawal")} />
       </Panel>
@@ -291,7 +290,6 @@ export function EarningsPage() {
       <Panel className="mt-6">
         <div className="section-heading">
           <h2>Earnings history</h2>
-          <span className="small-demo">DEMO RECORDS</span>
         </div>
         <div className="filter-row">
           <Field label="From date">
@@ -344,7 +342,6 @@ export function TransactionsPage() {
       <Panel>
         <div className="section-heading">
           <h2>Transaction history</h2>
-          <span className="small-demo">DEMO RECORDS</span>
         </div>
         <div className="transaction-tabs">
           {[
