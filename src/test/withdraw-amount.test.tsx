@@ -38,6 +38,16 @@ describe("Withdrawal amount currency", () => {
     fireEvent.change(amount, { target: { value: "2" } });
     expect(screen.getByRole("button", { name: "Withdraw" })).toBeEnabled();
   });
+  it("processes valid demo input directly without opening a review dialog", () => {
+    render(<WithdrawPage />);
+    fireEvent.change(screen.getByLabelText("Wallet address"), {
+      target: { value: "0x060cbc34A4F504E44Db3b67238F601e9432Ec28c" },
+    });
+    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
+    fireEvent.click(screen.getByRole("button", { name: "Withdraw" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeInTheDocument();
+  });
   it("summarizes the withdrawal below the available balance", () => {
     render(<WithdrawPage />);
     fireEvent.change(screen.getByLabelText("Wallet address"), {

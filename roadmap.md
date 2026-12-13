@@ -102,6 +102,8 @@
 - [x] Move the "Review withdrawal" button below the Payment preview box on desktop and phones.
 - [x] Remove the Available balance, Fee, and You will receive rows from the withdrawal form and rename the button to "Withdraw".
 - [x] Verify the removed rows, the button label, and the review dialog on desktop and phones.
+- [x] Remove the review popup, process valid demo withdrawals directly, and keep the preview address on one line.
+- [x] Verify direct processing and the address row on desktop and phones.
 
 # Deposit Continue and wallet details
 

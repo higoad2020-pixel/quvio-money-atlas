@@ -93,11 +93,9 @@ export { DepositPage } from "./deposit";
 export function WithdrawPage() {
   const [selectedId, setSelectedId] = useState("bep20-usdt");
   const selected = depositMethods.find((method) => method.id === selectedId) ?? depositMethods[0]!;
-  const asset = "USDT";
   const [address, setAddress] = useState("");
   const [amount, setAmount] = useState("");
-  const [confirm, setConfirm] = useState(false);
-  const [reviewed, setReviewed] = useState(false);
+  const [processed, setProcessed] = useState(false);
   const quote = withdrawalQuote(Number(amount), demoPortfolio.available);
   const valid = quote.valid && address.trim().length >= 12;
   return (
@@ -112,10 +110,7 @@ export function WithdrawPage() {
             id="withdraw-form"
             onSubmit={(e) => {
               e.preventDefault();
-              if (valid) {
-                setReviewed(false);
-                setConfirm(true);
-              }
+              if (valid) setProcessed(true);
             }}
           >
             <div className="withdraw-payment-methods">
@@ -159,10 +154,13 @@ export function WithdrawPage() {
             </Field>
             <button type="submit" className="sr-only" tabIndex={-1} aria-hidden="true" />
           </form>
-          {reviewed && (
-            <Notice>
-              Demo reviewed. No withdrawal was submitted and your balance is unchanged.
-            </Notice>
+          {processed && (
+            <div role="status">
+              <Notice>
+                Demo withdrawal processed. No real withdrawal was submitted and your balance is
+                unchanged.
+              </Notice>
+            </div>
           )}
         </Panel>
         <div className="withdraw-balance">
@@ -213,34 +211,6 @@ export function WithdrawPage() {
         </div>
         <TransactionTable rows={demoTransactions.filter((r) => r.type === "Withdrawal")} />
       </Panel>
-      <ConfirmationDialog
-        open={confirm}
-        onOpenChange={setConfirm}
-        title="Review demo withdrawal"
-        onConfirm={() => {
-          setConfirm(false);
-          setReviewed(true);
-        }}
-      >
-        <div className="detail-list">
-          <div>
-            <span>Amount</span>
-            <strong>
-              {amount} {asset}
-            </strong>
-          </div>
-          <div className="withdraw-review-wallet-row">
-            <span>Wallet address</span>
-            <span className="withdraw-review-address">{address}</span>
-          </div>
-          <div>
-            <span>Total</span>
-            <strong>
-              {quote.net.toFixed(2)} {asset}
-            </strong>
-          </div>
-        </div>
-      </ConfirmationDialog>
     </>
   );
 }
