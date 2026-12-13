@@ -87,4 +87,6 @@
 
 - [x] Remove Deposit Back buttons, center and widen Continue, and place QR and wallet details on the right after Continue.
 - [x] Verify the Deposit flow on desktop and phones.
+- [x] Keep the wallet address and QR code hidden until Continue is clicked, then reveal them on the right.
+- [x] Verify the hidden and revealed states on desktop and phones.
 - [ ] Supply real deposit addresses and QR codes. Blocked: the user will connect Paykassa later; until then no address or QR can be generated.

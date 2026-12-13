@@ -4306,3 +4306,33 @@ th {
 .deposit-entry-side { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 @media (max-width: 977.5px) { .deposit-entry-layout { grid-template-columns: minmax(0, 1fr); } }
 .deposit-entry-layout > form { max-width: none; width: 100%; margin: 0; }
+.deposit-side-empty {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-content: center;
+  min-height: 148px;
+  padding: 22px 14px;
+  border: 1px dashed var(--deposit-line);
+  border-radius: 10px;
+  background: var(--deposit-soft);
+  text-align: center;
+  color: var(--deposit-muted);
+}
+.deposit-side-empty > svg { opacity: 0.5; }
+.deposit-side-empty strong { font-size: 10px; color: var(--foreground); }
+.deposit-side-empty small { font-size: 8px; line-height: 1.6; }
+.deposit-side-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--deposit-warning);
+  border-radius: 9px;
+  background: var(--deposit-warning-soft);
+  color: var(--deposit-muted);
+  font-size: 8px;
+  line-height: 1.6;
+}
+.deposit-side-note > svg { flex: none; margin-top: 1px; color: var(--deposit-warning); }
