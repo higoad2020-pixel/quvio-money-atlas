@@ -13,3 +13,4 @@
 
 - [x] Add the supplied Scanner as an isolated page and link it after Swap in the header.
 - [x] Verify navigation, Scanner controls, exports, URL view restoration, and mobile layout.
+- [ ] Remove the requested sidebar element — awaiting whether to hide the whole sidebar on Scanner or remove its Scanner link.
