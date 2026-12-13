@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { WithdrawPage } from "@/components/dashboard/pages";
 
@@ -29,15 +29,33 @@ describe("Withdrawal amount currency", () => {
       fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
     }
   });
-  it("only enables review at or above the 1 USDT minimum", () => {
+  it("only enables review at or above the 2 USD minimum", () => {
     render(<WithdrawPage />);
     fireEvent.change(screen.getByLabelText("Wallet address"), {
       target: { value: "demonstration-address" },
     });
     const amount = screen.getByLabelText("Amount (USD)");
-    fireEvent.change(amount, { target: { value: "0.99" } });
+    fireEvent.change(amount, { target: { value: "1.99" } });
     expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeDisabled();
-    fireEvent.change(amount, { target: { value: "1" } });
+    fireEvent.change(amount, { target: { value: "2" } });
     expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeEnabled();
+  });
+  it("summarizes the withdrawal below the available balance", () => {
+    render(<WithdrawPage />);
+    fireEvent.change(screen.getByLabelText("Wallet address"), {
+      target: { value: "0x060cbc34A4F504E44Db3b67238F601e9432Ec28c" },
+    });
+    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
+    const summary = screen.getByText("Payment system").closest(".withdraw-summary");
+    expect(summary).not.toBeNull();
+    const { getByText, getAllByText } = within(summary as HTMLElement);
+    expect(getByText("Amount")).toBeInTheDocument();
+    expect(getByText("USDT BEP20")).toBeInTheDocument();
+    expect(getByText("0.00%")).toBeInTheDocument();
+    expect(getByText("You will receive")).toBeInTheDocument();
+    expect(getAllByText("$100.00")).toHaveLength(2);
+    expect(getByText("0x060cbc34A4F504E44Db3b67238F601e9432Ec28c")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "USDT TRC20 USDT" }));
+    expect(getByText("USDT TRC20")).toBeInTheDocument();
   });
 });

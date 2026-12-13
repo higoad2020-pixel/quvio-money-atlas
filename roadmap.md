@@ -89,6 +89,12 @@
 - [x] Verify the box on desktop and phones without changing Deposit or Investments.
 - [x] Reduce the Withdraw balance box width to 25% of the page on desktop.
 
+# Withdraw summary box
+
+- [x] Add an Amount, Payment system, Fee, You will receive, and Wallet address summary below the "Available demo balance" box.
+- [x] Change the minimum withdrawal note to "Minimum withdrawal: 2 USD".
+- [x] Verify the summary on desktop and phones and run the withdrawal tests.
+
 # Deposit Continue and wallet details
 
 - [x] Remove Deposit Back buttons, center and widen Continue, and place QR and wallet details on the right after Continue.

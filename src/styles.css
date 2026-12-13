@@ -1332,6 +1332,40 @@ td {
   line-height: 1;
   padding-bottom: 2px;
 }
+.withdraw-summary {
+  margin-top: 14px;
+  padding: 4px 20px;
+}
+.withdraw-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+.withdraw-summary > div:last-child {
+  border-bottom: 0;
+}
+.withdraw-summary > div > span {
+  color: var(--muted-foreground);
+}
+.withdraw-summary > div > strong {
+  font-weight: 500;
+  text-align: right;
+}
+.withdraw-summary > .withdraw-summary-wallet {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.withdraw-summary-address {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
 .withdraw-two-column {
   grid-template-columns: minmax(0, 1fr) minmax(0, 32.2%);
 }

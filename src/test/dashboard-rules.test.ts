@@ -25,9 +25,9 @@ describe("Demo withdrawal preview", () => {
   it("charges zero fee and preserves the full withdrawal amount", () => {
     expect(withdrawalQuote(100, 12450)).toEqual({ fee: 0, net: 100, valid: true });
   });
-  it("accepts the 1 USDT minimum and rejects amounts below it", () => {
-    expect(withdrawalQuote(1, 12450).valid).toBe(true);
-    expect(withdrawalQuote(0.99, 12450).valid).toBe(false);
+  it("accepts the 2 USD minimum and rejects amounts below it", () => {
+    expect(withdrawalQuote(2, 12450).valid).toBe(true);
+    expect(withdrawalQuote(1.99, 12450).valid).toBe(false);
   });
   it("rejects amounts above available demo balance", () => {
     expect(withdrawalQuote(12451, 12450).valid).toBe(false);

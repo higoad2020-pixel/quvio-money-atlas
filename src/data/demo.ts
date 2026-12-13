@@ -153,7 +153,7 @@ export function isDepositAmountValid(value: string) {
 }
 export const money = (value: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
-export const minimumWithdrawal = 1;
+export const minimumWithdrawal = 2;
 export function withdrawalQuote(amount: number, balance: number) {
   const fee = 0;
   return {

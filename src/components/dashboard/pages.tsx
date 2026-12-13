@@ -154,7 +154,7 @@ export function WithdrawPage() {
                   Max
                 </Button>
               </div>
-              <span className="field-hint">Minimum withdrawal: {minimumWithdrawal} USDT</span>
+              <span className="field-hint">Minimum withdrawal: {minimumWithdrawal} USD</span>
             </Field>
             <div className="detail-list">
               <div>
@@ -193,6 +193,30 @@ export function WithdrawPage() {
               Available demo balance
             </p>
             <strong className="financial">{money(demoPortfolio.available)}</strong>
+          </Panel>
+          <Panel className="withdraw-summary">
+            <div>
+              <span>Amount</span>
+              <strong className="financial">{money(Number(amount) || 0)}</strong>
+            </div>
+            <div>
+              <span>Payment system</span>
+              <strong>{selected.name}</strong>
+            </div>
+            <div>
+              <span>Fee</span>
+              <strong className="financial">{quote.fee.toFixed(2)}%</strong>
+            </div>
+            <div>
+              <span>You will receive</span>
+              <strong className="financial">{money(quote.net)}</strong>
+            </div>
+            <div className="withdraw-summary-wallet">
+              <span>Wallet address</span>
+              <strong className="withdraw-summary-address">
+                {address.trim() || "Enter your wallet address"}
+              </strong>
+            </div>
           </Panel>
         </div>
       </div>
