@@ -4439,7 +4439,6 @@ th {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: linear-gradient(145deg, color-mix(in oklch, var(--primary) 6%, var(--card)), var(--card) 62%);
 }
 .position-card-head {
   display: grid;
@@ -4517,8 +4516,6 @@ th {
   gap: 18px;
   min-width: 0;
   padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
 }
 .position-foot-cell {
   display: grid;
