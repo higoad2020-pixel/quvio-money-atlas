@@ -87,7 +87,6 @@
 
 - [x] Give the "Available demo balance" box more room above the label, keeping the top and bottom space equal.
 - [x] Verify the box on desktop and phones without changing Deposit or Investments.
-- [x] Give the logo more space above it than the amount has below it.
 
 # Deposit Continue and wallet details
 
