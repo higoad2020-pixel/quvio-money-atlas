@@ -133,6 +133,7 @@ export function DepositPage() {
                   </button>
                 </div>
               </div>
+              <p className="deposit-send-only">Send only {selected.name}.</p>
               <p className="deposit-side-note">
                 <AlertTriangle size={14} />
                 <span>

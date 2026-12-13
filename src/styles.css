@@ -4302,7 +4302,7 @@ th {
   }
 }
 .deposit-demo-address { overflow-wrap: anywhere; font-family: var(--font-mono, monospace); font-size: 12px; }
-.deposit-entry-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.deposit-entry-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .deposit-entry-side { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 @media (max-width: 977.5px) { .deposit-entry-layout { grid-template-columns: minmax(0, 1fr); } }
 .deposit-entry-layout > form { max-width: none; width: 100%; margin: 0; }
@@ -4322,6 +4322,13 @@ th {
 .deposit-side-empty > svg { opacity: 0.5; }
 .deposit-side-empty strong { font-size: 10px; color: var(--foreground); }
 .deposit-side-empty small { font-size: 8px; line-height: 1.6; }
+.deposit-send-only {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--deposit-accent);
+}
 .deposit-side-note {
   display: flex;
   align-items: flex-start;

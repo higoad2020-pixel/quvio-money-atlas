@@ -17,6 +17,8 @@ describe("Deposit wallet details reveal", () => {
     expect(screen.getByText("WALLET ADDRESS")).toBeInTheDocument();
     expect(screen.getByText("Demo QR code")).toBeInTheDocument();
     expect(screen.getByText("DEMO-BNBSMARTCHAIN-NOT-A-REAL-ADDRESS")).toBeInTheDocument();
+    expect(screen.getByText("Send only USDT BEP20.")).toBeInTheDocument();
+    expect(screen.queryByText("Send only USDT TRC20.")).toBeNull();
     expect(screen.queryByText("Wallet address and QR code")).toBeNull();
   });
 
@@ -38,5 +40,7 @@ describe("Deposit wallet details reveal", () => {
     fireEvent.click(screen.getByRole("radio", { name: "USDT TRC20 USDT" }));
 
     expect(screen.getByText("DEMO-TRON-NOT-A-REAL-ADDRESS")).toBeInTheDocument();
+    expect(screen.getByText("Send only USDT TRC20.")).toBeInTheDocument();
+    expect(screen.queryByText("Send only USDT BEP20.")).toBeNull();
   });
 });
