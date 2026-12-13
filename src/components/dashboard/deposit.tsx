@@ -93,7 +93,7 @@ export function DepositPage() {
           </div>
         </form>
 
-        <aside className="deposit-entry-side" aria-label="Deposit payment details" ref={sideRef}>
+        <div className="deposit-entry-col">
           <Panel className="balance-panel deposit-balance-panel">
             <p className="balance-method-label">
               <MethodIcon symbol={selected.symbol} tone={selected.tone} />
@@ -101,6 +101,8 @@ export function DepositPage() {
             </p>
             <strong className="financial">{money(demoPortfolio.available)}</strong>
           </Panel>
+
+          <aside className="deposit-entry-side" aria-label="Deposit payment details" ref={sideRef}>
           {revealed ? (
             <>
               <h2 className="deposit-side-title">Payment Detail</h2>
@@ -140,7 +142,8 @@ export function DepositPage() {
               </small>
             </div>
           )}
-        </aside>
+          </aside>
+        </div>
       </div>
     </div>
   );
