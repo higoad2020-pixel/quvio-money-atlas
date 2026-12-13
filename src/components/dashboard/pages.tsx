@@ -219,11 +219,9 @@ export function WithdrawPage() {
               {amount} {asset}
             </strong>
           </div>
-          <div>
+          <div className="withdraw-review-wallet-row">
             <span>Wallet address</span>
-            <span className="withdraw-review-address" tabIndex={0} title={address}>
-              {address}
-            </span>
+            <span className="withdraw-review-address">{address}</span>
           </div>
           <div>
             <span>Total</span>
