@@ -14,6 +14,7 @@ import { Route as DepositRouteImport } from './routes/deposit'
 import { Route as EarningsRouteImport } from './routes/earnings'
 import { Route as InvestmentsRouteImport } from './routes/investments'
 import { Route as ReferralsRouteImport } from './routes/referrals'
+import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as SwapRouteImport } from './routes/swap'
@@ -43,6 +44,11 @@ const InvestmentsRoute = InvestmentsRouteImport.update({
 const ReferralsRoute = ReferralsRouteImport.update({
   id: '/referrals',
   path: '/referrals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScannerRoute = ScannerRouteImport.update({
+  id: '/scanner',
+  path: '/scanner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/earnings': typeof EarningsRoute
   '/investments': typeof InvestmentsRoute
   '/referrals': typeof ReferralsRoute
+  '/scanner': typeof ScannerRoute
   '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
   '/swap': typeof SwapRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/earnings': typeof EarningsRoute
   '/investments': typeof InvestmentsRoute
   '/referrals': typeof ReferralsRoute
+  '/scanner': typeof ScannerRoute
   '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
   '/swap': typeof SwapRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/earnings': typeof EarningsRoute
   '/investments': typeof InvestmentsRoute
   '/referrals': typeof ReferralsRoute
+  '/scanner': typeof ScannerRoute
   '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
   '/swap': typeof SwapRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/earnings'
     | '/investments'
     | '/referrals'
+    | '/scanner'
     | '/settings'
     | '/support'
     | '/swap'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/earnings'
     | '/investments'
     | '/referrals'
+    | '/scanner'
     | '/settings'
     | '/support'
     | '/swap'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/earnings'
     | '/investments'
     | '/referrals'
+    | '/scanner'
     | '/settings'
     | '/support'
     | '/swap'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   EarningsRoute: typeof EarningsRoute
   InvestmentsRoute: typeof InvestmentsRoute
   ReferralsRoute: typeof ReferralsRoute
+  ScannerRoute: typeof ScannerRoute
   SettingsRoute: typeof SettingsRoute
   SupportRoute: typeof SupportRoute
   SwapRoute: typeof SwapRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/referrals'
       fullPath: '/referrals'
       preLoaderRoute: typeof ReferralsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scanner': {
+      id: '/scanner'
+      path: '/scanner'
+      fullPath: '/scanner'
+      preLoaderRoute: typeof ScannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   EarningsRoute: EarningsRoute,
   InvestmentsRoute: InvestmentsRoute,
   ReferralsRoute: ReferralsRoute,
+  ScannerRoute: ScannerRoute,
   SettingsRoute: SettingsRoute,
   SupportRoute: SupportRoute,
   SwapRoute: SwapRoute,

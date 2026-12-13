@@ -8,3 +8,8 @@
 
 - [x] Restyle the shared layout and chart-led overview to the new reference.
 - [x] Verify desktop/mobile presentation and existing interactions.
+
+# Scanner page
+
+- [x] Add the supplied Scanner as an isolated page and link it after Swap in the header.
+- [x] Verify navigation, Scanner controls, exports, URL view restoration, and mobile layout.

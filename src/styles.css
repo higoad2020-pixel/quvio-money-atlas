@@ -2218,6 +2218,24 @@ th {
   background: var(--sidebar-surface);
   gap: 20px;
 }
+.scanner-page {
+  min-width: 0;
+}
+.scanner-context {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.scanner-frame {
+  display: block;
+  zoom: calc(1 / 1.15);
+  width: 100%;
+  height: calc(100dvh - 207px);
+  min-height: 874px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+}
 .header-navigation {
   display: flex;
   align-items: center;

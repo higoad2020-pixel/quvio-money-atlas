@@ -16,6 +16,7 @@ describe("App routing", () => {
     "/transactions",
     "/referrals",
     "/swap",
+    "/scanner",
     "/support",
     "/settings",
   ])("matches a page for %s instead of falling back to not found", (path) => {

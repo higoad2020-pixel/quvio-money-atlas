@@ -33,6 +33,7 @@ const navigation = [
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Referrals", to: "/referrals", icon: Users },
   { label: "Swap", to: "/swap", icon: Repeat2 },
+  { label: "Scanner", to: "/scanner", icon: Search },
   { label: "Support", to: "/support", icon: LifeBuoy },
   { label: "Settings", to: "/settings", icon: Settings },
 ] as const;
@@ -64,7 +65,7 @@ export function Sidebar({
         </Link>
         <div className="nav-caption">WORKSPACE</div>
         <nav aria-label="Main navigation">
-          {navigation.slice(0, 8).map((item) => (
+          {navigation.slice(0, 9).map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -80,7 +81,7 @@ export function Sidebar({
         </nav>
         <div className="sidebar-bottom">
           <div className="nav-caption">GENERAL</div>
-          {navigation.slice(8).map((item) => (
+          {navigation.slice(9).map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -119,7 +120,7 @@ export function MobileNavigation() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <nav className="mobile-bottom" aria-label="Mobile navigation">
-      {[navigation[0], navigation[1], navigation[3], navigation[5], navigation[9]].map((item) => (
+      {[navigation[0], navigation[1], navigation[3], navigation[5], navigation[10]].map((item) => (
         <Link key={item.to} to={item.to} className={path === item.to ? "active" : ""}>
           <item.icon size={20} />
           <span>{item.label}</span>
@@ -148,6 +149,9 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         <nav className="header-navigation" aria-label="Workspace shortcuts">
           <Link to="/swap" className={path === "/swap" ? "active" : ""}>
             Swap
+          </Link>
+          <Link to="/scanner" className={path === "/scanner" ? "active" : ""}>
+            Scanner
           </Link>
           <Link
             to="/investments"
