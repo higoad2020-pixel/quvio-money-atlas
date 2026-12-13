@@ -1,0 +1,3406 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Arbitrage Scanner — Black &amp; Green</title>
+
+<style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: Inter, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-neutral-100: oklch(97% 0 none);
+    --color-neutral-200: oklch(92.2% 0 none);
+    --color-neutral-300: oklch(87% 0 none);
+    --color-neutral-400: oklch(70.8% 0 none);
+    --color-neutral-500: oklch(55.6% 0 none);
+    --color-neutral-600: oklch(43.9% 0 none);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-xl: 36rem;
+    --container-3xl: 48rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --font-weight-normal: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+    --leading-tight: 1.25;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-auto {
+    pointer-events: auto;
+  }
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .z-\[60\] {
+    z-index: 60;
+  }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-1 {
+    margin-block: var(--spacing);
+  }
+  .my-2 {
+    margin-block: calc(var(--spacing) * 2);
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+  .mr-0\.5 {
+    margin-right: calc(var(--spacing) * 0.5);
+  }
+  .mr-1 {
+    margin-right: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-2\.5 {
+    margin-bottom: calc(var(--spacing) * 2.5);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  .h-\[2px\] {
+    height: 2px;
+  }
+  .h-full {
+    height: 100%;
+  }
+  .h-px {
+    height: 1px;
+  }
+  .max-h-64 {
+    max-height: calc(var(--spacing) * 64);
+  }
+  .max-h-\[92vh\] {
+    max-height: 92vh;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
+  .w-1\/4 {
+    width: calc(1 / 4 * 100%);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
+  .w-\[calc\(100vw-2rem\)\] {
+    width: calc(100vw - 2rem);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .max-w-\[1400px\] {
+    max-width: 1400px;
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .transform {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize {
+    resize: both;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.divide-y > :not(:last-child)) {
+    --tw-divide-y-reverse: 0;
+    border-bottom-style: var(--tw-border-style);
+    border-top-style: var(--tw-border-style);
+    border-top-width: calc(1px * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  }
+  :where(.divide-\[\#1d1d1d\] > :not(:last-child)) {
+    border-color: #1d1d1d;
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-auto {
+    overflow: auto;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-visible {
+    overflow: visible;
+  }
+  .overflow-x-hidden {
+    overflow-x: hidden;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-l {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
+  }
+  .border-\[\#1f1f1f\] {
+    border-color: #1f1f1f;
+  }
+  .border-\[\#2a2a2a\] {
+    border-color: #2a2a2a;
+  }
+  .border-\[\#262626\] {
+    border-color: #262626;
+  }
+  .border-amber-500\/35 {
+    border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-500) 35%, transparent);
+    }
+  }
+  .border-amber-500\/45 {
+    border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-500) 45%, transparent);
+    }
+  }
+  .border-emerald-400\/40 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 40%, transparent);
+    }
+  }
+  .border-emerald-400\/45 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 45%, transparent);
+    }
+  }
+  .border-emerald-500\/35 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 35%, transparent);
+    }
+  }
+  .border-emerald-500\/40 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 40%, transparent);
+    }
+  }
+  .border-emerald-500\/45 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 45%, transparent);
+    }
+  }
+  .border-emerald-500\/50 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 50%, transparent);
+    }
+  }
+  .border-emerald-500\/60 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 60%, transparent);
+    }
+  }
+  .bg-\[\#0a0a0a\] {
+    background-color: #0a0a0a;
+  }
+  .bg-\[\#0b0b0b\]\/95 {
+    background-color: color-mix(in oklab, #0b0b0b 95%, transparent);
+  }
+  .bg-\[\#0d0d0d\] {
+    background-color: #0d0d0d;
+  }
+  .bg-\[\#1a1a1a\] {
+    background-color: #1a1a1a;
+  }
+  .bg-\[\#1d1d1d\] {
+    background-color: #1d1d1d;
+  }
+  .bg-\[\#1f1f1f\] {
+    background-color: #1f1f1f;
+  }
+  .bg-\[\#101814\] {
+    background-color: #101814;
+  }
+  .bg-\[\#111111\] {
+    background-color: #111111;
+  }
+  .bg-\[\#121212\] {
+    background-color: #121212;
+  }
+  .bg-black {
+    background-color: var(--color-black);
+  }
+  .bg-black\/50 {
+    background-color: color-mix(in srgb, #000 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 50%, transparent);
+    }
+  }
+  .bg-black\/60 {
+    background-color: color-mix(in srgb, #000 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+  .bg-black\/70 {
+    background-color: color-mix(in srgb, #000 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 70%, transparent);
+    }
+  }
+  .bg-black\/80 {
+    background-color: color-mix(in srgb, #000 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 80%, transparent);
+    }
+  }
+  .bg-emerald-400 {
+    background-color: var(--color-emerald-400);
+  }
+  .bg-emerald-500\/10 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 10%, transparent);
+    }
+  }
+  .bg-emerald-500\/12 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 12%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 12%, transparent);
+    }
+  }
+  .bg-emerald-500\/15 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 15%, transparent);
+    }
+  }
+  .bg-neutral-600 {
+    background-color: var(--color-neutral-600);
+  }
+  .bg-transparent {
+    background-color: transparent;
+  }
+  .bg-gradient-to-r {
+    --tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-\[\#262626\] {
+    --tw-gradient-from: #262626;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-transparent {
+    --tw-gradient-from: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-emerald-400 {
+    --tw-gradient-via: var(--color-emerald-400);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .via-emerald-400\/70 {
+    --tw-gradient-via: color-mix(in srgb, oklch(76.5% 0.177 163.223) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-via: color-mix(in oklab, var(--color-emerald-400) 70%, transparent);
+    }
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-\[\#262626\] {
+    --tw-gradient-to: #262626;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-transparent {
+    --tw-gradient-to: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .fill-emerald-400\/25 {
+    fill: color-mix(in srgb, oklch(76.5% 0.177 163.223) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      fill: color-mix(in oklab, var(--color-emerald-400) 25%, transparent);
+    }
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
+  .py-12 {
+    padding-block: calc(var(--spacing) * 12);
+  }
+  .py-14 {
+    padding-block: calc(var(--spacing) * 14);
+  }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pl-2 {
+    padding-left: calc(var(--spacing) * 2);
+  }
+  .pl-9 {
+    padding-left: calc(var(--spacing) * 9);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .tracking-widest {
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+  }
+  .whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
+  .text-amber-200 {
+    color: var(--color-amber-200);
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-emerald-50 {
+    color: var(--color-emerald-50);
+  }
+  .text-emerald-200 {
+    color: var(--color-emerald-200);
+  }
+  .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+  .text-emerald-400 {
+    color: var(--color-emerald-400);
+  }
+  .text-emerald-400\/70 {
+    color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-emerald-400) 70%, transparent);
+    }
+  }
+  .text-neutral-100 {
+    color: var(--color-neutral-100);
+  }
+  .text-neutral-200 {
+    color: var(--color-neutral-200);
+  }
+  .text-neutral-300 {
+    color: var(--color-neutral-300);
+  }
+  .text-neutral-400 {
+    color: var(--color-neutral-400);
+  }
+  .text-neutral-500 {
+    color: var(--color-neutral-500);
+  }
+  .text-neutral-600 {
+    color: var(--color-neutral-600);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .tabular-nums {
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .opacity-0 {
+    opacity: 0%;
+  }
+  .opacity-65 {
+    opacity: 65%;
+  }
+  .shadow-\[0_0_6px_\#34d399\] {
+    --tw-shadow: 0 0 6px var(--tw-shadow-color, #34d399);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_0_12px_\#34d399\] {
+    --tw-shadow: 0 0 12px var(--tw-shadow-color, #34d399);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_12px_36px_rgba\(0\,0\,0\,0\.8\)\] {
+    --tw-shadow: 0 12px 36px var(--tw-shadow-color, rgba(0,0,0,0.8));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_24px_80px_rgba\(0\,0\,0\,0\.88\)\] {
+    --tw-shadow: 0 24px 80px var(--tw-shadow-color, rgba(0,0,0,0.88));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .filter {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .selection\:bg-emerald-500\/30 ::selection {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
+    }
+  }
+  .selection\:bg-emerald-500\/30::selection {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
+    }
+  }
+  .selection\:text-emerald-200 ::selection {
+    color: var(--color-emerald-200);
+  }
+  .selection\:text-emerald-200::selection {
+    color: var(--color-emerald-200);
+  }
+  .placeholder\:text-neutral-600::placeholder {
+    color: var(--color-neutral-600);
+  }
+  @media (hover: hover) {
+    .hover\:border-\[\#3a3a3a\]:hover {
+      border-color: #3a3a3a;
+    }
+    .hover\:border-amber-400\/50:hover {
+      border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:border-amber-400\/50:hover {
+        border-color: color-mix(in oklab, var(--color-amber-400) 50%, transparent);
+      }
+    }
+    .hover\:bg-\[\#0f0f0f\]:hover {
+      background-color: #0f0f0f;
+    }
+    .hover\:bg-\[\#141414\]:hover {
+      background-color: #141414;
+    }
+    .hover\:bg-\[\#161616\]:hover {
+      background-color: #161616;
+    }
+    .hover\:bg-\[\#191919\]:hover {
+      background-color: #191919;
+    }
+    .hover\:bg-emerald-500\/10:hover {
+      background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 10%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-emerald-500\/10:hover {
+        background-color: color-mix(in oklab, var(--color-emerald-500) 10%, transparent);
+      }
+    }
+    .hover\:bg-emerald-500\/22:hover {
+      background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 22%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-emerald-500\/22:hover {
+        background-color: color-mix(in oklab, var(--color-emerald-500) 22%, transparent);
+      }
+    }
+    .hover\:bg-emerald-500\/25:hover {
+      background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 25%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-emerald-500\/25:hover {
+        background-color: color-mix(in oklab, var(--color-emerald-500) 25%, transparent);
+      }
+    }
+    .hover\:text-emerald-300:hover {
+      color: var(--color-emerald-300);
+    }
+    .hover\:text-neutral-200:hover {
+      color: var(--color-neutral-200);
+    }
+    .hover\:text-white:hover {
+      color: var(--color-white);
+    }
+  }
+  .focus\:border-\[\#404040\]:focus {
+    border-color: #404040;
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  @media (width >= 40rem) {
+    .sm\:flex {
+      display: flex;
+    }
+    .sm\:w-48 {
+      width: calc(var(--spacing) * 48);
+    }
+    .sm\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .sm\:flex-row {
+      flex-direction: row;
+    }
+    .sm\:items-center {
+      align-items: center;
+    }
+    .sm\:p-4 {
+      padding: calc(var(--spacing) * 4);
+    }
+    .sm\:p-5 {
+      padding: calc(var(--spacing) * 5);
+    }
+    .sm\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
+    }
+    .sm\:px-6 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+    .sm\:py-7 {
+      padding-block: calc(var(--spacing) * 7);
+    }
+    .sm\:text-lg {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .lg\:block {
+      display: block;
+    }
+    .lg\:grid {
+      display: grid;
+    }
+    .lg\:grid-cols-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .lg\:justify-start {
+      justify-content: flex-start;
+    }
+    .lg\:px-8 {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
+  @media (width >= 80rem) {
+    .xl\:flex-row {
+      flex-direction: row;
+    }
+    .xl\:items-center {
+      align-items: center;
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+    }
+  }
+}
+</style>
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+
+
+  <style>
+    /* Pure black canvas & crisp tabular numeric alignment */
+    body {
+      background-color: #000000;
+      color: #f0fdf4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle emerald tick flash when a row updates */
+    @keyframes tickFlash {
+      0% { background-color: rgba(16, 185, 129, 0.13); }
+      100% { background-color: transparent; }
+    }
+    .animate-tick {
+      animation: tickFlash 0.65s ease-out;
+    }
+
+    /* Sweeping scanner laser along the top edge of the main container */
+    @keyframes scanLaser {
+      0% { transform: translateX(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(400%); opacity: 0; }
+    }
+    .scan-laser {
+      animation: scanLaser 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Toast entrance animation */
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle dark charcoal scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a3a3a;
+    }
+  </style>
+<style>
+html, body { background-color: #0a0a0a; }
+body { zoom: 1.15; }
+* { scrollbar-width: none; }
+::-webkit-scrollbar { display:none; width:0; height:0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style></head>
+
+<body class="bg-black text-emerald-50 font-sans min-h-screen overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Main Embed-Ready Pro Scanner Container -->
+  <div class="w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+    <!-- =====================================================================
+         1. PRO FILTERS, CAPITAL, FEE/SLIPPAGE & VENUE TOGGLE WORKSPACE
+         ===================================================================== -->
+    <section id="controlsBar" class="rounded-2xl bg-[#0a0a0a] border border-[#262626] p-3.5 sm:p-4 mb-5 space-y-3.5">
+      <!-- Top Control Row: Search, Watchlist, Spread Threshold, Size, Sort -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1 flex-wrap">
+          <!-- Search Input -->
+          <div class="relative w-full sm:w-48">
+            <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Coin or venue..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl bg-black border border-[#262626] focus:border-[#404040] focus:outline-none text-xs sm:text-sm text-emerald-50 placeholder:text-neutral-600 font-mono transition-colors"
+            />
+          </div>
+
+          <!-- Starred Watchlist Filter Toggle -->
+          <button
+            id="watchlistFilterBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-black border border-[#262626] hover:border-[#3a3a3a] text-neutral-400 text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer transition-all"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>WATCHLIST</span>
+            <span id="watchlistCount" class="text-[10px] text-neutral-500 tabular-nums">(2)</span>
+          </button>
+
+          <!-- Minimum Spread Filter Pills (Realistic Real-Market Thresholds) -->
+          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Minimum spread filter">
+            <span class="text-[11px] font-mono text-neutral-500 uppercase mr-0.5">Spread:</span>
+            <button type="button" data-min="-999" class="spread-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 cursor-pointer transition-all">ALL</button>
+            <button type="button" data-min="0" class="spread-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black text-neutral-400 border border-[#262626] hover:border-[#3a3a3a] cursor-pointer transition-all">&gt;0.00%</button>
+            <button type="button" data-min="0.10" class="spread-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black text-neutral-400 border border-[#262626] hover:border-[#3a3a3a] cursor-pointer transition-all">&gt;0.10%</button>
+            <button type="button" data-min="0.25" class="spread-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black text-neutral-400 border border-[#262626] hover:border-[#3a3a3a] cursor-pointer transition-all">&gt;0.25%</button>
+          </div>
+        </div>
+
+        <!-- Capital Size + Sort -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 bg-black border border-[#262626] rounded-xl px-3 py-1.5">
+            <span class="text-[11px] font-mono text-neutral-500 uppercase">Size $</span>
+            <input
+              id="capitalInput"
+              type="number"
+              min="100"
+              max="10000000"
+              step="500"
+              value="10000"
+              class="w-24 bg-transparent text-sm font-mono font-bold text-emerald-300 focus:outline-none tabular-nums"
+              aria-label="Trade capital in USD"
+            />
+            <div class="hidden sm:flex items-center gap-1 border-l border-[#262626] pl-2">
+              <button type="button" data-cap="1000" class="cap-preset px-1.5 py-0.5 rounded text-[10px] font-mono text-neutral-500 hover:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer">1K</button>
+              <button type="button" data-cap="10000" class="cap-preset px-1.5 py-0.5 rounded text-[10px] font-mono text-emerald-300 bg-emerald-500/15 cursor-pointer">10K</button>
+              <button type="button" data-cap="50000" class="cap-preset px-1.5 py-0.5 rounded text-[10px] font-mono text-neutral-500 hover:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer">50K</button>
+              <button type="button" data-cap="100000" class="cap-preset px-1.5 py-0.5 rounded text-[10px] font-mono text-neutral-500 hover:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer">100K</button>
+            </div>
+          </div>
+
+          <select
+            id="sortSelect"
+            aria-label="Sort opportunities"
+            class="px-3 py-2 rounded-xl bg-black border border-[#262626] text-xs font-mono text-neutral-200 focus:border-[#404040] focus:outline-none cursor-pointer"
+          >
+            <option value="spreadDesc">Sort: Highest Spread %</option>
+            <option value="profitDesc">Sort: Highest Net $</option>
+            <option value="depthDesc">Sort: Best Top-of-Book $</option>
+            <option value="peakDesc">Sort: Session Peak %</option>
+            <option value="assetAsc">Sort: Asset A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="h-px bg-[#1d1d1d]"></div>
+
+      <!-- Bottom Pro Row: Live Exchange Venue Toggles + Custom Fee / Slippage / Alert Target -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- Venue Filter Toggles with Real Online/Offline Indicators -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-mono text-neutral-500 uppercase mr-1">Live Venues:</span>
+          <div id="venueToggleContainer" class="flex items-center gap-1.5 flex-wrap">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Custom Fee %, Slippage Buffer %, Alert Target % -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black border border-[#262626] text-[11px] font-mono">
+            <span class="text-neutral-500">Fee/Leg</span>
+            <input
+              id="feeInput"
+              type="number"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.10"
+              class="w-12 bg-transparent text-right text-neutral-200 font-semibold focus:outline-none tabular-nums"
+            />
+            <span class="text-neutral-500">%</span>
+          </label>
+
+          <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black border border-[#262626] text-[11px] font-mono" title="Extra slippage safety buffer">
+            <span class="text-neutral-500">Slip Buf</span>
+            <input
+              id="slipInput"
+              type="number"
+              min="0"
+              max="2"
+              step="0.01"
+              value="0.02"
+              class="w-12 bg-transparent text-right text-neutral-200 font-semibold focus:outline-none tabular-nums"
+            />
+            <span class="text-neutral-500">%</span>
+          </label>
+
+          <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black border border-[#262626] text-[11px] font-mono" title="Trigger toast & chime alert when any real spread exceeds this %">
+            <span class="text-neutral-500">Alert ≥</span>
+            <input
+              id="alertThresholdInput"
+              type="number"
+              min="0.02"
+              max="5"
+              step="0.02"
+              value="0.20"
+              class="w-12 bg-transparent text-right text-emerald-300 font-semibold focus:outline-none tabular-nums"
+            />
+            <span class="text-emerald-400/70">%</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Network Notice Banner (Shown Only If External APIs Are Blocked) -->
+    <div id="networkErrorBanner" class="hidden mb-4 rounded-2xl bg-[#0a0a0a] border border-amber-500/35 px-4 py-3 text-xs font-mono text-amber-300 flex items-center justify-between gap-3">
+      <span id="networkErrorText">Unable to reach public exchange APIs from this browser environment. Zero fake prices shown.</span>
+      <button id="retryBannerBtn" type="button" class="px-3 py-1.5 rounded-lg bg-black border border-[#262626] hover:border-amber-400/50 text-amber-200 cursor-pointer shrink-0">Retry</button>
+    </div>
+
+    <!-- =====================================================================
+         5. MAIN SCANNER VIEWPORT (4 DYNAMIC REAL-DATA STRATEGY PANELS)
+         ===================================================================== -->
+    <main class="rounded-2xl bg-[#0a0a0a] border border-[#262626] relative overflow-hidden">
+      <!-- Top Animated Emerald Laser Scanline -->
+      <div class="h-[2px] w-full bg-[#1a1a1a] overflow-hidden relative">
+        <div id="scanLaserBar" class="scan-laser h-full w-1/4 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#34d399]"></div>
+      </div>
+
+      <!-- PANEL A: CEX <-> DEX SPOT SCANNER (100% REAL ASK -> BID) -->
+      <div id="panelSpot">
+        <div class="hidden lg:grid grid-cols-12 gap-3 px-5 py-3.5 border-b border-[#1f1f1f] bg-black/50 text-[11px] font-mono font-semibold uppercase tracking-widest text-neutral-500">
+          <div class="col-span-2">Asset &amp; Session Pk</div>
+          <div class="col-span-2">Buy Lowest (Real Ask)</div>
+          <div class="col-span-2">Sell Highest (Real Bid)</div>
+          <div class="col-span-2">Real Spread &amp; Trend</div>
+          <div class="col-span-2">Top Book &amp; Net Profit</div>
+          <div class="col-span-2 text-right">Paper &amp; L2 Book</div>
+        </div>
+        <div id="scannerRows" class="divide-y divide-[#1d1d1d]"></div>
+        <div id="emptyState" class="hidden py-14 text-center px-4">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#111111] border border-[#262626] mb-3">
+            <svg class="w-6 h-6 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+          <p id="emptyStateTitle" class="text-sm font-semibold text-neutral-200">No live spreads match your current filters</p>
+          <p id="emptyStateSub" class="text-xs font-mono text-neutral-500 mt-1">Select ALL spreads, enable at least 2 online venues, or clear search.</p>
+        </div>
+      </div>
+
+      <!-- PANEL B: REAL TRIANGULAR ARBITRAGE SCANNER -->
+      <div id="panelTriangular" class="hidden">
+        <div class="hidden lg:grid grid-cols-12 gap-3 px-5 py-3.5 border-b border-[#1f1f1f] bg-black/50 text-[11px] font-mono font-semibold uppercase tracking-widest text-neutral-500">
+          <div class="col-span-3">Real 3-Leg Cycle Path</div>
+          <div class="col-span-2">Exchange Venue</div>
+          <div class="col-span-3">Live Bid/Ask Leg Quotes</div>
+          <div class="col-span-2">Real Gross / Net</div>
+          <div class="col-span-2 text-right">Paper Log</div>
+        </div>
+        <div id="triangularRows" class="divide-y divide-[#1d1d1d]"></div>
+        <div id="triEmptyState" class="hidden py-12 text-center px-4 text-xs font-mono text-neutral-500">
+          Waiting for live multi-leg cross-pair tickers from Binance, OKX, or Bybit...
+        </div>
+      </div>
+
+      <!-- PANEL C: REAL PERP FUNDING RATE ARBITRAGE -->
+      <div id="panelFunding" class="hidden">
+        <div class="hidden lg:grid grid-cols-12 gap-3 px-5 py-3.5 border-b border-[#1f1f1f] bg-black/50 text-[11px] font-mono font-semibold uppercase tracking-widest text-neutral-500">
+          <div class="col-span-2">Perp Contract</div>
+          <div class="col-span-2">Delta-Neutral Hedge</div>
+          <div class="col-span-2">Live 8h Funding</div>
+          <div class="col-span-2">Live APR &amp; Basis</div>
+          <div class="col-span-2">Est. Daily / Monthly</div>
+          <div class="col-span-2 text-right">Paper Log</div>
+        </div>
+        <div id="fundingRows" class="divide-y divide-[#1d1d1d]"></div>
+        <div id="fundingEmptyState" class="hidden py-12 text-center px-4 text-xs font-mono text-neutral-500">
+          Waiting for live perpetual funding feeds from Bybit, Binance Futures, or OKX...
+        </div>
+      </div>
+
+      <!-- PANEL D: PAPER TRADE LEDGER (ON REAL LIVE QUOTES) -->
+      <div id="panelPaper" class="hidden">
+        <div class="px-5 py-3.5 border-b border-[#1f1f1f] bg-black/50 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-xs font-mono">
+            <span class="text-neutral-400 uppercase tracking-wider">Paper Trade Ledger (Recorded on Live Quotes)</span>
+            <span id="paperSummaryBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold tabular-nums">Total: +$0.00</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="clearPaperLogBtn" type="button" class="px-3 py-1.5 rounded-lg bg-black hover:bg-[#141414] border border-[#262626] text-neutral-400 hover:text-neutral-200 text-[11px] font-mono uppercase cursor-pointer transition-colors">
+              Clear Log
+            </button>
+          </div>
+        </div>
+        <div id="paperLogRows" class="divide-y divide-[#1d1d1d]"></div>
+        <div id="paperEmptyState" class="py-14 text-center px-4">
+          <p class="text-sm font-semibold text-neutral-200">No paper trades logged yet</p>
+          <p class="text-xs font-mono text-neutral-500 mt-1">Click <span class="text-emerald-300">+ Paper</span> on any live Spot, Triangular, or Funding row to snapshot real PnL.</p>
+        </div>
+      </div>
+
+      <!-- Table Footer Disclaimer -->
+      <div class="px-5 py-3 border-t border-[#1f1f1f] bg-black/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-neutral-500">
+        <span id="footerFeeNote">100% Real Bid/Ask: 0.20% round-trip fee + 0.02% slip buffer (zero fake quotes)</span>
+        <span id="apiSourceNote">Connecting to public exchange APIs...</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       6. ROUTE INSPECTOR MODAL (REAL L2 ORDERBOOK VWAP + NETWORK PICKER + LIVE MATRIX)
+       ========================================================================= -->
+  <div
+    id="routeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="w-full max-w-3xl rounded-2xl bg-[#0a0a0a] border border-[#2a2a2a] shadow-[0_24px_80px_rgba(0,0,0,0.88)] overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-[#1f1f1f] flex items-center justify-between bg-black/60">
+        <div class="flex items-center gap-3">
+          <div id="modalCoinBadge" class="w-9 h-9 rounded-xl bg-[#121212] border border-[#2a2a2a] flex items-center justify-center font-mono font-bold text-sm text-emerald-300">
+            BTC
+          </div>
+          <div>
+            <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-emerald-50">BTC / USDT Live Route</h2>
+            <p id="modalSubtitle" class="text-xs font-mono text-emerald-400">Real L2 Orderbook VWAP &amp; Multi-Venue Matrix</p>
+          </div>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="p-2 rounded-xl bg-black hover:bg-[#161616] border border-[#262626] text-neutral-400 hover:text-white cursor-pointer transition-colors"
+          aria-label="Close modal"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Visual Execution Path -->
+        <div class="rounded-xl bg-black border border-[#262626] p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Live Executable Ask → Bid Path</span>
+            <span id="modalDepthBadge" class="text-[11px] font-mono text-emerald-300 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/35 tabular-nums">Fetching L2 Orderbook...</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+            <div class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-3">
+              <div class="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">1. Buy Leg (Lowest Ask)</div>
+              <div id="modalBuyVenue" class="text-sm font-bold text-emerald-50 mt-0.5">--</div>
+              <div id="modalBuyPrice" class="text-base font-mono font-bold text-emerald-300 tabular-nums mt-1">--</div>
+              <div id="modalBuyQty" class="text-[10px] font-mono text-neutral-500 mt-0.5 tabular-nums">Top Ask Vol: --</div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center text-center py-1">
+              <div id="modalSpreadPill" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/45 text-xs font-mono font-bold text-emerald-300 tabular-nums">
+                0.00%
+              </div>
+              <div class="w-full h-px bg-gradient-to-r from-[#262626] via-emerald-400/70 to-[#262626] my-2"></div>
+              <span id="modalBridgeTag" class="text-[10px] font-mono text-neutral-500 uppercase">Real Ask → Bid</span>
+            </div>
+
+            <div class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-3">
+              <div class="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">2. Sell Leg (Highest Bid)</div>
+              <div id="modalSellVenue" class="text-sm font-bold text-emerald-50 mt-0.5">--</div>
+              <div id="modalSellPrice" class="text-base font-mono font-bold text-emerald-300 tabular-nums mt-1">--</div>
+              <div id="modalSellQty" class="text-[10px] font-mono text-neutral-500 mt-0.5 tabular-nums">Top Bid Vol: --</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fastest Transfer Network Picker -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-500">Settlement / Transfer Rail</span>
+            <span id="modalEtaTag" class="text-[11px] font-mono text-emerald-400 tabular-nums">ETA: Instant · $0.00 transfer fee</span>
+          </div>
+          <div id="networkPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+
+        <!-- REAL Live L2 Orderbook VWAP Slippage Calculator -->
+        <div class="rounded-xl bg-black border border-[#262626] p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-500">Live L2 Orderbook VWAP Depth Analysis</span>
+            <span id="modalDepthStatus" class="text-[11px] font-mono text-emerald-300 tabular-nums">Loading live orderbooks...</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-[11px] font-mono">
+            <div class="rounded-lg bg-[#0d0d0d] border border-[#262626] p-2.5">
+              <div class="text-neutral-500">Real Buy VWAP (Asks)</div>
+              <div id="modalVwapBuy" class="text-neutral-100 font-semibold mt-0.5 tabular-nums">--</div>
+            </div>
+            <div class="rounded-lg bg-[#0d0d0d] border border-[#262626] p-2.5">
+              <div class="text-neutral-500">Real Sell VWAP (Bids)</div>
+              <div id="modalVwapSell" class="text-neutral-100 font-semibold mt-0.5 tabular-nums">--</div>
+            </div>
+            <div class="rounded-lg bg-[#0d0d0d] border border-[#262626] p-2.5">
+              <div class="text-neutral-500">Measured L2 Slippage</div>
+              <div id="modalDepthSlip" class="text-emerald-300 font-semibold mt-0.5 tabular-nums">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Venue Live Bid/Ask Matrix (Real API Responses Only) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-500">Live Exchange Quotes (Bid / Ask)</span>
+            <span class="text-[11px] font-mono text-neutral-500">Offline/Unavailable Shown Honestly</span>
+          </div>
+          <div id="modalVenueMatrix" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+        </div>
+
+        <!-- Complete Net Profit Breakdown -->
+        <div class="rounded-xl bg-black border border-[#262626] p-4 space-y-2 text-xs font-mono">
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Capital Deployed</span>
+            <span id="modalCapital" class="text-emerald-50 font-semibold tabular-nums">$10,000.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Gross Spread Gain (Top Ask → Bid)</span>
+            <span id="modalGrossGain" class="text-emerald-300 font-semibold tabular-nums">$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span id="modalFeeLabel" class="text-neutral-500">Exchange Taker Fees</span>
+            <span id="modalFees" class="text-neutral-400 tabular-nums">-$20.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Measured L2 Slippage + Buffer</span>
+            <span id="modalSlippage" class="text-neutral-400 tabular-nums">-$2.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">DEX Swap Gas + Transfer Rail Fee</span>
+            <span id="modalGasFee" class="text-neutral-400 tabular-nums">-$0.00</span>
+          </div>
+          <div class="h-px bg-[#1f1f1f] my-1"></div>
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-neutral-200 font-semibold">Real Estimated Net Profit</span>
+            <span id="modalNetProfit" class="text-emerald-400 font-bold text-base tabular-nums">$0.00 (0.00%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-[#1f1f1f] bg-black/70 flex flex-wrap items-center justify-between gap-3">
+        <span id="copyConfirmMsg" class="text-xs font-mono text-emerald-400 opacity-0 transition-opacity">Route copied to clipboard</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="modalPaperTradeBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-xs font-mono font-semibold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            Log Paper Fill
+          </button>
+          <button
+            id="copyRouteBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-[#111111] hover:bg-[#191919] border border-[#262626] text-neutral-200 text-xs font-mono font-semibold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            Copy Signal
+          </button>
+          <button
+            id="closeModalFooterBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-black hover:bg-[#141414] border border-[#262626] text-neutral-400 hover:text-white text-xs font-mono font-semibold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       7. TELEGRAM / DISCORD WEBHOOK ALERT PAYLOAD BUILDER MODAL
+       ========================================================================= -->
+  <div
+    id="webhookModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="webhookTitle"
+  >
+    <div class="w-full max-w-xl rounded-2xl bg-[#0a0a0a] border border-[#2a2a2a] shadow-[0_24px_80px_rgba(0,0,0,0.88)] overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#1f1f1f] flex items-center justify-between bg-black/60">
+        <div>
+          <h2 id="webhookTitle" class="text-base font-bold text-emerald-50">Webhook Alert Generator</h2>
+          <p class="text-xs font-mono text-neutral-400">Ready-to-paste bot payload synced to live top spread</p>
+        </div>
+        <button id="closeWebhookBtn" type="button" class="p-2 rounded-xl bg-black hover:bg-[#161616] border border-[#262626] text-neutral-400 hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <button type="button" data-wh="discord" class="wh-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 cursor-pointer">
+            Discord Embed JSON
+          </button>
+          <button type="button" data-wh="telegram" class="wh-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-black text-neutral-400 border border-[#262626] cursor-pointer">
+            Telegram Bot JSON
+          </button>
+        </div>
+
+        <pre id="webhookCodeBox" class="w-full max-h-64 overflow-auto p-3.5 rounded-xl bg-black border border-[#262626] text-[11px] font-mono text-emerald-200 leading-relaxed whitespace-pre-wrap"></pre>
+
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-[11px] font-mono text-neutral-500">Uses live top pair &amp; alert threshold</span>
+          <button id="copyWebhookBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-xs font-mono font-semibold uppercase tracking-wider cursor-pointer">
+            Copy Payload
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       8. TOAST NOTIFICATION CONTAINER (NO BROWSER ALERT/CONFIRM)
+       ========================================================================= -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <script>
+    (function () {
+      try {
+        // =====================================================================
+        // 0. OPTIONAL GLOBAL EDGE PROXY (ZERO CORS / GEO-BLOCK WORLDWIDE)
+        //    Deploy arbitrage_edge_proxy.js, then paste your Worker URL below
+        //    (e.g. 'https://arb-proxy.your-name.workers.dev') or set
+        //    window.ARB_PROXY_URL before this script. Leave '' for direct mode.
+        // =====================================================================
+        const PROXY_BASE_URL = (
+          typeof window.ARB_PROXY_URL === 'string' && window.ARB_PROXY_URL.trim()
+            ? window.ARB_PROXY_URL.trim()
+            : ''
+        ).replace(/\/+$/, '');
+
+        // =====================================================================
+        // 1. REAL PUBLIC EXCHANGE REGISTRY (ZERO SIMULATED VENUES OR PRICES)
+        // =====================================================================
+        const VENUE_META = {
+          Binance:  { type: 'CEX', gasUsd: 0,    enabled: true, online: false, lastOk: 0 },
+          Bybit:    { type: 'CEX', gasUsd: 0,    enabled: true, online: false, lastOk: 0 },
+          OKX:      { type: 'CEX', gasUsd: 0,    enabled: true, online: false, lastOk: 0 },
+          Kraken:   { type: 'CEX', gasUsd: 0,    enabled: true, online: false, lastOk: 0 },
+          Coinbase: { type: 'CEX', gasUsd: 0,    enabled: true, online: false, lastOk: 0 },
+          DexPools: { type: 'DEX', gasUsd: 1.25, enabled: true, online: false, lastOk: 0 },
+        };
+        const ALL_VENUES = Object.keys(VENUE_META);
+
+        const TRANSFER_NETWORKS = [
+          { id: 'prefund', name: 'Pre-Funded', eta: '0s (Instant)', feeUsd: 0.00 },
+          { id: 'sol',     name: 'Solana',     eta: '~2s',          feeUsd: 0.01 },
+          { id: 'base',    name: 'Base L2',    eta: '~4s',          feeUsd: 0.05 },
+          { id: 'arb',     name: 'Arbitrum',   eta: '~8s',          feeUsd: 0.14 },
+          { id: 'trc20',   name: 'TRC-20',     eta: '~45s',         feeUsd: 1.00 },
+        ];
+
+        const ASSETS = [
+          {
+            symbol: 'BTC', name: 'Bitcoin', decimals: 2,
+            binance: 'BTCUSDT', bybit: 'BTCUSDT', okx: 'BTC-USDT', kraken: 'XBTUSDT', coinbase: 'BTC-USDT',
+            dexAddr: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599', dexGas: 2.50,
+          },
+          {
+            symbol: 'ETH', name: 'Ethereum', decimals: 2,
+            binance: 'ETHUSDT', bybit: 'ETHUSDT', okx: 'ETH-USDT', kraken: 'ETHUSDT', coinbase: 'ETH-USDT',
+            dexAddr: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', dexGas: 1.80,
+          },
+          {
+            symbol: 'SOL', name: 'Solana', decimals: 2,
+            binance: 'SOLUSDT', bybit: 'SOLUSDT', okx: 'SOL-USDT', kraken: 'SOLUSDT', coinbase: 'SOL-USDT',
+            dexAddr: 'So11111111111111111111111111111111111111112', dexGas: 0.03,
+          },
+          {
+            symbol: 'BNB', name: 'BNB', decimals: 2,
+            binance: 'BNBUSDT', bybit: 'BNBUSDT', okx: 'BNB-USDT', kraken: null, coinbase: null,
+            dexAddr: '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c', dexGas: 0.12,
+          },
+          {
+            symbol: 'XRP', name: 'XRP', decimals: 4,
+            binance: 'XRPUSDT', bybit: 'XRPUSDT', okx: 'XRP-USDT', kraken: 'XRPUSDT', coinbase: 'XRP-USDT',
+            dexAddr: null, dexGas: 0,
+          },
+          {
+            symbol: 'LINK', name: 'Chainlink', decimals: 3,
+            binance: 'LINKUSDT', bybit: 'LINKUSDT', okx: 'LINK-USDT', kraken: 'LINKUSDT', coinbase: 'LINK-USDT',
+            dexAddr: '0x514910771AF9Ca656af840dff83E8264EcF986CA', dexGas: 2.20,
+          },
+          {
+            symbol: 'AVAX', name: 'Avalanche', decimals: 3,
+            binance: 'AVAXUSDT', bybit: 'AVAXUSDT', okx: 'AVAX-USDT', kraken: 'AVAXUSDT', coinbase: 'AVAX-USDT',
+            dexAddr: '0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7', dexGas: 0.08,
+          },
+          {
+            symbol: 'LTC', name: 'Litecoin', decimals: 2,
+            binance: 'LTCUSDT', bybit: 'LTCUSDT', okx: 'LTC-USDT', kraken: 'LTCUSDT', coinbase: 'LTC-USDT',
+            dexAddr: null, dexGas: 0,
+          },
+        ];
+
+        const marketState = ASSETS.map((asset) => {
+          const quotes = {};
+          ALL_VENUES.forEach((v) => { quotes[v] = null; });
+          return {
+            ...asset,
+            quotes,
+            hasValidPair: false,
+            buyVenue: null,
+            sellVenue: null,
+            buyAsk: null,
+            buyAskQtyUsd: null,
+            sellBid: null,
+            sellBidQtyUsd: null,
+            spreadPct: null,
+            dexGasUsd: 0,
+            netPct: null,
+            netDollar: null,
+            sessionPeak: null,
+            history: [],
+            changed: false,
+          };
+        });
+
+        let liveModalDepth = {
+          loading: false,
+          symbol: null,
+          buyVenue: null,
+          sellVenue: null,
+          buyBook: null,
+          sellBook: null,
+          error: null,
+        };
+
+        // =====================================================================
+        // 2. APPLICATION STATE & USER CONFIGURATION
+        // =====================================================================
+        const QUOTE_TTL_MS = 20000;
+
+        let tradeCapital = 10000;
+        let feePerLegPct = 0.10;
+        let slipBufferPct = 0.02;
+        let alertThresholdPct = 0.20;
+        let isLive = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let lastAlertTs = 0;
+        let syncInFlight = false;
+        let hasCompletedInitialSync = false;
+        let modalDepthReqId = 0;
+        let lastModalComputedNet = null;
+        let lastModalMeasuredSlipPct = 0;
+
+        let searchQuery = '';
+        let watchlistOnly = false;
+        const watchlist = new Set(['BTC', 'ETH']);
+        let minSpreadFilter = -999;
+        let sortBy = 'spreadDesc';
+        let selectedSymbol = null;
+        let selectedNetworkId = 'prefund';
+        let webhookFormat = 'discord';
+        const paperTrades = [];
+
+        // =====================================================================
+        // 3. DOM ELEMENT REFERENCES
+        // =====================================================================
+        const searchInput = document.getElementById('searchInput');
+        const watchlistFilterBtn = document.getElementById('watchlistFilterBtn');
+        const watchlistCountEl = document.getElementById('watchlistCount');
+        const capitalInput = document.getElementById('capitalInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const venueToggleContainer = document.getElementById('venueToggleContainer');
+        const feeInput = document.getElementById('feeInput');
+        const slipInput = document.getElementById('slipInput');
+        const alertThresholdInput = document.getElementById('alertThresholdInput');
+
+        const networkErrorBanner = document.getElementById('networkErrorBanner');
+        const networkErrorText = document.getElementById('networkErrorText');
+
+        const scannerRowsEl = document.getElementById('scannerRows');
+        const emptyStateEl = document.getElementById('emptyState');
+        const emptyStateTitleEl = document.getElementById('emptyStateTitle');
+        const emptyStateSubEl = document.getElementById('emptyStateSub');
+
+        const paperLogRowsEl = document.getElementById('paperLogRows');
+        const paperEmptyStateEl = document.getElementById('paperEmptyState');
+        const paperSummaryBadgeEl = document.getElementById('paperSummaryBadge');
+
+        const footerFeeNoteEl = document.getElementById('footerFeeNote');
+        const apiSourceNoteEl = document.getElementById('apiSourceNote');
+
+        const routeModal = document.getElementById('routeModal');
+        const copyConfirmMsg = document.getElementById('copyConfirmMsg');
+        const webhookModal = document.getElementById('webhookModal');
+        const webhookCodeBox = document.getElementById('webhookCodeBox');
+        const toastStack = document.getElementById('toastStack');
+
+        // =====================================================================
+        // 4. UTILITIES (ESCAPING, FORMATTING, TOASTS, PROXY FETCH)
+        // =====================================================================
+        function escapeHtml(str) {
+          return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function formatPrice(val, decimals = 2) {
+          if (!Number.isFinite(val)) return '--';
+          return '$' + val.toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          });
+        }
+
+        function formatMoney(val) {
+          if (!Number.isFinite(val)) return '--';
+          const sign = val >= 0 ? '+' : '-';
+          return `${sign}$${Math.abs(val).toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`;
+        }
+
+        function formatCompactUsd(val) {
+          if (!Number.isFinite(val) || val <= 0) return 'N/A';
+          if (val >= 1e6) return `$${(val / 1e6).toFixed(2)}M`;
+          if (val >= 1e3) return `$${(val / 1e3).toFixed(1)}K`;
+          return `$${Math.round(val)}`;
+        }
+
+        function showToast(title, subtitle, accent = 'emerald') {
+          if (!toastStack) return;
+          const el = document.createElement('div');
+          const borderCls = accent === 'amber' ? 'border-amber-500/45' : 'border-emerald-500/45';
+          const titleCls = accent === 'amber' ? 'text-amber-300' : 'text-emerald-300';
+          el.className = `toast-enter pointer-events-auto rounded-xl bg-[#0b0b0b]/95 border ${borderCls} px-3.5 py-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.8)] backdrop-blur-md`;
+          el.innerHTML = `
+            <div class="text-xs font-mono font-bold ${titleCls}">${escapeHtml(title)}</div>
+            <div class="text-[11px] font-mono text-neutral-400 mt-0.5">${escapeHtml(subtitle)}</div>
+          `;
+          toastStack.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 0.25s ease';
+            setTimeout(() => el.remove(), 260);
+          }, 3400);
+        }
+
+        async function fetchJSON(url, timeoutMs = 6000) {
+          const requestWithTimeout = async (targetUrl) => {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+              const res = await fetch(targetUrl, {
+                method: 'GET',
+                headers: { Accept: 'application/json' },
+                signal: controller.signal,
+              });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              return await res.json();
+            } finally {
+              clearTimeout(timer);
+            }
+          };
+
+          if (PROXY_BASE_URL) {
+            try {
+              const proxiedUrl = `${PROXY_BASE_URL}?url=${encodeURIComponent(url)}`;
+              return await requestWithTimeout(proxiedUrl);
+            } catch (_) {
+              // Fall back to direct browser request if edge proxy is unreachable
+            }
+          }
+          return await requestWithTimeout(url);
+        }
+
+        // =====================================================================
+        // 5. LIVE PUBLIC EXCHANGE FETCHERS (6 REAL VENUES, ZERO FAKE QUOTES)
+        // =====================================================================
+        async function fetchBinanceSpot() {
+          const urls = [
+            'https://data-api.binance.vision/api/v3/ticker/bookTicker',
+            'https://api.binance.com/api/v3/ticker/bookTicker',
+          ];
+          let data = null;
+          for (const url of urls) {
+            try {
+              data = await fetchJSON(url, 5500);
+              if (Array.isArray(data) && data.length > 0) break;
+            } catch (_) {}
+          }
+          if (!Array.isArray(data)) throw new Error('Binance unavailable');
+
+          const map = {};
+          for (let i = 0; i < data.length; i++) {
+            const item = data[i];
+            if (item && item.symbol) map[item.symbol] = item;
+          }
+
+          const now = Date.now();
+          let count = 0;
+          marketState.forEach((asset) => {
+            const row = asset.binance ? map[asset.binance] : null;
+            if (!row) return;
+            const bid = parseFloat(row.bidPrice);
+            const ask = parseFloat(row.askPrice);
+            const bidQty = parseFloat(row.bidQty);
+            const askQty = parseFloat(row.askQty);
+            if (bid > 0 && ask > 0) {
+              asset.quotes.Binance = {
+                bid,
+                ask,
+                bidQtyUsd: Number.isFinite(bidQty) ? bidQty * bid : null,
+                askQtyUsd: Number.isFinite(askQty) ? askQty * ask : null,
+                ts: now,
+              };
+              count++;
+            }
+          });
+          if (count === 0) throw new Error('Binance empty');
+          VENUE_META.Binance.online = true;
+          VENUE_META.Binance.lastOk = now;
+        }
+
+        async function fetchBybitSpot() {
+          const json = await fetchJSON('https://api.bybit.com/v5/market/tickers?category=spot', 5500);
+          const list = json && json.result && Array.isArray(json.result.list) ? json.result.list : null;
+          if (!list) throw new Error('Bybit unavailable');
+
+          const map = {};
+          for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            if (item && item.symbol) map[item.symbol] = item;
+          }
+
+          const now = Date.now();
+          let count = 0;
+          marketState.forEach((asset) => {
+            const row = asset.bybit ? map[asset.bybit] : null;
+            if (!row) return;
+            const bid = parseFloat(row.bid1Price);
+            const ask = parseFloat(row.ask1Price);
+            const bidQty = parseFloat(row.bid1Size);
+            const askQty = parseFloat(row.ask1Size);
+            if (bid > 0 && ask > 0) {
+              asset.quotes.Bybit = {
+                bid,
+                ask,
+                bidQtyUsd: Number.isFinite(bidQty) ? bidQty * bid : null,
+                askQtyUsd: Number.isFinite(askQty) ? askQty * ask : null,
+                ts: now,
+              };
+              count++;
+            }
+          });
+          if (count === 0) throw new Error('Bybit empty');
+          VENUE_META.Bybit.online = true;
+          VENUE_META.Bybit.lastOk = now;
+        }
+
+        async function fetchOkxSpot() {
+          const json = await fetchJSON('https://www.okx.com/api/v5/market/tickers?instType=SPOT', 5500);
+          const list = json && Array.isArray(json.data) ? json.data : null;
+          if (!list) throw new Error('OKX unavailable');
+
+          const map = {};
+          for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            if (item && item.instId) map[item.instId] = item;
+          }
+
+          const now = Date.now();
+          let count = 0;
+          marketState.forEach((asset) => {
+            const row = asset.okx ? map[asset.okx] : null;
+            if (!row) return;
+            const bid = parseFloat(row.bidPx);
+            const ask = parseFloat(row.askPx);
+            const bidQty = parseFloat(row.bidSz);
+            const askQty = parseFloat(row.askSz);
+            if (bid > 0 && ask > 0) {
+              asset.quotes.OKX = {
+                bid,
+                ask,
+                bidQtyUsd: Number.isFinite(bidQty) ? bidQty * bid : null,
+                askQtyUsd: Number.isFinite(askQty) ? askQty * ask : null,
+                ts: now,
+              };
+              count++;
+            }
+          });
+          if (count === 0) throw new Error('OKX empty');
+          VENUE_META.OKX.online = true;
+          VENUE_META.OKX.lastOk = now;
+        }
+
+        async function fetchKrakenSpot() {
+          const pairs = ASSETS.map((a) => a.kraken).filter(Boolean).join(',');
+          const json = await fetchJSON(`https://api.kraken.com/0/public/Ticker?pair=${encodeURIComponent(pairs)}`, 5500);
+          const res = json && json.result ? json.result : null;
+          if (!res) throw new Error('Kraken unavailable');
+
+          const now = Date.now();
+          let count = 0;
+          marketState.forEach((asset) => {
+            if (!asset.kraken) return;
+            const row = res[asset.kraken] || res[`X${asset.kraken}`] || Object.entries(res).find(([k]) => k.includes(asset.kraken))?.[1];
+            if (!row || !Array.isArray(row.a) || !Array.isArray(row.b)) return;
+            const ask = parseFloat(row.a[0]);
+            const askVol = parseFloat(row.a[2]);
+            const bid = parseFloat(row.b[0]);
+            const bidVol = parseFloat(row.b[2]);
+            if (bid > 0 && ask > 0) {
+              asset.quotes.Kraken = {
+                bid,
+                ask,
+                bidQtyUsd: Number.isFinite(bidVol) ? bidVol * bid : null,
+                askQtyUsd: Number.isFinite(askVol) ? askVol * ask : null,
+                ts: now,
+              };
+              count++;
+            }
+          });
+          if (count === 0) throw new Error('Kraken empty');
+          VENUE_META.Kraken.online = true;
+          VENUE_META.Kraken.lastOk = now;
+        }
+
+        async function fetchCoinbaseSpot() {
+          const now = Date.now();
+          let count = 0;
+          await Promise.allSettled(
+            marketState.map(async (asset) => {
+              if (!asset.coinbase) return;
+              const data = await fetchJSON(`https://api.exchange.coinbase.com/products/${asset.coinbase}/ticker`, 5000);
+              const bid = parseFloat(data && data.bid);
+              const ask = parseFloat(data && data.ask);
+              if (bid > 0 && ask > 0) {
+                asset.quotes.Coinbase = {
+                  bid,
+                  ask,
+                  bidQtyUsd: null,
+                  askQtyUsd: null,
+                  ts: now,
+                };
+                count++;
+              }
+            })
+          );
+          if (count === 0) throw new Error('Coinbase empty');
+          VENUE_META.Coinbase.online = true;
+          VENUE_META.Coinbase.lastOk = now;
+        }
+
+        async function fetchDexScreenerPools() {
+          const now = Date.now();
+          let count = 0;
+          await Promise.allSettled(
+            marketState.map(async (asset) => {
+              if (!asset.dexAddr) return;
+              const json = await fetchJSON(`https://api.dexscreener.com/latest/dex/tokens/${asset.dexAddr}`, 5500);
+              const pairs = json && Array.isArray(json.pairs) ? json.pairs : [];
+              if (!pairs.length) return;
+
+              // Pick highest-liquidity USD/stablecoin pool
+              const bestPool = pairs
+                .filter((p) => p && parseFloat(p.priceUsd) > 0 && p.liquidity && p.liquidity.usd >= 250000)
+                .sort((a, b) => (b.liquidity.usd || 0) - (a.liquidity.usd || 0))[0];
+
+              if (!bestPool) return;
+              const mid = parseFloat(bestPool.priceUsd);
+              const liqUsd = parseFloat(bestPool.liquidity.usd);
+              if (!(mid > 0) || !(liqUsd > 0)) return;
+
+              // Store raw pool mid & liquidity so AMM impact recalculates dynamically on capital resize
+              const halfImpact = Math.min(0.03, (tradeCapital / Math.max(1, liqUsd)) + 0.0005);
+              asset.quotes.DexPools = {
+                mid,
+                liqUsd,
+                bid: mid * (1 - halfImpact),
+                ask: mid * (1 + halfImpact),
+                bidQtyUsd: liqUsd * 0.5,
+                askQtyUsd: liqUsd * 0.5,
+                dexLabel: bestPool.dexId ? bestPool.dexId.toUpperCase() : 'DEX',
+                ts: now,
+              };
+              count++;
+            })
+          );
+          if (count === 0) throw new Error('DexScreener empty');
+          VENUE_META.DexPools.online = true;
+          VENUE_META.DexPools.lastOk = now;
+        }
+
+        function refreshDexAmmImpactForCapital() {
+          marketState.forEach((asset) => {
+            const q = asset.quotes.DexPools;
+            if (!q || !q.mid || !q.liqUsd) return;
+            const halfImpact = Math.min(0.03, (tradeCapital / Math.max(1, q.liqUsd)) + 0.0005);
+            q.bid = q.mid * (1 - halfImpact);
+            q.ask = q.mid * (1 + halfImpact);
+          });
+        }
+
+        // =====================================================================
+        // 6. SPREAD & NET PROFIT ENGINE (STALE-QUOTE PROTECTED)
+        // =====================================================================
+        function computeNetForRoute(asset, spreadPct, measuredSlipPct = null, transferFeeUsd = 0) {
+          const grossGain = tradeCapital * (spreadPct / 100);
+          const roundTripFeePct = feePerLegPct * 2;
+          const feesUsd = tradeCapital * (roundTripFeePct / 100);
+          const effectiveSlipPct = measuredSlipPct !== null ? (measuredSlipPct + slipBufferPct) : slipBufferPct;
+          const slipUsd = tradeCapital * (effectiveSlipPct / 100);
+          const isDexLeg = asset.buyVenue === 'DexPools' || asset.sellVenue === 'DexPools';
+          const dexGasUsd = isDexLeg ? (asset.dexGas || VENUE_META.DexPools.gasUsd) : 0;
+          const netDollar = grossGain - feesUsd - slipUsd - dexGasUsd - transferFeeUsd;
+          const netPct = (netDollar / Math.max(1, tradeCapital)) * 100;
+          return { grossGain, feesUsd, slipUsd, dexGasUsd, transferFeeUsd, netDollar, netPct };
+        }
+
+        function recalculateRealSpreads() {
+          const now = Date.now();
+          let topAlertCandidate = null;
+
+          marketState.forEach((asset) => {
+            const prevSpread = asset.spreadPct;
+            let bestBuyVenue = null;
+            let bestBuyAsk = Infinity;
+            let bestBuyAskQtyUsd = null;
+            let bestSellVenue = null;
+            let bestSellBid = -Infinity;
+            let bestSellBidQtyUsd = null;
+            let validCount = 0;
+
+            ALL_VENUES.forEach((v) => {
+              if (!VENUE_META[v].enabled || !VENUE_META[v].online) return;
+              const q = asset.quotes[v];
+              if (!q || (now - q.ts) > QUOTE_TTL_MS) {
+                asset.quotes[v] = null;
+                return;
+              }
+              if (!(q.ask > 0) || !(q.bid > 0)) return;
+              validCount++;
+
+              if (q.ask < bestBuyAsk) {
+                bestBuyAsk = q.ask;
+                bestBuyVenue = v;
+                bestBuyAskQtyUsd = q.askQtyUsd;
+              }
+              if (q.bid > bestSellBid) {
+                bestSellBid = q.bid;
+                bestSellVenue = v;
+                bestSellBidQtyUsd = q.bidQtyUsd;
+              }
+            });
+
+            if (validCount >= 2 && bestBuyVenue && bestSellVenue && bestBuyVenue !== bestSellVenue && bestBuyAsk > 0) {
+              const spreadPct = ((bestSellBid - bestBuyAsk) / bestBuyAsk) * 100;
+              asset.hasValidPair = true;
+              asset.buyVenue = bestBuyVenue;
+              asset.sellVenue = bestSellVenue;
+              asset.buyAsk = bestBuyAsk;
+              asset.buyAskQtyUsd = bestBuyAskQtyUsd;
+              asset.sellBid = bestSellBid;
+              asset.sellBidQtyUsd = bestSellBidQtyUsd;
+              asset.spreadPct = spreadPct;
+
+              const net = computeNetForRoute(asset, spreadPct, null, 0);
+              asset.dexGasUsd = net.dexGasUsd;
+              asset.netDollar = net.netDollar;
+              asset.netPct = net.netPct;
+
+              if (asset.sessionPeak === null || spreadPct > asset.sessionPeak) {
+                asset.sessionPeak = spreadPct;
+              }
+
+              asset.history.push(spreadPct);
+              if (asset.history.length > 18) asset.history.shift();
+              asset.changed = prevSpread !== null && Math.abs(prevSpread - spreadPct) > 0.002;
+
+              if (spreadPct >= alertThresholdPct && (!topAlertCandidate || spreadPct > topAlertCandidate.spreadPct)) {
+                topAlertCandidate = asset;
+              }
+            } else {
+              asset.hasValidPair = false;
+              asset.buyVenue = null;
+              asset.sellVenue = null;
+              asset.buyAsk = null;
+              asset.sellBid = null;
+              asset.spreadPct = null;
+              asset.netDollar = null;
+              asset.netPct = null;
+              asset.changed = false;
+            }
+          });
+
+          if (topAlertCandidate && (now - lastAlertTs) > 15000) {
+            lastAlertTs = now;
+            showToast(
+              `Spread Alert: ${topAlertCandidate.symbol}/USDT +${topAlertCandidate.spreadPct.toFixed(3)}%`,
+              `Buy ${topAlertCandidate.buyVenue} → Sell ${topAlertCandidate.sellVenue} (Est. ${formatMoney(topAlertCandidate.netDollar)})`
+            );
+          }
+
+          if (footerFeeNoteEl) {
+            footerFeeNoteEl.textContent = `100% Real Bid/Ask: ${(feePerLegPct * 2).toFixed(2)}% round-trip fee + ${slipBufferPct.toFixed(2)}% slip buffer (zero fake quotes)`;
+          }
+          if (watchlistCountEl) {
+            watchlistCountEl.textContent = `(${watchlist.size})`;
+          }
+
+          renderSpotTable();
+          if (selectedSymbol) {
+            renderModalContent();
+          }
+        }
+
+        async function syncAllRealSpotVenues() {
+          if (syncInFlight) return;
+          syncInFlight = true;
+          try {
+            const jobs = [
+              { venue: 'Binance',  fn: fetchBinanceSpot },
+              { venue: 'Bybit',    fn: fetchBybitSpot },
+              { venue: 'OKX',      fn: fetchOkxSpot },
+              { venue: 'Kraken',   fn: fetchKrakenSpot },
+              { venue: 'Coinbase', fn: fetchCoinbaseSpot },
+              { venue: 'DexPools', fn: fetchDexScreenerPools },
+            ];
+
+            const results = await Promise.allSettled(jobs.map((j) => j.fn()));
+            results.forEach((res, idx) => {
+              if (res.status === 'rejected') {
+                VENUE_META[jobs[idx].venue].online = false;
+              }
+            });
+
+            hasCompletedInitialSync = true;
+            const onlineVenues = ALL_VENUES.filter((v) => VENUE_META[v].online);
+
+            if (onlineVenues.length >= 2) {
+              apiSourceNoteEl.textContent = `${PROXY_BASE_URL ? 'Edge Proxy → ' : 'Live APIs: '}${onlineVenues.map((v) => (v === 'DexPools' ? 'DexScreener' : v)).join(', ')}`;
+              networkErrorBanner.classList.add('hidden');
+            } else if (onlineVenues.length === 1) {
+              apiSourceNoteEl.textContent = `Only ${onlineVenues[0]} responded — need ≥2 venues for cross-exchange spreads`;
+              networkErrorText.textContent = `Only ${onlineVenues[0]} responded from this browser. At least 2 live exchanges are needed to compute cross-exchange arbitrage (zero fake data is generated).`;
+              networkErrorBanner.classList.remove('hidden');
+            } else {
+              apiSourceNoteEl.textContent = 'External exchange APIs unreachable from this network/sandbox';
+              networkErrorText.textContent = 'No public exchange APIs could be reached from this browser/sandbox. Open directly in a browser with internet access to stream 100% live exchange quotes.';
+              networkErrorBanner.classList.remove('hidden');
+            }
+
+            renderVenueToggles();
+            recalculateRealSpreads();
+
+            // Refresh L2 orderbook after spot sync if modal is currently open
+            if (selectedSymbol) {
+              const activeAsset = marketState.find((a) => a.symbol === selectedSymbol);
+              if (activeAsset && activeAsset.hasValidPair) {
+                loadModalL2Orderbooks(activeAsset);
+              }
+            }
+          } finally {
+            syncInFlight = false;
+          }
+        }
+
+        // =====================================================================
+        // 7. REAL L2 ORDERBOOK FETCHING & VWAP WALKING (MODAL)
+        // =====================================================================
+        async function fetchVenueL2Book(venue, asset) {
+          if (venue === 'Binance' && asset.binance) {
+            const urls = [
+              `https://data-api.binance.vision/api/v3/depth?symbol=${asset.binance}&limit=20`,
+              `https://api.binance.com/api/v3/depth?symbol=${asset.binance}&limit=20`,
+            ];
+            for (const u of urls) {
+              try {
+                const d = await fetchJSON(u, 5000);
+                if (d && Array.isArray(d.asks) && Array.isArray(d.bids)) {
+                  return {
+                    asks: d.asks.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+                    bids: d.bids.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+                  };
+                }
+              } catch (_) {}
+            }
+          } else if (venue === 'Bybit' && asset.bybit) {
+            const d = await fetchJSON(`https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${asset.bybit}&limit=25`, 5000);
+            if (d && d.result && Array.isArray(d.result.a) && Array.isArray(d.result.b)) {
+              return {
+                asks: d.result.a.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+                bids: d.result.b.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+              };
+            }
+          } else if (venue === 'OKX' && asset.okx) {
+            const d = await fetchJSON(`https://www.okx.com/api/v5/market/books?instId=${asset.okx}&sz=20`, 5000);
+            const row = d && Array.isArray(d.data) ? d.data[0] : null;
+            if (row && Array.isArray(row.asks) && Array.isArray(row.bids)) {
+              return {
+                asks: row.asks.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+                bids: row.bids.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+              };
+            }
+          } else if (venue === 'Kraken' && asset.kraken) {
+            const d = await fetchJSON(`https://api.kraken.com/0/public/Depth?pair=${encodeURIComponent(asset.kraken)}&count=20`, 5000);
+            const book = d && d.result ? Object.values(d.result)[0] : null;
+            if (book && Array.isArray(book.asks) && Array.isArray(book.bids)) {
+              return {
+                asks: book.asks.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+                bids: book.bids.map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+              };
+            }
+          } else if (venue === 'Coinbase' && asset.coinbase) {
+            const d = await fetchJSON(`https://api.exchange.coinbase.com/products/${asset.coinbase}/book?level=2`, 5000);
+            if (d && Array.isArray(d.asks) && Array.isArray(d.bids)) {
+              return {
+                asks: d.asks.slice(0, 20).map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+                bids: d.bids.slice(0, 20).map(([p, q]) => [parseFloat(p), parseFloat(q)]),
+              };
+            }
+          }
+          return null;
+        }
+
+        function walkOrderbookUsd(levels, capitalUsd) {
+          if (!Array.isArray(levels) || levels.length === 0) return null;
+          let remainingUsd = capitalUsd;
+          let totalQty = 0;
+          let spentUsd = 0;
+          const topPrice = levels[0][0];
+
+          for (let i = 0; i < levels.length && remainingUsd > 0; i++) {
+            const [price, qty] = levels[i];
+            if (!(price > 0) || !(qty > 0)) continue;
+            const levelUsd = price * qty;
+            if (levelUsd >= remainingUsd) {
+              const takeQty = remainingUsd / price;
+              totalQty += takeQty;
+              spentUsd += remainingUsd;
+              remainingUsd = 0;
+            } else {
+              totalQty += qty;
+              spentUsd += levelUsd;
+              remainingUsd -= levelUsd;
+            }
+          }
+
+          if (totalQty <= 0) return null;
+          const vwap = spentUsd / totalQty;
+          const slipPct = Math.abs((vwap - topPrice) / topPrice) * 100;
+          return { vwap, slipPct, filledFull: remainingUsd <= 1e-6, filledUsd: spentUsd };
+        }
+
+        async function loadModalL2Orderbooks(asset) {
+          const reqId = ++modalDepthReqId;
+          const targetBuy = asset.buyVenue;
+          const targetSell = asset.sellVenue;
+
+          liveModalDepth = {
+            loading: true,
+            symbol: asset.symbol,
+            buyVenue: targetBuy,
+            sellVenue: targetSell,
+            buyBook: null,
+            sellBook: null,
+            error: null,
+          };
+          renderModalContent();
+
+          try {
+            const [buyBook, sellBook] = await Promise.all([
+              fetchVenueL2Book(targetBuy, asset).catch(() => null),
+              fetchVenueL2Book(targetSell, asset).catch(() => null),
+            ]);
+            if (reqId !== modalDepthReqId) return;
+            liveModalDepth = {
+              loading: false,
+              symbol: asset.symbol,
+              buyVenue: targetBuy,
+              sellVenue: targetSell,
+              buyBook,
+              sellBook,
+              error: (!buyBook && !sellBook) ? 'L2 depth unavailable for this venue pair' : null,
+            };
+          } catch (err) {
+            if (reqId !== modalDepthReqId) return;
+            liveModalDepth.loading = false;
+            liveModalDepth.error = 'Unable to load L2 depth';
+          }
+          renderModalContent();
+        }
+
+        // =====================================================================
+        // 8. UI RENDERING (VENUE TOGGLES, SPARKLINES, SPOT TABLE, PAPER LOG)
+        // =====================================================================
+        function renderVenueToggles() {
+          venueToggleContainer.innerHTML = ALL_VENUES.map((v) => {
+            const meta = VENUE_META[v];
+            const label = v === 'DexPools' ? 'DEX Pools' : v;
+            const dotCls = meta.online
+              ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]'
+              : 'bg-neutral-600';
+            const btnCls = meta.enabled
+              ? 'bg-emerald-500/12 text-emerald-200 border-emerald-500/40'
+              : 'bg-black text-neutral-500 border-[#262626] opacity-65';
+            return `
+              <button
+                type="button"
+                data-venue="${escapeHtml(v)}"
+                class="venue-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-mono font-semibold cursor-pointer transition-all ${btnCls}"
+              >
+                <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
+                <span>${escapeHtml(label)}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        function buildSparklineSvg(values) {
+          if (!values || values.length < 2) {
+            return `<span class="text-[10px] font-mono text-neutral-600">collecting...</span>`;
+          }
+          const w = 74;
+          const h = 22;
+          const min = Math.min(...values);
+          const max = Math.max(...values);
+          const span = Math.max(0.0001, max - min);
+          const pts = values.map((v, idx) => {
+            const x = (idx / (values.length - 1)) * w;
+            const y = h - 3 - ((v - min) / span) * (h - 6);
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+          }).join(' ');
+          const last = values[values.length - 1];
+          const stroke = last >= 0 ? '#34d399' : '#737373';
+          return `
+            <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="overflow-visible">
+              <polyline fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+            </svg>
+          `;
+        }
+
+        function renderSpotTable() {
+          const q = searchQuery.trim().toLowerCase();
+          let rows = marketState.filter((asset) => {
+            if (!asset.hasValidPair) return false;
+            if (watchlistOnly && !watchlist.has(asset.symbol)) return false;
+            if (asset.spreadPct < minSpreadFilter) return false;
+            if (q) {
+              const hay = `${asset.symbol} ${asset.name} ${asset.buyVenue} ${asset.sellVenue}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+          rows.sort((a, b) => {
+            if (sortBy === 'profitDesc') return (b.netDollar || -1e9) - (a.netDollar || -1e9);
+            if (sortBy === 'depthDesc') {
+              const da = Math.min(a.buyAskQtyUsd || 0, a.sellBidQtyUsd || 0);
+              const db = Math.min(b.buyAskQtyUsd || 0, b.sellBidQtyUsd || 0);
+              return db - da;
+            }
+            if (sortBy === 'peakDesc') return (b.sessionPeak || -1e9) - (a.sessionPeak || -1e9);
+            if (sortBy === 'assetAsc') return a.symbol.localeCompare(b.symbol);
+            return (b.spreadPct || -1e9) - (a.spreadPct || -1e9);
+          });
+
+          if (!rows.length) {
+            scannerRowsEl.innerHTML = '';
+            emptyStateEl.classList.remove('hidden');
+            if (!hasCompletedInitialSync) {
+              emptyStateTitleEl.textContent = 'Connecting to live public exchange feeds...';
+              emptyStateSubEl.textContent = 'Streaming real Bid/Ask quotes from Binance, Bybit, OKX, Kraken, Coinbase & DexScreener.';
+            } else {
+              emptyStateTitleEl.textContent = 'No live spreads match your current filters';
+              emptyStateSubEl.textContent = 'Select ALL spreads, enable at least 2 online venues, or clear search.';
+            }
+            return;
+          }
+
+          emptyStateEl.classList.add('hidden');
+          scannerRowsEl.innerHTML = rows.map((asset) => {
+            const starred = watchlist.has(asset.symbol);
+            const spreadPos = asset.spreadPct > 0;
+            const netPos = asset.netDollar > 0;
+            const buyLabel = asset.buyVenue === 'DexPools' ? (asset.quotes.DexPools?.dexLabel || 'DEX') : asset.buyVenue;
+            const sellLabel = asset.sellVenue === 'DexPools' ? (asset.quotes.DexPools?.dexLabel || 'DEX') : asset.sellVenue;
+            const minBookUsd = (asset.buyAskQtyUsd && asset.sellBidQtyUsd)
+              ? Math.min(asset.buyAskQtyUsd, asset.sellBidQtyUsd)
+              : (asset.buyAskQtyUsd || asset.sellBidQtyUsd || 0);
+
+            return `
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 px-4 sm:px-5 py-3.5 items-center hover:bg-[#0f0f0f] transition-colors ${asset.changed ? 'animate-tick' : ''}">
+                <!-- Asset & Peak -->
+                <div class="lg:col-span-2 flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    data-star="${escapeHtml(asset.symbol)}"
+                    class="star-btn p-1 rounded-md text-neutral-500 hover:text-emerald-300 cursor-pointer"
+                    aria-label="Toggle watchlist for ${escapeHtml(asset.symbol)}"
+                  >
+                    <svg class="w-4 h-4 ${starred ? 'text-emerald-400 fill-emerald-400/25' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  </button>
+                  <div class="w-8 h-8 rounded-xl bg-[#111111] border border-[#262626] flex items-center justify-center font-mono font-bold text-xs text-emerald-300 shrink-0">
+                    ${escapeHtml(asset.symbol)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-emerald-50 leading-tight">${escapeHtml(asset.symbol)}<span class="text-neutral-500 font-normal">/USDT</span></div>
+                    <div class="text-[10px] font-mono text-neutral-500 tabular-nums mt-0.5">Pk: ${asset.sessionPeak >= 0 ? '+' : ''}${asset.sessionPeak.toFixed(3)}%</div>
+                  </div>
+                </div>
+
+                <!-- Buy Lowest Ask -->
+                <div class="lg:col-span-2 flex lg:block items-center justify-between">
+                  <div class="text-[11px] font-mono text-emerald-400 font-semibold">${escapeHtml(buyLabel)}</div>
+                  <div class="text-sm font-mono font-bold text-emerald-50 tabular-nums">${formatPrice(asset.buyAsk, asset.decimals)}</div>
+                </div>
+
+                <!-- Sell Highest Bid -->
+                <div class="lg:col-span-2 flex lg:block items-center justify-between">
+                  <div class="text-[11px] font-mono text-neutral-400 font-semibold">${escapeHtml(sellLabel)}</div>
+                  <div class="text-sm font-mono font-bold text-emerald-50 tabular-nums">${formatPrice(asset.sellBid, asset.decimals)}</div>
+                </div>
+
+                <!-- Spread & Sparkline -->
+                <div class="lg:col-span-2 flex items-center justify-between lg:justify-start gap-3">
+                  <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold tabular-nums border ${spreadPos ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-black text-neutral-400 border-[#262626]'}">
+                    ${spreadPos ? '+' : ''}${asset.spreadPct.toFixed(3)}%
+                  </span>
+                  <div class="shrink-0">${buildSparklineSvg(asset.history)}</div>
+                </div>
+
+                <!-- Top Book & Net Profit -->
+                <div class="lg:col-span-2 flex lg:block items-center justify-between">
+                  <div class="text-sm font-mono font-bold tabular-nums ${netPos ? 'text-emerald-400' : 'text-neutral-400'}">
+                    ${formatMoney(asset.netDollar)}
+                  </div>
+                  <div class="text-[10px] font-mono text-neutral-500 tabular-nums mt-0.5">
+                    Top Book: ${formatCompactUsd(minBookUsd)} · ${asset.netPct >= 0 ? '+' : ''}${asset.netPct.toFixed(2)}%
+                  </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="lg:col-span-2 flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    data-paper="${escapeHtml(asset.symbol)}"
+                    class="paper-btn px-2.5 py-1.5 rounded-lg bg-black hover:bg-[#141414] border border-[#262626] text-neutral-300 hover:text-emerald-300 text-[11px] font-mono font-semibold cursor-pointer transition-colors"
+                  >
+                    + Paper
+                  </button>
+                  <button
+                    type="button"
+                    data-inspect="${escapeHtml(asset.symbol)}"
+                    class="inspect-btn px-3 py-1.5 rounded-lg bg-emerald-500/12 hover:bg-emerald-500/22 border border-emerald-500/40 text-emerald-300 text-[11px] font-mono font-semibold cursor-pointer transition-colors"
+                  >
+                    L2 Book →
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function logPaperTrade(symbol, routeText, netDollar, spreadPct) {
+          paperTrades.unshift({
+            time: new Date().toLocaleTimeString(),
+            symbol,
+            routeText,
+            capital: tradeCapital,
+            spreadPct,
+            netDollar,
+          });
+          if (paperTrades.length > 50) paperTrades.pop();
+          renderPaperLog();
+          showToast(
+            `Paper Fill Logged: ${symbol}/USDT`,
+            `${routeText} · Est. ${formatMoney(netDollar)}`
+          );
+        }
+
+        function renderPaperLog() {
+          if (!paperLogRowsEl || !paperEmptyStateEl || !paperSummaryBadgeEl) return;
+          const totalPnl = paperTrades.reduce((acc, t) => acc + (t.netDollar || 0), 0);
+          paperSummaryBadgeEl.textContent = `Total: ${formatMoney(totalPnl)}`;
+          if (!paperTrades.length) {
+            paperLogRowsEl.innerHTML = '';
+            paperEmptyStateEl.classList.remove('hidden');
+            return;
+          }
+          paperEmptyStateEl.classList.add('hidden');
+          paperLogRowsEl.innerHTML = paperTrades.map((t) => `
+            <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div class="flex items-center gap-3">
+                <span class="text-neutral-500 tabular-nums">${escapeHtml(t.time)}</span>
+                <span class="font-bold text-emerald-50">${escapeHtml(t.symbol)}/USDT</span>
+                <span class="text-neutral-400">${escapeHtml(t.routeText)}</span>
+              </div>
+              <div class="flex items-center gap-4 tabular-nums">
+                <span class="text-neutral-500">$${t.capital.toLocaleString('en-US')}</span>
+                <span class="${t.netDollar >= 0 ? 'text-emerald-400' : 'text-neutral-400'} font-bold">${formatMoney(t.netDollar)}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // =====================================================================
+        // 9. ROUTE INSPECTOR MODAL (L2 ORDERBOOK VWAP + NETWORK RAIL + MATRIX)
+        // =====================================================================
+        function openModal(symbol) {
+          const asset = marketState.find((a) => a.symbol === symbol);
+          if (!asset || !asset.hasValidPair) return;
+          selectedSymbol = symbol;
+          routeModal.classList.remove('hidden');
+          routeModal.classList.add('flex');
+          loadModalL2Orderbooks(asset);
+        }
+
+        function closeModal() {
+          selectedSymbol = null;
+          modalDepthReqId++;
+          routeModal.classList.add('hidden');
+          routeModal.classList.remove('flex');
+        }
+
+        function renderModalContent() {
+          const asset = marketState.find((a) => a.symbol === selectedSymbol);
+          if (!asset || !asset.hasValidPair) return;
+
+          const buyLbl = asset.buyVenue === 'DexPools' ? (asset.quotes.DexPools?.dexLabel || 'DEX') : asset.buyVenue;
+          const sellLbl = asset.sellVenue === 'DexPools' ? (asset.quotes.DexPools?.dexLabel || 'DEX') : asset.sellVenue;
+
+          document.getElementById('modalCoinBadge').textContent = asset.symbol;
+          document.getElementById('modalTitle').textContent = `${asset.symbol} / USDT Live Route`;
+          document.getElementById('modalSubtitle').textContent = `Buy ${buyLbl} → Sell ${sellLbl} · Real L2 Orderbook Matrix`;
+
+          document.getElementById('modalBuyVenue').textContent = buyLbl;
+          document.getElementById('modalBuyPrice').textContent = formatPrice(asset.buyAsk, asset.decimals);
+          document.getElementById('modalBuyQty').textContent = `Top Ask Vol: ${formatCompactUsd(asset.buyAskQtyUsd)}`;
+
+          document.getElementById('modalSellVenue').textContent = sellLbl;
+          document.getElementById('modalSellPrice').textContent = formatPrice(asset.sellBid, asset.decimals);
+          document.getElementById('modalSellQty').textContent = `Top Bid Vol: ${formatCompactUsd(asset.sellBidQtyUsd)}`;
+
+          document.getElementById('modalSpreadPill').textContent = `${asset.spreadPct >= 0 ? '+' : ''}${asset.spreadPct.toFixed(3)}%`;
+
+          // Transfer Network Picker
+          const netRail = TRANSFER_NETWORKS.find((n) => n.id === selectedNetworkId) || TRANSFER_NETWORKS[0];
+          document.getElementById('modalEtaTag').textContent = `ETA: ${netRail.eta} · $${netRail.feeUsd.toFixed(2)} transfer fee`;
+          document.getElementById('networkPickerGrid').innerHTML = TRANSFER_NETWORKS.map((n) => {
+            const active = n.id === selectedNetworkId;
+            return `
+              <button
+                type="button"
+                data-net="${escapeHtml(n.id)}"
+                class="net-pick-btn rounded-xl p-2 text-left border font-mono cursor-pointer transition-all ${active ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200' : 'bg-[#0d0d0d] border-[#262626] text-neutral-400 hover:border-[#3a3a3a]'}"
+              >
+                <div class="text-[11px] font-bold">${escapeHtml(n.name)}</div>
+                <div class="text-[10px] text-neutral-500 mt-0.5">${escapeHtml(n.eta)} · $${n.feeUsd.toFixed(2)}</div>
+              </button>
+            `;
+          }).join('');
+
+          // L2 Orderbook VWAP Analysis (guarded against route-flip mismatch)
+          const depthMatchesRoute =
+            liveModalDepth.symbol === asset.symbol &&
+            liveModalDepth.buyVenue === asset.buyVenue &&
+            liveModalDepth.sellVenue === asset.sellVenue;
+
+          let measuredSlipPct = null;
+          let depthStatusText = 'Loading live L2 orderbooks...';
+          let depthBadgeText = 'Syncing L2...';
+          let vwapBuyText = '--';
+          let vwapSellText = '--';
+          let depthSlipText = '--';
+
+          if (depthMatchesRoute && !liveModalDepth.loading) {
+            const buyWalk = liveModalDepth.buyBook ? walkOrderbookUsd(liveModalDepth.buyBook.asks, tradeCapital) : null;
+            const sellWalk = liveModalDepth.sellBook ? walkOrderbookUsd(liveModalDepth.sellBook.bids, tradeCapital) : null;
+
+            if (buyWalk) vwapBuyText = formatPrice(buyWalk.vwap, asset.decimals) + (buyWalk.filledFull ? '' : ' (Partial)');
+            if (sellWalk) vwapSellText = formatPrice(sellWalk.vwap, asset.decimals) + (sellWalk.filledFull ? '' : ' (Partial)');
+
+            if (buyWalk || sellWalk) {
+              measuredSlipPct = (buyWalk ? buyWalk.slipPct : 0) + (sellWalk ? sellWalk.slipPct : 0);
+              const partial = (buyWalk && !buyWalk.filledFull) || (sellWalk && !sellWalk.filledFull);
+              depthSlipText = `${measuredSlipPct.toFixed(3)}%${partial ? ' · Partial L2' : ''}`;
+              depthStatusText = partial ? 'Partial L2 Depth (>20 levels needed)' : 'Live L2 Book Walked';
+              depthBadgeText = partial ? 'Partial L2 Depth' : 'L2 Depth Verified';
+            } else {
+              depthStatusText = liveModalDepth.error || 'Top-of-book only (L2 unavailable)';
+              depthBadgeText = 'Top-of-Book Only';
+            }
+          }
+
+          lastModalMeasuredSlipPct = measuredSlipPct || 0;
+          document.getElementById('modalDepthBadge').textContent = depthBadgeText;
+          document.getElementById('modalDepthStatus').textContent = depthStatusText;
+          document.getElementById('modalVwapBuy').textContent = vwapBuyText;
+          document.getElementById('modalVwapSell').textContent = vwapSellText;
+          document.getElementById('modalDepthSlip').textContent = depthSlipText;
+
+          // 6-Venue Live Quote Matrix
+          document.getElementById('modalVenueMatrix').innerHTML = ALL_VENUES.map((v) => {
+            const q = asset.quotes[v];
+            const isBuy = v === asset.buyVenue;
+            const isSell = v === asset.sellVenue;
+            const label = v === 'DexPools' ? (q?.dexLabel || 'DEX') : v;
+            const ring = isBuy
+              ? 'border-emerald-500/60 bg-emerald-500/10'
+              : isSell
+                ? 'border-emerald-400/40 bg-[#101814]'
+                : 'border-[#262626] bg-[#0d0d0d]';
+            return `
+              <div class="rounded-xl border p-2.5 font-mono ${ring}">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="font-bold text-neutral-200 truncate">${escapeHtml(label)}</span>
+                  ${isBuy ? '<span class="text-emerald-400">BUY</span>' : isSell ? '<span class="text-emerald-300">SELL</span>' : ''}
+                </div>
+                ${q ? `
+                  <div class="text-[10px] text-neutral-500 mt-1 tabular-nums">A: <span class="text-neutral-200">${formatPrice(q.ask, asset.decimals)}</span></div>
+                  <div class="text-[10px] text-neutral-500 tabular-nums">B: <span class="text-neutral-200">${formatPrice(q.bid, asset.decimals)}</span></div>
+                ` : `<div class="text-[10px] text-neutral-600 mt-1.5">N/A</div>`}
+              </div>
+            `;
+          }).join('');
+
+          // Complete Net Profit Breakdown
+          const netObj = computeNetForRoute(asset, asset.spreadPct, measuredSlipPct, netRail.feeUsd);
+          lastModalComputedNet = netObj;
+
+          document.getElementById('modalCapital').textContent = `$${tradeCapital.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          document.getElementById('modalGrossGain').textContent = formatMoney(netObj.grossGain);
+          document.getElementById('modalFeeLabel').textContent = `Exchange Taker Fees (${(feePerLegPct * 2).toFixed(2)}%)`;
+          document.getElementById('modalFees').textContent = `-$${netObj.feesUsd.toFixed(2)}`;
+          document.getElementById('modalSlippage').textContent = `-$${netObj.slipUsd.toFixed(2)}`;
+          document.getElementById('modalGasFee').textContent = `-$${(netObj.dexGasUsd + netObj.transferFeeUsd).toFixed(2)}`;
+
+          const netEl = document.getElementById('modalNetProfit');
+          netEl.textContent = `${formatMoney(netObj.netDollar)} (${netObj.netPct >= 0 ? '+' : ''}${netObj.netPct.toFixed(3)}%)`;
+          netEl.className = `font-bold text-base tabular-nums ${netObj.netDollar >= 0 ? 'text-emerald-400' : 'text-neutral-400'}`;
+        }
+
+        // =====================================================================
+        // 10. EVENT LISTENERS
+        // =====================================================================
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value || '';
+          renderSpotTable();
+        });
+
+        watchlistFilterBtn.addEventListener('click', () => {
+          watchlistOnly = !watchlistOnly;
+          watchlistFilterBtn.classList.toggle('border-emerald-500/50', watchlistOnly);
+          watchlistFilterBtn.classList.toggle('text-emerald-300', watchlistOnly);
+          watchlistFilterBtn.classList.toggle('bg-emerald-500/12', watchlistOnly);
+          renderSpotTable();
+        });
+
+        document.querySelectorAll('.spread-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            minSpreadFilter = parseFloat(btn.dataset.min);
+            document.querySelectorAll('.spread-filter-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = `spread-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer transition-all ${
+                active
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-black text-neutral-400 border border-[#262626] hover:border-[#3a3a3a]'
+              }`;
+            });
+            renderSpotTable();
+          });
+        });
+
+        capitalInput.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          if (Number.isFinite(v) && v >= 100) {
+            tradeCapital = Math.min(10000000, v);
+            refreshDexAmmImpactForCapital();
+            recalculateRealSpreads();
+          }
+        });
+
+        document.querySelectorAll('.cap-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            tradeCapital = parseFloat(btn.dataset.cap) || 10000;
+            capitalInput.value = String(tradeCapital);
+            document.querySelectorAll('.cap-preset').forEach((b) => {
+              const active = b === btn;
+              b.className = `cap-preset px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer ${
+                active
+                  ? 'text-emerald-300 bg-emerald-500/15'
+                  : 'text-neutral-500 hover:text-emerald-300 hover:bg-emerald-500/10'
+              }`;
+            });
+            refreshDexAmmImpactForCapital();
+            recalculateRealSpreads();
+          });
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+          sortBy = e.target.value;
+          renderSpotTable();
+        });
+
+        venueToggleContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('.venue-toggle-btn');
+          if (!btn) return;
+          const venue = btn.dataset.venue;
+          if (!VENUE_META[venue]) return;
+          VENUE_META[venue].enabled = !VENUE_META[venue].enabled;
+          renderVenueToggles();
+          recalculateRealSpreads();
+        });
+
+        feeInput.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          feePerLegPct = Number.isFinite(v) ? Math.max(0, Math.min(5, v)) : 0.10;
+          recalculateRealSpreads();
+        });
+
+        slipInput.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          slipBufferPct = Number.isFinite(v) ? Math.max(0, Math.min(5, v)) : 0.02;
+          recalculateRealSpreads();
+        });
+
+        alertThresholdInput.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          alertThresholdPct = Number.isFinite(v) ? Math.max(0.01, Math.min(20, v)) : 0.20;
+        });
+
+        scannerRowsEl.addEventListener('click', (e) => {
+          const starBtn = e.target.closest('.star-btn');
+          if (starBtn) {
+            const sym = starBtn.dataset.star;
+            if (watchlist.has(sym)) watchlist.delete(sym);
+            else watchlist.add(sym);
+            if (watchlistCountEl) watchlistCountEl.textContent = `(${watchlist.size})`;
+            renderSpotTable();
+            return;
+          }
+
+          const paperBtn = e.target.closest('.paper-btn');
+          if (paperBtn) {
+            const asset = marketState.find((a) => a.symbol === paperBtn.dataset.paper);
+            if (asset && asset.hasValidPair) {
+              logPaperTrade(asset.symbol, `Buy ${asset.buyVenue} → Sell ${asset.sellVenue}`, asset.netDollar, asset.spreadPct);
+            }
+            return;
+          }
+
+          const inspectBtn = e.target.closest('.inspect-btn');
+          if (inspectBtn) {
+            openModal(inspectBtn.dataset.inspect);
+          }
+        });
+
+        document.getElementById('networkPickerGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('.net-pick-btn');
+          if (!btn) return;
+          selectedNetworkId = btn.dataset.net;
+          renderModalContent();
+        });
+
+        document.getElementById('modalPaperTradeBtn').addEventListener('click', () => {
+          const asset = marketState.find((a) => a.symbol === selectedSymbol);
+          if (!asset || !asset.hasValidPair) return;
+          const netVal = lastModalComputedNet ? lastModalComputedNet.netDollar : asset.netDollar;
+          logPaperTrade(asset.symbol, `Buy ${asset.buyVenue} → Sell ${asset.sellVenue} (L2)`, netVal, asset.spreadPct);
+        });
+
+        document.getElementById('copyRouteBtn').addEventListener('click', async () => {
+          const asset = marketState.find((a) => a.symbol === selectedSymbol);
+          if (!asset || !asset.hasValidPair) return;
+          const netVal = lastModalComputedNet ? lastModalComputedNet.netDollar : asset.netDollar;
+          const txt = `[ARB] ${asset.symbol}/USDT | Buy ${asset.buyVenue} @ ${formatPrice(asset.buyAsk, asset.decimals)} -> Sell ${asset.sellVenue} @ ${formatPrice(asset.sellBid, asset.decimals)} | Spread: ${asset.spreadPct.toFixed(3)}% | Est. Net ($${tradeCapital}): ${formatMoney(netVal)}`;
+          try {
+            await navigator.clipboard.writeText(txt);
+            copyConfirmMsg.style.opacity = '1';
+            setTimeout(() => { copyConfirmMsg.style.opacity = '0'; }, 2000);
+          } catch (_) {
+            showToast('Copy Blocked', 'Clipboard access was blocked by the browser.', 'amber');
+          }
+        });
+
+        document.getElementById('retryBannerBtn').addEventListener('click', () => syncAllRealSpotVenues());
+        document.getElementById('clearPaperLogBtn').addEventListener('click', () => {
+          paperTrades.length = 0;
+          renderPaperLog();
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('closeModalFooterBtn').addEventListener('click', closeModal);
+        routeModal.addEventListener('click', (e) => { if (e.target === routeModal) closeModal(); });
+
+        document.getElementById('closeWebhookBtn').addEventListener('click', () => {
+          webhookModal.classList.add('hidden');
+          webhookModal.classList.remove('flex');
+        });
+        webhookModal.addEventListener('click', (e) => {
+          if (e.target === webhookModal) {
+            webhookModal.classList.add('hidden');
+            webhookModal.classList.remove('flex');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeModal();
+            webhookModal.classList.add('hidden');
+            webhookModal.classList.remove('flex');
+          }
+        });
+
+        // =====================================================================
+        // 11. BOOTSTRAP & VISIBILITY-SAFE LIVE POLLING
+        // =====================================================================
+        let booted = false;
+        function initScanner() {
+          if (booted) return;
+          booted = true;
+          document.body.dataset.scannerReady = 'true';
+
+          renderVenueToggles();
+          renderSpotTable();
+          if (isLive) syncAllRealSpotVenues();
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && isLive) {
+              syncAllRealSpotVenues();
+            }
+          });
+
+          setInterval(() => {
+            if (isLive && !document.hidden) {
+              syncAllRealSpotVenues();
+            }
+          }, 5000);
+        }
+
+
+        let applyingView = false;
+        function scannerView() {
+          return { q: searchQuery, sort: sortBy, spread: minSpreadFilter, watch: watchlistOnly,
+            capital: tradeCapital, fee: feePerLegPct, slip: slipBufferPct, alert: alertThresholdPct,
+            venues: ALL_VENUES.filter(v => VENUE_META[v].enabled), stars: Array.from(watchlist) };
+        }
+        ['click', 'input', 'change'].forEach(eventName => {
+          document.addEventListener(eventName, () => queueMicrotask(() => {
+            if (!applyingView) parent.postMessage({type:'quvio-scanner-view',view:scannerView()},'*');
+          }));
+        });
+        window.addEventListener('message', event => {
+          if (event.source !== parent || event.data?.type !== 'quvio-scanner-restore') return;
+          const view=event.data.view || {};
+          applyingView=true;
+          const setInput=(el,value,eventName='input') => {
+            if (value === undefined || String(value) === el.value) return;
+            el.value=String(value); el.dispatchEvent(new Event(eventName,{bubbles:true}));
+          };
+          if (Array.isArray(view.venues)) {
+            ALL_VENUES.forEach(v => { VENUE_META[v].enabled=view.venues.includes(v); });
+            renderVenueToggles();
+          }
+          if (Array.isArray(view.stars)) {
+            watchlist.clear(); view.stars.filter(v=>ASSETS.some(a=>a.symbol===v)).forEach(v=>watchlist.add(v));
+          }
+          if (view.spread !== undefined && view.spread !== minSpreadFilter) {
+            const button=Array.from(document.querySelectorAll('.spread-filter-btn')).find(el=>Number(el.dataset.min)===view.spread);
+            if (button) button.click();
+          }
+          if (view.watch !== undefined && view.watch !== watchlistOnly) watchlistFilterBtn.click();
+          setInput(searchInput,view.q);
+          if (Array.from(sortSelect.options).some(o=>o.value===view.sort)) setInput(sortSelect,view.sort,'change');
+          setInput(capitalInput,view.capital);setInput(feeInput,view.fee);
+          setInput(slipInput,view.slip);setInput(alertThresholdInput,view.alert);
+          recalculateRealSpreads();renderSpotTable();
+          queueMicrotask(()=>{applyingView=false;});
+        });
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initScanner);
+        } else {
+          initScanner();
+        }
+      } catch (err) {
+        console.error('Crypto Arbitrage Scanner initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

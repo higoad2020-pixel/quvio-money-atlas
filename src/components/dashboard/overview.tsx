@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { demoPortfolio, demoTransactions, money } from "@/data/demo";
 import { Panel, PageHeading, StatCard, TransactionTable, Button, EmptyState } from "./shared";
-import { AIConvergence } from "./ai-convergence";
+import { OverviewScanner } from "./scanner";
 const points = [
   34, 34.8, 34.4, 35.9, 36.1, 35.8, 38.8, 38.3, 37.6, 38, 37.6, 39.5, 39.1, 40.8, 39.8, 41.2, 42.1,
   41.9, 43.8, 43.1, 44.9, 44.3, 46, 44.8, 45.2, 47.2, 46.5, 48.25,
@@ -222,29 +222,7 @@ export function OverviewPage() {
           </div>
         </div>
         <PerformanceChart />
-        <Panel className="quick-actions">
-          <div className="section-heading">
-            <h2>Manage your funds</h2>
-            <ArrowUpRight size={17} />
-          </div>
-          <p>Your next move, one click away.</p>
-          <div className="quick-action-grid">
-            {[
-              { name: "Deposit", to: "/deposit", icon: ArrowDownToLine },
-              { name: "Withdraw", to: "/withdraw", icon: ArrowUpFromLine },
-              { name: "Invest", to: "/investments", icon: Layers },
-              { name: "History", to: "/transactions", icon: ArrowRight },
-            ].map((item) => (
-              <Link key={item.name} to={item.to}>
-                <span>
-                  <item.icon size={20} />
-                </span>
-                {item.name}
-              </Link>
-            ))}
-          </div>
-        </Panel>
-        <AIConvergence />
+        <OverviewScanner />
       </div>
       <Panel className="transactions-panel">
         <div className="section-heading">

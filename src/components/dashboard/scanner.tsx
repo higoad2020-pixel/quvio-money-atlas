@@ -1,15 +1,56 @@
 import { useEffect, useRef } from "react";
 import { getRouteApi, useHydrated } from "@tanstack/react-router";
 import scannerDocument from "./scanner-document.html?raw";
+import overviewScannerDocument from "./overview-scanner-document.html?raw";
+import type { z } from "zod";
 import { scannerViewSchema } from "./scanner-view";
 
 const route = getRouteApi("/scanner");
 
 export function ScannerPage() {
-  const hydrated = useHydrated();
-  const frame = useRef<HTMLIFrameElement>(null);
   const search = route.useSearch();
   const navigate = route.useNavigate();
+  return (
+    <ScannerEmbed
+      document={scannerDocument}
+      search={search}
+      onView={(view) => {
+        void navigate({ search: view, replace: true });
+      }}
+    />
+  );
+}
+
+const overviewRoute = getRouteApi("/");
+
+export function OverviewScanner() {
+  const search = overviewRoute.useSearch();
+  const navigate = overviewRoute.useNavigate();
+  return (
+    <ScannerEmbed
+      document={overviewScannerDocument}
+      search={search}
+      overview
+      onView={(view) => {
+        void navigate({ search: view, replace: true });
+      }}
+    />
+  );
+}
+
+function ScannerEmbed({
+  document,
+  search,
+  onView,
+  overview = false,
+}: {
+  document: string;
+  search: z.infer<typeof scannerViewSchema>;
+  onView: (view: z.infer<typeof scannerViewSchema>) => void;
+  overview?: boolean;
+}) {
+  const hydrated = useHydrated();
+  const frame = useRef<HTMLIFrameElement>(null);
   const currentSearch = useRef(search);
   currentSearch.current = search;
 
@@ -27,22 +68,25 @@ export function ScannerPage() {
       const parsed = scannerViewSchema.safeParse(event.data.view);
       if (!parsed.success) return;
       if (JSON.stringify(parsed.data) === JSON.stringify(currentSearch.current)) return;
-      void navigate({ search: parsed.data, replace: true });
+      onView(parsed.data);
     };
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
-  }, [navigate]);
+  }, [onView]);
 
   useEffect(restoreView, [search]);
 
   return (
-    <section className="scanner-page" aria-label="Scanner">
+    <section
+      className={overview ? "scanner-page overview-scanner" : "scanner-page"}
+      aria-label="Scanner"
+    >
       {hydrated ? (
         <iframe
           ref={frame}
           title="Crypto Arbitrage Scanner"
           className="scanner-frame"
-          srcDoc={scannerDocument}
+          srcDoc={document}
           sandbox="allow-scripts allow-downloads"
           onLoad={restoreView}
         />

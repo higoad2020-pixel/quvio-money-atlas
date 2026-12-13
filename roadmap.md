@@ -14,3 +14,8 @@
 - [x] Add the supplied Scanner as an isolated page and link it after Swap in the header.
 - [x] Verify navigation, Scanner controls, exports, URL view restoration, and mobile layout.
 - [x] Hide the Scanner scrolling bar while preserving scrolling; keep the sidebar unchanged.
+
+# Dashboard Scanner replacement
+
+- [x] Replace Manage your funds and Crypto AI Convergence with the revised uploaded Scanner.
+- [x] Verify dashboard Scanner filters, refreshed links, and desktop/mobile layout; keep the standalone Scanner unchanged.
