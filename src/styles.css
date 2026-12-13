@@ -1485,6 +1485,9 @@ td {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-bottom: 24px;
 }
+.earnings-stats .stat-top {
+  font-size: 14px;
+}
 .earnings-breakdown {
   margin: 24px 0 30px;
 }
