@@ -39,6 +39,44 @@ export function investmentPreview(amount: number, term: string, startDate: Date,
   }
   return { valid, dailyProfit, totalProfit, principal: valid ? amount : 0, endDate };
 }
+const DAY_MS = 86_400_000;
+// Live figures for an activated paper position, derived only from the user's own plan inputs.
+export function investmentPosition(
+  amount: number,
+  term: string,
+  startedAt: Date,
+  reinvest = 0,
+  now = new Date(),
+) {
+  const rate = investmentDailyRate(term);
+  const days = isInvestmentDuration(term) ? Number(term) : 0;
+  const valid = rate !== null && Number.isFinite(amount) && amount > 0 && days > 0;
+  const share = Number.isFinite(reinvest) ? Math.min(1, Math.max(0, reinvest)) : 0;
+  const elapsed = Math.max(0, now.getTime() - startedAt.getTime());
+  const completed = valid ? Math.min(days, Math.floor(elapsed / DAY_MS)) : 0;
+  const day = valid ? Math.min(days, completed + 1) : 0;
+  let earned = 0;
+  let balance = amount;
+  if (valid && rate !== null) {
+    for (let d = 0; d < completed; d += 1) {
+      const profit = (balance * rate) / 100;
+      earned += profit;
+      balance += profit * share;
+    }
+  }
+  const full = investmentPreview(amount, term, startedAt, reinvest);
+  return {
+    valid,
+    day,
+    days,
+    daysLeft: Math.max(0, days - day),
+    earned,
+    projected: valid ? amount + full.totalProfit : 0,
+    nextAccrualAt: new Date(startedAt.getTime() + (completed + 1) * DAY_MS),
+    nextAccrual: valid && rate !== null ? (balance * rate) / 100 : 0,
+    progress: days > 0 ? (day / days) * 100 : 0,
+  };
+}
 // Demo activation only validates the paper amount; it never starts a real bot or moves funds.
 export function canActivateInvestmentPreview(amount: number, availableBalance: number) {
   return (

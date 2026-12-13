@@ -8,6 +8,7 @@ import {
   depositMethods,
   investmentTerms,
   investmentPreview,
+  investmentPosition,
   investmentDailyRate,
   isInvestmentDuration,
   money,
@@ -15,6 +16,13 @@ import {
 import { MethodIcon } from "./payment-methods";
 
 const route = getRouteApi("/investments");
+
+type ActivePosition = {
+  amount: number;
+  term: string;
+  startedAt: Date;
+  reinvest: number;
+};
 
 function InvestmentBalance({ className }: { className: string }) {
   return (
@@ -25,6 +33,129 @@ function InvestmentBalance({ className }: { className: string }) {
       </p>
       <strong className="financial">{money(demoPortfolio.available)}</strong>
     </Panel>
+  );
+}
+
+const countdownFormat = (totalSeconds: number) => {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${pad(Math.floor(totalSeconds / 3600))}:${pad(Math.floor((totalSeconds % 3600) / 60))}:${pad(totalSeconds % 60)}`;
+};
+
+function PositionCard({
+  position,
+  onReinvestChange,
+}: {
+  position: ActivePosition;
+  onReinvestChange: (value: number) => void;
+}) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const data = investmentPosition(
+    position.amount,
+    position.term,
+    position.startedAt,
+    position.reinvest / 100,
+    now,
+  );
+  const rate = investmentDailyRate(position.term);
+  const rateLabel =
+    rate === null
+      ? "—"
+      : `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 5 }).format(rate)}%`;
+  const secondsLeft = Math.max(
+    0,
+    Math.floor((data.nextAccrualAt.getTime() - now.getTime()) / 1000),
+  );
+  const openedLabel = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(position.startedAt);
+  const reinvestOptions = [...new Set([0, 25, 50, 75, 100, position.reinvest])].sort(
+    (a, b) => a - b,
+  );
+
+  return (
+    <article className="position-card">
+      <div className="position-card-head">
+        <span className="position-card-kind">Deposit</span>
+        <strong className="financial">{money(position.amount)}</strong>
+      </div>
+
+      <div className="position-tiles">
+        <div className="position-tile">
+          <span>% Daily</span>
+          <strong>{rateLabel}</strong>
+        </div>
+        <div className="position-tile">
+          <span>Term</span>
+          <strong>{position.term}d</strong>
+        </div>
+        <div className="position-tile">
+          <span>Earned</span>
+          <strong className="positive">{money(data.earned)}</strong>
+        </div>
+        <div className="position-tile">
+          <span>Projected</span>
+          <strong>{money(data.projected)}</strong>
+        </div>
+      </div>
+
+      <div className="position-progress">
+        <div className="position-progress-labels">
+          <span>
+            Day {data.day} of {data.days}
+          </span>
+          <span>
+            {data.daysLeft} days left · {Math.round(data.progress)}%
+          </span>
+        </div>
+        <div className="position-progress-track">
+          <span style={{ width: `${data.progress}%` }} />
+        </div>
+      </div>
+
+      <div className="position-foot">
+        <div className="position-foot-main">
+          <div className="position-foot-cell">
+            <span>Opened</span>
+            <strong>{openedLabel}</strong>
+            <div className="position-mini-track">
+              <span style={{ width: `${data.progress}%` }} />
+            </div>
+          </div>
+          <div className="position-foot-cell">
+            <span>Next accrual</span>
+            <strong>
+              in {countdownFormat(secondsLeft)} <em className="positive">+{money(data.nextAccrual)}</em>
+            </strong>
+          </div>
+        </div>
+        <div className="position-foot-compound">
+          <div>
+            <span>Compound</span>
+            <p>Share of daily profit reinvested into the deposit</p>
+          </div>
+          <select
+            aria-label="Compound reinvest for this position"
+            value={position.reinvest}
+            onChange={(event) => onReinvestChange(Number(event.target.value))}
+          >
+            {reinvestOptions.map((value) => (
+              <option key={value} value={value}>
+                {value} %
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -43,7 +174,7 @@ export function InvestmentsPage() {
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [reinvest, setReinvest] = useState(0);
   const [activationError, setActivationError] = useState("");
-  const [activeBot, setActiveBot] = useState<{ amount: number; term: string } | null>(null);
+  const [activeBot, setActiveBot] = useState<ActivePosition | null>(null);
   useEffect(() => setStartDate(new Date()), []);
   const preview = startDate
     ? investmentPreview(Number(amount), term, startDate, reinvest / 100)
@@ -86,7 +217,14 @@ export function InvestmentsPage() {
       return;
     }
     setActivationError("");
-    if (preview) setActiveBot({ amount: preview.principal, term });
+    if (preview) {
+      setActiveBot({
+        amount: preview.principal,
+        term,
+        startedAt: new Date(),
+        reinvest,
+      });
+    }
   }
 
   function resetActivation() {
@@ -264,33 +402,45 @@ export function InvestmentsPage() {
                 className={tab === value ? "active" : ""}
                 aria-current={tab === value ? "page" : undefined}
               >
-                {value === "active" ? "Active" : "Completed"} <span>0</span>
+                {value === "active" ? "Active" : "Completed"}{" "}
+                <span>{value === "active" && activeBot ? 1 : 0}</span>
               </Link>
             ))}
           </div>
         </div>
-        <div className="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                {[
-                  "Investment",
-                  "Principal",
-                  "Recorded value",
-                  "Start date",
-                  "Maturity date",
-                  "Status",
-                ].map((label) => (
-                  <th key={label}>{label}</th>
-                ))}
-              </tr>
-            </thead>
-          </table>
-        </div>
-        <EmptyState
-          title={`No ${tab} investments`}
-          description="Your positions will appear here once AI Bot activated."
-        />
+        {activeBot && tab === "active" ? (
+          <PositionCard
+            position={activeBot}
+            onReinvestChange={(value) =>
+              setActiveBot((current) => (current ? { ...current, reinvest: value } : current))
+            }
+          />
+        ) : (
+          <>
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    {[
+                      "Investment",
+                      "Principal",
+                      "Recorded value",
+                      "Start date",
+                      "Maturity date",
+                      "Status",
+                    ].map((label) => (
+                      <th key={label}>{label}</th>
+                    ))}
+                  </tr>
+                </thead>
+              </table>
+            </div>
+            <EmptyState
+              title={`No ${tab} investments`}
+              description="Your positions will appear here once AI Bot activated."
+            />
+          </>
+        )}
       </Panel>
     </div>
   );
