@@ -1,15 +1,23 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Search, UserPlus } from "lucide-react";
-import { filterTeamMembers, money, teamLevels, teamMemberCount } from "@/data/demo";
+import {
+  filterTeamMembers,
+  money,
+  teamLevels,
+  teamMemberCount,
+  type TeamLevel,
+} from "@/data/demo";
 
 export function TeamMembersPanel() {
-  const search = useSearch({ strict: false }) as { level?: number; q?: string };
+  const search = useSearch({ strict: false }) as { level?: string; q?: string };
   const navigate = useNavigate({ from: "/referrals" });
-  const level = search.level ?? 1;
+  const level: TeamLevel =
+    search.level === undefined || search.level === "all" ? "all" : Number(search.level.slice(1));
   const query = search.q ?? "";
   const rows = filterTeamMembers(level, query);
-  const update = (values: { level?: number; q?: string }) =>
+  const update = (values: { level?: string; q?: string }) =>
     navigate({ search: { ...search, ...values } });
+  const allCount = teamMemberCount("all");
 
   return (
     <div className="team-members">
@@ -32,15 +40,24 @@ export function TeamMembersPanel() {
         </label>
       </div>
       <div className="team-levels">
+        <button
+          type="button"
+          className={`team-level-tab${level === "all" ? " is-active" : ""}`}
+          aria-pressed={level === "all"}
+          onClick={() => update({ level: "all" })}
+        >
+          All
+          {allCount > 0 ? <span>({allCount})</span> : null}
+        </button>
         {teamLevels.map((item) => {
           const count = teamMemberCount(item);
           return (
             <button
               key={item}
               type="button"
-              className={`team-level-tab${item === level ? " is-active" : ""}`}
-              aria-pressed={item === level}
-              onClick={() => update({ level: item })}
+              className={`team-level-tab${level === item ? " is-active" : ""}`}
+              aria-pressed={level === item}
+              onClick={() => update({ level: `l${item}` })}
             >
               L{item}
               {count > 0 ? <span>({count})</span> : null}

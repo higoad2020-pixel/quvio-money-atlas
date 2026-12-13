@@ -255,7 +255,9 @@ export type TeamMember = {
   contract: "Active" | "No active contracts";
 };
 
-export const teamLevels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+// Referral levels run L1 to L5; "all" shows every member regardless of level.
+export type TeamLevel = "all" | number;
+export const teamLevels = [1, 2, 3, 4, 5];
 
 export const teamMembers: TeamMember[] = [
   {
@@ -304,15 +306,15 @@ export const teamMembers: TeamMember[] = [
   },
 ];
 
-export function teamMemberCount(level: number) {
-  return teamMembers.filter((member) => member.level === level).length;
+export function teamMemberCount(level: TeamLevel) {
+  return teamMembers.filter((member) => level === "all" || member.level === level).length;
 }
 
-export function filterTeamMembers(level: number, query: string) {
+export function filterTeamMembers(level: TeamLevel, query: string) {
   const needle = query.trim().toLowerCase();
   return teamMembers.filter(
     (member) =>
-      member.level === level &&
+      (level === "all" || member.level === level) &&
       (!needle || `${member.name} ${member.email}`.toLowerCase().includes(needle)),
   );
 }
