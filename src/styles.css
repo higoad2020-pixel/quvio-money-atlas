@@ -3230,6 +3230,9 @@ th {
 .section-heading .withdraw-history-title {
   font-size: 14px;
 }
+.section-heading .referral-history-title {
+  font-size: 14px;
+}
 .deposit-method-option {
   position: relative;
   min-width: 0;

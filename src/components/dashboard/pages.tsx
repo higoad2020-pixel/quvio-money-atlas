@@ -446,13 +446,9 @@ export function ReferralsPage() {
       </div>
       <Panel className="mt-6">
         <div className="section-heading">
-          <h2>Referral history</h2>
-          <span className="small-demo">NOT CONNECTED</span>
+          <h2 className="referral-history-title">Referral history</h2>
         </div>
-        <EmptyState
-          title="Your community starts here"
-          description="No referral history is connected. We don’t populate this page with fabricated referrals or commissions."
-        />
+        <EmptyState title="Your community starts here" />
       </Panel>
     </>
   );
