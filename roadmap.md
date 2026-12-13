@@ -46,3 +46,8 @@
 - [x] Match the supplied amount, payment-method and payment-details layouts.
 - [x] Offer only USDT BEP20, USDT TRC20, BNB and TRON TRX without inventing wallet or payment data.
 - [x] Verify the complete Deposit flow and responsive layouts.
+
+# Deposit website theme
+
+- [x] Replace the copied light reference styling with Quvio's charcoal-and-mint visual language.
+- [x] Verify both Deposit steps on desktop and mobile without changing the four payment options.

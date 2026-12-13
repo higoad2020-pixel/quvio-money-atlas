@@ -88,22 +88,22 @@
   --asset-orange: oklch(0.76 0.16 65);
   --asset-blue: oklch(0.72 0.11 270);
   --overlay: oklch(0 0 0 / 65%);
-  --deposit-page: oklch(0.985 0.004 270);
-  --deposit-surface: oklch(0.998 0.002 270);
-  --deposit-soft: oklch(0.965 0.006 270);
-  --deposit-grid: oklch(0.72 0.02 270 / 9%);
-  --deposit-ink: oklch(0.235 0.025 270);
-  --deposit-muted: oklch(0.53 0.025 270);
-  --deposit-line: oklch(0.89 0.012 270);
-  --deposit-accent: oklch(0.61 0.16 274);
-  --deposit-accent-dark: oklch(0.48 0.17 274);
-  --deposit-accent-soft: oklch(0.95 0.025 274);
-  --deposit-mint: oklch(0.72 0.14 166);
-  --deposit-mint-soft: oklch(0.955 0.025 166);
-  --deposit-warning: oklch(0.68 0.14 75);
-  --deposit-warning-soft: oklch(0.97 0.025 90);
-  --deposit-danger: oklch(0.58 0.2 27);
-  --deposit-shadow: 0 14px 36px oklch(0.35 0.03 270 / 7%);
+  --deposit-page: var(--background);
+  --deposit-surface: var(--card);
+  --deposit-soft: var(--secondary);
+  --deposit-ink: var(--foreground);
+  --deposit-muted: var(--muted-foreground);
+  --deposit-line: var(--border);
+  --deposit-accent: var(--primary);
+  --deposit-accent-dark: var(--primary-light);
+  --deposit-accent-soft: var(--accent);
+  --deposit-on-accent: var(--primary-foreground);
+  --deposit-mint: var(--primary);
+  --deposit-mint-soft: var(--accent);
+  --deposit-warning: var(--warning);
+  --deposit-warning-soft: color-mix(in oklch, var(--warning) 10%, var(--card));
+  --deposit-danger: var(--destructive);
+  --deposit-shadow: 0 10px 25px oklch(0 0 0 / 18%);
   --radius: 0.75rem;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -2964,18 +2964,14 @@ th {
   line-height: 1.6;
 }
 
-/* Deposit reference: a scoped light funding flow inside the dark workspace. */
+/* Deposit uses the same charcoal surfaces and mint accents as the workspace. */
 .deposit-page {
-  color-scheme: light;
+  color-scheme: dark;
   margin: -26px -28px -32px;
   padding: 30px 28px 38px;
   min-height: calc((100vh - 82px) / 1.15);
   color: var(--deposit-ink);
   background-color: var(--deposit-page);
-  background-image:
-    linear-gradient(var(--deposit-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--deposit-grid) 1px, transparent 1px);
-  background-size: 48px 48px;
   font-family: var(--font-sans);
 }
 .deposit-page h1,
@@ -3017,12 +3013,12 @@ th {
   gap: 8px;
   padding: 8px 11px;
   border: 1px solid var(--deposit-line);
-  border-radius: 999px;
+  border-radius: 5px;
   background: var(--deposit-surface);
   color: var(--deposit-muted);
   font-size: 9px;
   white-space: nowrap;
-  box-shadow: var(--deposit-shadow);
+  box-shadow: none;
 }
 .deposit-balance-pill svg {
   color: var(--deposit-accent);
@@ -3039,9 +3035,9 @@ th {
 .deposit-fund-card,
 .deposit-methods-card,
 .deposit-details-card {
-  background: var(--deposit-surface);
+  background: linear-gradient(145deg, var(--card), var(--sidebar-surface));
   border: 1px solid var(--deposit-line);
-  border-radius: 13px;
+  border-radius: 6px;
   box-shadow: var(--deposit-shadow);
 }
 .deposit-fund-card {
@@ -3141,7 +3137,7 @@ th {
   min-height: 68px;
   padding: 13px 15px;
   border: 1px solid var(--deposit-line);
-  border-radius: 11px;
+  border-radius: 6px;
   background: var(--deposit-surface);
   display: flex;
   align-items: center;
@@ -3160,7 +3156,7 @@ th {
 .deposit-method-option.selected {
   border-color: var(--deposit-accent);
   background: var(--deposit-accent-soft);
-  box-shadow: 0 5px 16px oklch(0.61 0.16 274 / 10%);
+  box-shadow: none;
 }
 .deposit-method-option > input {
   position: absolute;
@@ -3180,7 +3176,7 @@ th {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: var(--deposit-surface);
+  color: var(--deposit-on-accent);
   background: var(--deposit-mint);
   font-family: var(--font-heading);
   font-size: 17px;
@@ -3193,6 +3189,7 @@ th {
   letter-spacing: -0.3px;
 }
 .deposit-method-icon.tron {
+  color: var(--destructive-foreground);
   background: var(--deposit-danger);
   font-size: 8px;
   letter-spacing: -0.3px;
@@ -3223,7 +3220,7 @@ th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--deposit-surface);
+  color: var(--deposit-on-accent);
   background: var(--deposit-surface);
 }
 .deposit-method-option.selected .deposit-radio-mark {
@@ -3256,7 +3253,7 @@ th {
 .deposit-back-button,
 .deposit-primary-button {
   min-height: 40px;
-  border-radius: 9px;
+  border-radius: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3277,17 +3274,20 @@ th {
   color: var(--deposit-accent-dark);
 }
 .deposit-primary-button {
-  color: var(--deposit-surface);
+  color: var(--deposit-on-accent);
   background: var(--deposit-accent);
   border: 1px solid var(--deposit-accent);
-  box-shadow: 0 8px 20px oklch(0.61 0.16 274 / 20%);
+  box-shadow: none;
 }
 .deposit-primary-button:hover:not(:disabled) {
   background: var(--deposit-accent-dark);
   border-color: var(--deposit-accent-dark);
 }
 .deposit-primary-button:disabled {
-  opacity: 0.65;
+  color: var(--deposit-muted);
+  background: var(--deposit-soft);
+  border-color: var(--deposit-line);
+  opacity: 1;
 }
 .deposit-details-card {
   max-width: 1120px;
@@ -3698,7 +3698,6 @@ th {
     margin: -22px -16px -120px;
     padding: 22px 16px 130px;
     min-height: calc((100vh - 60px) / 1.15);
-    background-size: 36px 36px;
   }
   .deposit-intro {
     align-items: flex-start;
@@ -3715,7 +3714,7 @@ th {
   .deposit-fund-card,
   .deposit-methods-card,
   .deposit-details-card {
-    border-radius: 11px;
+    border-radius: 6px;
   }
   .deposit-fund-card,
   .deposit-methods-card {
