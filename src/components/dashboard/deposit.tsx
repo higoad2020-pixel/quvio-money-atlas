@@ -35,6 +35,13 @@ export function DepositPage() {
           <h1>Fund your account</h1>
           <p>Choose an amount and payment system.</p>
         </div>
+        <Panel className="balance-panel deposit-balance-panel">
+          <p className="balance-method-label">
+            <MethodIcon symbol={selected.symbol} tone={selected.tone} />
+            Available demo balance
+          </p>
+          <strong className="financial">{money(demoPortfolio.available)}</strong>
+        </Panel>
       </div>
 
       <div className="deposit-entry-layout">
@@ -94,14 +101,6 @@ export function DepositPage() {
         </form>
 
         <div className="deposit-entry-col">
-          <Panel className="balance-panel deposit-balance-panel">
-            <p className="balance-method-label">
-              <MethodIcon symbol={selected.symbol} tone={selected.tone} />
-              Available demo balance
-            </p>
-            <strong className="financial">{money(demoPortfolio.available)}</strong>
-          </Panel>
-
           <aside className="deposit-entry-side" aria-label="Deposit payment details" ref={sideRef}>
           {revealed ? (
             <>

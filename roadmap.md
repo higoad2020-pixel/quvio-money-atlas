@@ -93,4 +93,5 @@
 - [x] Remove the "Send only ..." line and verify the card on desktop and phones.
 - [x] Set the right-side deposit column to 25% of the visible page width on desktop.
 - [x] Move the "Available demo balance" box outside the bordered Payment Detail box, keeping it above it in the same right column.
+- [x] Move the "Available demo balance" box up to the top-right of the Deposit page, above the Payment Detail box.
 - [ ] Supply real deposit addresses and QR codes. Blocked: the user will connect Paykassa later; until then no address or QR can be generated.

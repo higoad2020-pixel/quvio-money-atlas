@@ -3010,9 +3010,9 @@ th {
 .deposit-intro {
   max-width: 1120px;
   margin: 0 auto 22px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32.2%);
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
 }
 .deposit-eyebrow {
@@ -3757,8 +3757,8 @@ th {
     min-height: calc((100vh - 60px) / 1.15);
   }
   .deposit-intro {
+    grid-template-columns: minmax(0, 1fr);
     align-items: flex-start;
-    flex-direction: column;
     gap: 14px;
     margin-bottom: 18px;
   }
