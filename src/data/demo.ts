@@ -6,14 +6,20 @@ export const investmentTerms = [
   { days: "24", rate: "3.00%" },
   { days: "32", rate: "3.50%" },
 ];
+export function isInvestmentTerm(days: string) {
+  return investmentTerms.some((plan) => plan.days === days);
+}
+export function isInvestmentDuration(days: string) {
+  return /^\d+$/.test(days) && Number.isSafeInteger(Number(days)) && Number(days) > 0;
+}
 // Simple-interest preview: daily profit is based on principal, not reinvested profits.
 export function investmentPreview(amount: number, term: string, startDate: Date) {
-  const plan = investmentTerms.find((option) => option.days === term) ?? investmentTerms[0]!;
-  const days = Number(plan.days);
+  const plan = investmentTerms.find((option) => option.days === term);
+  const days = isInvestmentDuration(term) ? Number(term) : 0;
   const endDate = new Date(startDate);
   endDate.setDate(endDate.getDate() + days);
-  const valid = Number.isFinite(amount) && amount > 0;
-  const dailyProfit = valid ? (amount * Number.parseFloat(plan.rate)) / 100 : 0;
+  const valid = Boolean(plan) && Number.isFinite(amount) && amount > 0;
+  const dailyProfit = valid && plan ? (amount * Number.parseFloat(plan.rate)) / 100 : 0;
   const totalProfit = dailyProfit * days;
   return { valid, dailyProfit, totalProfit, principal: valid ? amount : 0, endDate };
 }

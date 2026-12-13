@@ -33,6 +33,8 @@ use the editor.
 
 ## Dashboard architecture
 
+- Synchronize investment days input, slider, and preset cards through the term search parameter; allow custom positive whole-day durations but leave their profits and activation unavailable until a rate is configured.
+
 - Keep the reference-inspired Investments presentation in its own dashboard module; calculate only explicitly labeled simple-interest previews from user-supplied plans in src/data/demo.ts, leaving actual provider performance unavailable so estimates never imply executed returns.
 
 - Share Deposit and Withdraw payment cards in `src/components/dashboard/payment-methods.tsx`, because both pages must retain identical options, uploaded logos, and selection styling.

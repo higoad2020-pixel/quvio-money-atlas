@@ -1,7 +1,21 @@
 import { describe, it, expect } from "vitest";
-import { investmentPreview } from "@/data/demo";
+import { investmentPreview, isInvestmentTerm, isInvestmentDuration } from "@/data/demo";
 
 describe("Investment plan previews", () => {
+  it("accepts custom positive whole days but rejects invalid durations", () => {
+    for (const days of ["1", "15", "33", "90"]) expect(isInvestmentDuration(days)).toBe(true);
+    for (const days of ["", "0", "-1", "1.5", "NaN"]) expect(isInvestmentDuration(days)).toBe(false);
+  });
+  it("shows a custom end date without inventing a custom profit rate", () => {
+    const preview = investmentPreview(100, "15", new Date(2026, 11, 13));
+    expect(preview.endDate).toEqual(new Date(2026, 11, 28));
+    expect(preview.valid).toBe(false);
+    expect(preview.totalProfit).toBe(0);
+  });
+  it("only accepts durations with a supplied daily rate", () => {
+    for (const days of ["8", "16", "24", "32"]) expect(isInvestmentTerm(days)).toBe(true);
+    for (const days of ["", "15", "0", "40", "NaN"]) expect(isInvestmentTerm(days)).toBe(false);
+  });
   it.each([
     ["8", 2.5, 20],
     ["16", 2.75, 44],

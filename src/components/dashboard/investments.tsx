@@ -8,6 +8,8 @@ import {
   demoPortfolio,
   investmentTerms,
   investmentPreview,
+  isInvestmentTerm,
+  isInvestmentDuration,
   money,
 } from "@/data/demo";
 import { MethodIcon } from "./payment-methods";
@@ -28,7 +30,12 @@ function InvestmentBalance({ className }: { className: string }) {
 
 export function InvestmentsPage() {
   const search = route.useSearch();
-  const term = investmentTerms.find((option) => option.days === search.term)?.days ?? "8";
+  const navigate = route.useNavigate();
+  const term = search.term && isInvestmentDuration(search.term) ? search.term : "8";
+  const [daysInput, setDaysInput] = useState(term);
+  useEffect(() => setDaysInput(term), [term]);
+  const daysValid = isInvestmentDuration(daysInput);
+  const rateAvailable = isInvestmentTerm(term);
   const tab = search.tab === "completed" ? "completed" : "active";
   const [details, setDetails] = useState(false);
   const [amount, setAmount] = useState("");
@@ -38,11 +45,11 @@ export function InvestmentsPage() {
   const [activeBot, setActiveBot] = useState<{ amount: number; term: string } | null>(null);
   useEffect(() => setStartDate(new Date()), []);
   const preview = startDate ? investmentPreview(Number(amount), term, startDate) : null;
-  const selectedPlan = investmentTerms.find((option) => option.days === term) ?? investmentTerms[0]!;
+  const selectedPlan = investmentTerms.find((option) => option.days === term);
   const canActivate = Boolean(
-    preview?.valid && canActivateInvestmentPreview(preview.principal, demoPortfolio.available),
+    daysValid && preview?.valid && canActivateInvestmentPreview(preview.principal, demoPortfolio.available),
   );
-  const planEndDate = preview
+  const planEndDate = preview && Number.isFinite(preview.endDate.getTime())
     ? new Intl.DateTimeFormat("en-GB", {
         day: "numeric",
         month: "short",
@@ -51,6 +58,7 @@ export function InvestmentsPage() {
     : "—";
 
   function requestActivation() {
+    if (!daysValid || !rateAvailable) return;
     if (!canActivate) {
       setActivationError(
         `Enter an amount greater than $0 and no more than ${money(demoPortfolio.available)}.`,
@@ -73,6 +81,14 @@ export function InvestmentsPage() {
     setActivationError("");
   }
 
+  function selectDays(days: string) {
+    setDaysInput(days);
+    resetActivation();
+    if (isInvestmentDuration(days)) {
+      void navigate({ search: (prev) => ({ ...prev, term: days }), replace: true, resetScroll: false });
+    }
+  }
+
   return (
     <div className="investments-page">
       <PageHeading
@@ -90,9 +106,36 @@ export function InvestmentsPage() {
             <span className="small-demo">DEMO PREVIEW</span>
           </div>
           <div className="investment-term-heading">
-            <h3>Investment term</h3>
-            <span>Days</span>
+            <h3><label htmlFor="investment-days">Investment term</label></h3>
           </div>
+          <div className="investment-days-input">
+            <input
+              id="investment-days"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              step={1}
+              value={daysInput}
+              aria-invalid={!daysValid}
+              aria-describedby="investment-days-hint"
+              onChange={(event) => selectDays(event.target.value)}
+            />
+            <span>days</span>
+          </div>
+          <input
+            className="investment-days-slider"
+            type="range"
+            min={1}
+            max={Math.max(32, Number(term))}
+            step={1}
+            value={Number(term)}
+            aria-label="Select investment days"
+            aria-valuetext={`${term} days`}
+            onChange={(event) => selectDays(event.target.value)}
+          />
+          <p id="investment-days-hint" className={`investment-days-hint ${!daysValid ? "is-invalid" : ""}`}>
+            {!daysValid ? "Enter a whole number of days greater than zero." : !rateAvailable ? "Custom term selected. Profit estimates and demo activation need a confirmed daily rate." : "Enter days or use the slider. Quick-select a plan below."}
+          </p>
           <div className="investment-terms" aria-label="Investment term">
             {investmentTerms.map(({ days, rate }) => (
               <Link
@@ -100,7 +143,7 @@ export function InvestmentsPage() {
                 to="/investments"
                 search={(prev) => ({ ...prev, term: days })}
                 resetScroll={false}
-                onClick={resetActivation}
+                onClick={() => { setDaysInput(days); resetActivation(); }}
                 className={`investment-term ${term === days ? "is-selected" : ""}`}
                 aria-current={term === days ? "true" : undefined}
               >
@@ -185,6 +228,7 @@ export function InvestmentsPage() {
           <InvestmentBalance className="investment-balance-mobile" />
           <Button
             className="investment-stake-button"
+            disabled={!daysValid || !rateAvailable}
             variant={activeBot ? "outline" : "default"}
             onClick={activeBot ? resetActivation : requestActivation}
           >
@@ -279,7 +323,7 @@ export function InvestmentsPage() {
             </div>
             <div>
               <span>Daily display rate</span>
-              <strong>{selectedPlan.rate} daily</strong>
+              <strong>{selectedPlan ? `${selectedPlan.rate} daily` : "Not specified"}</strong>
             </div>
             <div>
               <span>Estimated total profit</span>

@@ -3885,6 +3885,53 @@ th {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
+.investment-days-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--background);
+}
+.investment-days-input:focus-within {
+  border-color: var(--primary);
+}
+.investment-days-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 20px;
+}
+.investment-days-input > span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.investment-days-slider {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 4px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.investment-days-slider:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.investment-days-hint {
+  margin: 0 0 14px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.investment-days-hint.is-invalid {
+  color: var(--destructive);
+}
 .investment-term {
   display: flex;
   flex-direction: column;

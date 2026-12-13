@@ -75,3 +75,9 @@
 # Real investment system
 
 - [ ] Connect a real investment provider and activate real investments safely. Blocked: the user must name the licensed provider or exchange and supply its integration details and credentials.
+
+# Investment days controls
+
+- [x] Add a synchronized days input and slider above the existing plan cards in Quvio colors.
+- [x] Verify selection, refreshed links, demo activation validation, and phone layout.
+- [ ] Set custom-duration daily rates. Blocked: awaiting the user's rate rule; allow custom days without inventing profits meanwhile.
