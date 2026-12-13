@@ -4789,6 +4789,21 @@ th {
   color: var(--foreground);
   font-size: calc(12px * var(--text-scale));
 }
+.copy-link-button {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 18%, var(--secondary));
+  color: var(--primary-light);
+  font-size: calc(12px * var(--text-scale));
+  font-weight: 600;
+}
+.copy-link-button:hover {
+  background: color-mix(in srgb, var(--primary) 26%, var(--secondary));
+  color: var(--primary-light);
+}
 @media (max-width: 736px) {
   .referral-sponsor {
     padding: 14px 16px;

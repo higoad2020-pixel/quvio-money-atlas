@@ -243,7 +243,9 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
   const [copied, setCopied] = useState(false);
   return (
     <Button
-      variant="outline"
+      variant="ghost"
+      className="copy-link-button"
+      aria-label={copied ? "Copied" : label}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -253,8 +255,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
         }
       }}
     >
-      {copied ? <Check size={15} /> : null}
-      {copied ? "Copied" : label}
+      {copied ? <Check size={15} /> : label}
     </Button>
   );
 }
