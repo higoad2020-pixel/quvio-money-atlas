@@ -1573,7 +1573,33 @@ body { zoom: 1.15; }
 * { scrollbar-width: none; }
 ::-webkit-scrollbar { display:none; width:0; height:0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-</style></head>
+</style>
+  <style>
+    /* Content-sized embeds must use the visible host viewport for dialogs. */
+    #routeModal, #webhookModal {
+      top: var(--scanner-visible-top, 0px);
+      bottom: auto;
+      height: var(--scanner-visible-height, 100%);
+      overflow: hidden;
+    }
+    #routeModal > div, #webhookModal > div {
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+      min-height: 0;
+    }
+    #routeModal > div > div, #webhookModal > div > div {
+      flex-shrink: 0;
+    }
+    #routeModal > div > div:nth-child(2),
+    #webhookModal > div > div:nth-child(2) {
+      overflow-y: auto;
+      flex-shrink: 1;
+      min-height: 0;
+      overscroll-behavior: contain;
+    }
+  </style>
+</head>
 
 <body class="bg-black text-emerald-50 font-sans min-h-screen overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
   <!-- Main Embed-Ready Pro Scanner Container -->
@@ -3328,6 +3354,25 @@ body { zoom: 1.15; }
           const publishHeight = () => parent.postMessage({type:'quvio-scanner-height',height:document.body.getBoundingClientRect().height},'*');
           new ResizeObserver(publishHeight).observe(document.body);
           publishHeight();
+
+          // Keep popup placement inside the visible portion of the host page.
+          window.addEventListener('message', event => {
+            if (event.source !== parent || event.data?.type !== 'quvio-scanner-viewport') return;
+            const { top, height } = event.data;
+            if (!Number.isFinite(top) || !Number.isFinite(height) || top < 0 || height <= 0) return;
+            const zoom = parseFloat(getComputedStyle(document.body).zoom) || 1;
+            document.documentElement.style.setProperty('--scanner-visible-top', `${top / zoom}px`);
+            document.documentElement.style.setProperty('--scanner-visible-height', `${height / zoom}px`);
+          });
+          let wasDialogOpen = false;
+          const publishDialog = () => {
+            const open = !routeModal.classList.contains('hidden') || !webhookModal.classList.contains('hidden');
+            if (open && !wasDialogOpen) parent.postMessage({ type: 'quvio-scanner-dialog', open: true }, '*');
+            wasDialogOpen = open;
+          };
+          const dialogObserver = new MutationObserver(publishDialog);
+          [routeModal, webhookModal].forEach(dialog => dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['class'] }));
+
 
           renderVenueToggles();
           renderSpotTable();

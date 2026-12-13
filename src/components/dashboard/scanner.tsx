@@ -15,7 +15,7 @@ export function ScannerPage() {
       document={scannerDocument}
       search={search}
       onView={(view) => {
-        void navigate({ search: view, replace: true });
+        void navigate({ search: view, replace: true, resetScroll: false });
       }}
     />
   );
@@ -32,7 +32,7 @@ export function OverviewScanner() {
       search={search}
       overview
       onView={(view) => {
-        void navigate({ search: view, replace: true });
+        void navigate({ search: view, replace: true, resetScroll: false });
       }}
     />
   );
@@ -55,6 +55,24 @@ function ScannerEmbed({
   const currentSearch = useRef(search);
   currentSearch.current = search;
 
+  function publishViewport() {
+    const element = frame.current;
+    if (!element) return;
+    const bounds = element.getBoundingClientRect();
+    const navigation = window.document.querySelector('.mobile-bottom');
+    const navigationBounds = navigation?.getBoundingClientRect();
+    const visibleBottom = navigationBounds && navigationBounds.height > 0
+      ? Math.min(window.innerHeight, navigationBounds.top)
+      : window.innerHeight;
+    const top = Math.max(0, 12 - bounds.top);
+    const bottom = Math.min(bounds.height, visibleBottom - 12 - bounds.top);
+    if (bottom <= top) return;
+    element.contentWindow?.postMessage(
+      { type: "quvio-scanner-viewport", top, height: bottom - top },
+      "*",
+    );
+  }
+
   function restoreView() {
     frame.current?.contentWindow?.postMessage(
       { type: "quvio-scanner-restore", view: currentSearch.current },
@@ -65,6 +83,11 @@ function ScannerEmbed({
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow) return;
+      if (event.data?.type === "quvio-scanner-dialog" && event.data.open === true) {
+        frame.current?.scrollIntoView({ block: "center", behavior: "instant" });
+        publishViewport();
+        return;
+      }
       if (event.data?.type === "quvio-scanner-height") {
         const height: unknown = event.data.height;
         if (typeof height === "number" && Number.isFinite(height) && height > 0) {
@@ -82,6 +105,23 @@ function ScannerEmbed({
     return () => window.removeEventListener("message", receive);
   }, [onView]);
 
+  useEffect(() => {
+    if (!hydrated) return;
+    let pending = 0;
+    const update = () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(publishViewport);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      cancelAnimationFrame(pending);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [hydrated, contentHeight]);
+
   useEffect(restoreView, [search]);
 
   return (
@@ -97,7 +137,10 @@ function ScannerEmbed({
           style={{ height: contentHeight }}
           srcDoc={document}
           sandbox="allow-scripts allow-downloads"
-          onLoad={restoreView}
+          onLoad={() => {
+            restoreView();
+            publishViewport();
+          }}
         />
       ) : (
         <p role="status">Loading Scanner…</p>

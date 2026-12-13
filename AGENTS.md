@@ -44,3 +44,4 @@ use the editor.
 - Keep the supplied Scanner HTML in a script-and-download-only sandboxed iframe with precompiled local styles and validated URL view messages, so its document globals and exchange polling stay isolated from the dashboard.
 - Share the Scanner iframe host between overview and Scanner routes, with separate uploaded documents and route-specific URL state, so revising one presentation does not change the other.
 - Size both Scanner presentations to their document content via source-checked resize messages and remove document viewport minimums, so each page scrolls naturally without nested vertical scrolling.
+- Position Scanner dialogs within source-checked host viewport bounds, with non-shrinking headers and footers and scrollable content, so content-sized iframes never clip popup controls.
