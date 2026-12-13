@@ -51,3 +51,8 @@
 
 - [x] Replace the copied light reference styling with Quvio's charcoal-and-mint visual language.
 - [x] Verify both Deposit steps on desktop and mobile without changing the four payment options.
+
+# Investment reference redesign
+
+- [x] Restyle Investments with reference-inspired term cards, amount and summary tiles, and supporting panels in Quvio colors.
+- [x] Verify desktop and phone layouts, term selection, and existing position tabs without inventing provider returns.
