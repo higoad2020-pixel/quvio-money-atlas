@@ -35,7 +35,7 @@ use the editor.
 
 - Synchronize investment days input, slider, and preset cards through the term search parameter; derive preset labels, previews and review dialogs from the same user-confirmed linear daily-rate function, preserving full precision and never extrapolating beyond its range.
 
-- Keep the reference-inspired Investments presentation in its own dashboard module; calculate only explicitly labeled simple-interest previews from user-supplied plans in src/data/demo.ts, leaving actual provider performance unavailable so estimates never imply executed returns.
+- Keep the reference-inspired Investments presentation in its own dashboard module; calculate previews only from user-supplied plans in src/data/demo.ts, with profit compounding driven solely by the user's own reinvest setting, leaving actual provider performance unavailable so estimates never imply executed returns.
 
 - Share Deposit and Withdraw payment cards in `src/components/dashboard/payment-methods.tsx`, because both pages must retain identical options, uploaded logos, and selection styling.
 - Keep the existing React/Vite TanStack file router; do not add backend handlers, because Phase 1 is client-side presentation only.
