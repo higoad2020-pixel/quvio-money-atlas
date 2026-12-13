@@ -3997,6 +3997,9 @@ th {
   width: 100%;
   min-height: 48px;
 }
+.investment-balance-mobile {
+  display: none;
+}
 .investment-provider-note {
   display: flex;
   justify-content: center;
@@ -4120,8 +4123,12 @@ th {
   .investment-side-panels {
     display: contents;
   }
-  .investment-side-panels > .balance-panel {
-    order: -1;
+  .investment-balance-desktop {
+    display: none;
+  }
+  .investment-balance-mobile {
+    display: block;
+    margin: 20px 0 16px;
   }
 }
 @media (max-width: 736px) {

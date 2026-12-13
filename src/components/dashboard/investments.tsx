@@ -8,6 +8,19 @@ import { MethodIcon } from "./payment-methods";
 
 const route = getRouteApi("/investments");
 
+function InvestmentBalance({ className }: { className: string }) {
+  return (
+    <Panel className={`balance-panel ${className}`}>
+      <p className="balance-method-label">
+        <MethodIcon symbol="USDT" tone="tether" />
+        Available demo balance
+      </p>
+      <strong className="financial">{money(demoPortfolio.available)}</strong>
+      <span className="small-demo">NOT REAL FUNDS</span>
+    </Panel>
+  );
+}
+
 export function InvestmentsPage() {
   const search = route.useSearch();
   const term = investmentTerms.find((option) => option.days === search.term)?.days ?? "8";
@@ -112,6 +125,7 @@ export function InvestmentsPage() {
             Demo estimates use your supplied daily rates without compounding. Returns are not
             guaranteed.
           </p>
+          <InvestmentBalance className="investment-balance-mobile" />
           <Button className="investment-stake-button" disabled>
             Investing unavailable · {term}-day term
           </Button>
@@ -120,14 +134,7 @@ export function InvestmentsPage() {
           </p>
         </Panel>
         <aside className="investment-side-panels" aria-label="Investment information">
-          <Panel className="balance-panel">
-            <p className="balance-method-label">
-              <MethodIcon symbol="USDT" tone="tether" />
-              Available demo balance
-            </p>
-            <strong className="financial">{money(demoPortfolio.available)}</strong>
-            <span className="small-demo">NOT REAL FUNDS</span>
-          </Panel>
+          <InvestmentBalance className="investment-balance-desktop" />
           <Panel className="investment-strategy">
             <div className="section-heading">
               <h2>Strategy overview</h2>
