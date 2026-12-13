@@ -84,24 +84,31 @@ export function TeamMembersPanel() {
           <tbody>
             {rows.map((member) => (
               <tr key={member.id}>
-                <td>
+                <td data-label="Member">
                   <div className="team-member">
                     <span className="team-avatar">{member.name.charAt(0)}</span>
                     <span className="team-member-name">{member.name}</span>
                     <UserPlus size={13} />
                   </div>
                 </td>
-                <td className="team-email">{member.email}</td>
-                <td>
+                <td className="team-email" data-label="Email">
+                  {member.email}
+                </td>
+                <td data-label="Level">
                   <span className="team-level-badge">L{member.level}</span>
                 </td>
-                <td>{member.rank ?? "—"}</td>
-                <td>{member.joined}</td>
-                <td>{member.invested === null ? "—" : money(member.invested)}</td>
-                <td className={`team-earnings${member.earnings > 0 ? " is-active" : ""}`}>
+                <td data-label="Rank">{member.rank ?? "—"}</td>
+                <td data-label="Joined">{member.joined}</td>
+                <td data-label="Invested">
+                  {member.invested === null ? "—" : money(member.invested)}
+                </td>
+                <td
+                  className={`team-earnings${member.earnings > 0 ? " is-active" : ""}`}
+                  data-label="Your Earnings"
+                >
                   {money(member.earnings)}
                 </td>
-                <td>
+                <td data-label="Contract">
                   <span
                     className={`team-contract${member.contract === "Active" ? " is-active" : ""}`}
                   >

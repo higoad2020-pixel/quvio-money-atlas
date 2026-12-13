@@ -4712,6 +4712,46 @@ th {
   .team-levels {
     padding: 0 18px 14px;
   }
+  .team-members .table-scroll {
+    overflow-x: visible;
+    padding: 0 18px;
+  }
+  .team-members table {
+    white-space: normal;
+  }
+  .team-members thead {
+    display: none;
+  }
+  .team-members tbody {
+    display: block;
+  }
+  .team-members tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--secondary);
+  }
+  .team-members td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border: 0;
+    font-size: 12px;
+    text-align: right;
+  }
+  .team-members td::before {
+    content: attr(data-label);
+    color: var(--muted-foreground);
+    font-size: 11px;
+    text-align: left;
+  }
+  .team-members .team-member {
+    justify-content: flex-end;
+  }
 }
 
 /* Referral sponsor and referral link cards (Referrals) */
