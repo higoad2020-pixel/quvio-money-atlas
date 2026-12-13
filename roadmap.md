@@ -100,6 +100,8 @@
 - [x] Title the summary box "Payment preview", move it below the withdrawal button on phones, and drop the empty-address placeholder.
 - [x] Verify the title, ordering, and removed placeholder on desktop and phones.
 - [x] Move the "Review withdrawal" button below the Payment preview box on desktop and phones.
+- [x] Remove the Available balance, Fee, and You will receive rows from the withdrawal form and rename the button to "Withdraw".
+- [x] Verify the removed rows, the button label, and the review dialog on desktop and phones.
 
 # Deposit Continue and wallet details
 

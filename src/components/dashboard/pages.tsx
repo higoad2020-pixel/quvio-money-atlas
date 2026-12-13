@@ -157,26 +157,6 @@ export function WithdrawPage() {
               </div>
               <span className="field-hint">Minimum withdrawal: {minimumWithdrawal} USD</span>
             </Field>
-            <div className="detail-list">
-              <div>
-                <span>Available balance</span>
-                <strong className="financial">
-                  {demoPortfolio.available.toFixed(2)} {asset}
-                </strong>
-              </div>
-              <div>
-                <span>Fee</span>
-                <span className="financial">
-                  {quote.fee.toFixed(2)} {asset}
-                </span>
-              </div>
-              <div>
-                <span>You will receive</span>
-                <strong className="financial">
-                  {quote.net.toFixed(2)} {asset}
-                </strong>
-              </div>
-            </div>
             <button type="submit" className="sr-only" tabIndex={-1} aria-hidden="true" />
           </form>
           {reviewed && (
@@ -222,7 +202,7 @@ export function WithdrawPage() {
             className="withdraw-submit w-full"
             disabled={!valid}
           >
-            Review withdrawal <ArrowUpRight size={16} />
+            Withdraw <ArrowUpRight size={16} />
           </Button>
         </div>
       </div>

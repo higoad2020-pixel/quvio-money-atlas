@@ -21,9 +21,7 @@ describe("Withdrawal amount currency", () => {
         `Enter your ${methodName} wallet address`,
       );
       expect(screen.getByLabelText("Amount (USD)")).toHaveValue(100);
-      expect(screen.getByText("100.00 USDT")).toBeInTheDocument();
-      expect(screen.getByText("0.00 USDT")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Withdraw" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Max" }));
       expect(screen.getByLabelText("Amount (USD)")).toHaveValue(12450);
       fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
@@ -36,9 +34,9 @@ describe("Withdrawal amount currency", () => {
     });
     const amount = screen.getByLabelText("Amount (USD)");
     fireEvent.change(amount, { target: { value: "1.99" } });
-    expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Withdraw" })).toBeDisabled();
     fireEvent.change(amount, { target: { value: "2" } });
-    expect(screen.getByRole("button", { name: "Review withdrawal" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Withdraw" })).toBeEnabled();
   });
   it("summarizes the withdrawal below the available balance", () => {
     render(<WithdrawPage />);
