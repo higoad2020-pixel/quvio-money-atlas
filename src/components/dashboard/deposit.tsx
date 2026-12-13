@@ -51,7 +51,7 @@ export function DepositPage() {
               <span className="deposit-title-icon">
                 <ArrowDownToLine size={17} />
               </span>
-              <span>DEPOSIT AMOUNT</span>
+              <span>Deposit Amount</span>
             </label>
             <div
               className={`deposit-amount-input ${showAmountError && !amountIsValid ? "invalid" : ""}`}
