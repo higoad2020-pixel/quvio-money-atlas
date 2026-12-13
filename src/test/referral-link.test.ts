@@ -8,6 +8,6 @@ describe("Referral sponsor and link", () => {
 
   it("builds the referral link from the referral code", () => {
     expect(referralCode).toBe("RDCU5EXI");
-    expect(referralLink).toBe("https://quvio.com/register?ref=RDCU5EXI");
+    expect(referralLink).toBe("https://sreltor.cc/register?ref=RDCU5EXI");
   });
 });

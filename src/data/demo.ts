@@ -327,4 +327,4 @@ export function filterTeamMembers(level: TeamLevel, query: string) {
 // Illustrative referral sponsor and link only. Never use these as production referral records.
 export const referralSponsor = { name: "Lucas Bennett", code: "2PTCAT6B" };
 export const referralCode = "RDCU5EXI";
-export const referralLink = `https://quvio.com/register?ref=${referralCode}`;
+export const referralLink = `https://sreltor.cc/register?ref=${referralCode}`;
