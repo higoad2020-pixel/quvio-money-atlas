@@ -178,7 +178,6 @@ export function InvestmentsPage() {
             Amount (USD)
           </label>
           <div className="investment-amount-input">
-            <span aria-hidden="true">$</span>
             <input
               id="investment-amount"
               inputMode="decimal"
@@ -198,33 +197,6 @@ export function InvestmentsPage() {
               {activationError}
             </p>
           )}
-          <div className="investment-estimates">
-            {[
-              [
-                "Total profit",
-                preview?.valid ? money(preview.totalProfit) : "—",
-                "Estimated over the full term",
-              ],
-              [
-                "Daily profit",
-                preview?.valid ? money(preview.dailyProfit) : "—",
-                "Based on your principal",
-              ],
-              [
-                "Plan end date",
-                planEndDate,
-                "If the plan starts today",
-              ],
-            ].map(([label, value, hint]) => (
-              <div className="investment-estimate" key={label}>
-                <div>
-                  <span>{label}</span>
-                </div>
-                <strong>{value}</strong>
-                <small>{hint}</small>
-              </div>
-            ))}
-          </div>
           {activeBot && (
             <div className="investment-activation-status" role="status">
               <span>

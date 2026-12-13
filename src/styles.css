@@ -4078,38 +4078,6 @@ th {
   font-size: 12px;
   color: var(--muted-foreground);
 }
-.investment-estimates {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 20px 0;
-}
-.investment-estimate {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 15px 13px;
-  min-width: 0;
-}
-.investment-estimate > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  align-items: center;
-  color: var(--primary-light);
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-}
-.investment-estimate strong {
-  display: block;
-  margin: 12px 0 4px;
-  font-family: var(--font-mono);
-  font-size: 21px;
-}
-.investment-estimate small {
-  color: var(--muted-foreground);
-  font-size: 9px;
-}
 .investment-stake-button {
   width: 100%;
   min-height: 48px;
@@ -4345,20 +4313,6 @@ th {
   }
   .investment-term {
     min-height: 80px;
-  }
-  .investment-estimates {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
-  }
-  .investment-estimate {
-    padding: 12px 8px;
-  }
-  .investment-estimate > div {
-    letter-spacing: 0;
-    font-size: 8px;
-  }
-  .investment-estimate small {
-    font-size: 8px;
   }
   .investment-side-panels {
     grid-template-columns: minmax(0, 1fr);
