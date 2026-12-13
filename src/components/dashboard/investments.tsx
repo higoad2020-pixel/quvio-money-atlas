@@ -120,10 +120,6 @@ export function InvestmentsPage() {
             Principal{preview?.valid ? ` (${money(preview.principal)})` : ""} is returned at the end
             of the plan.
           </p>
-          <p className="investment-provider-note">
-            Demo estimates use your supplied daily rates without compounding. Returns are not
-            guaranteed.
-          </p>
           <InvestmentBalance className="investment-balance-mobile" />
           <Button className="investment-stake-button" disabled>
             Investing unavailable · {term}-day term
