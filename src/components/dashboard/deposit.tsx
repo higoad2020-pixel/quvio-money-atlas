@@ -117,16 +117,16 @@ export function DepositPage() {
                 <Clock3 size={14} /> No live payment window
               </div>
                 <div className="deposit-qr-placeholder">
-                  <span>
-                    <QrCode size={62} strokeWidth={1.35} />
-                  </span>
-                  <strong>QR unavailable</strong>
-                  <small>No wallet connected</small>
+                  <DemoQr seed={selected.symbol + selected.network} />
+                  <strong>Demo QR code</strong>
+                  <small>Not scannable · for preview only</small>
                 </div>
                   <div className="deposit-address-card">
                     <span>WALLET ADDRESS</span>
                     <div>
-                      <strong>No address generated in this demo</strong>
+                      <strong className="deposit-demo-address">
+                        DEMO-{selected.network.replace(/\W/g, "").toUpperCase()}-NOT-A-REAL-ADDRESS
+                      </strong>
                       <button type="button" disabled aria-label="Copy deposit address">
                         <Copy size={14} /> Copy
                       </button>
@@ -234,5 +234,33 @@ export function DepositPage() {
         </div>
       </form>
     </div>
+  );
+}
+
+function DemoQr({ seed }: { seed: string }) {
+  const size = 21;
+  let h = 0;
+  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const cells: [number, number][] = [];
+  const finder = (x: number, y: number) =>
+    ([[0, 0], [size - 7, 0], [0, size - 7]] as [number, number][]).some(([fx, fy]) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      if (finder(x, y)) continue;
+      h = (h * 1103515245 + 12345) >>> 0;
+      if ((h >>> 16) & 1) cells.push([x, y]);
+    }
+  const eye = (x: number, y: number) => (
+    <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width={7} height={7} fill="#0a0a0a" />
+      <rect x={x + 1} y={y + 1} width={5} height={5} fill="#fff" />
+      <rect x={x + 2} y={y + 2} width={3} height={3} fill="#0a0a0a" />
+    </g>
+  );
+  return (
+    <svg viewBox={`-1 -1 ${size + 2} ${size + 2}`} width={150} height={150} aria-hidden="true" style={{ background: "#fff", borderRadius: 6 }}>
+      {cells.map(([x, y]) => <rect key={`${x},${y}`} x={x} y={y} width={1} height={1} fill="#0a0a0a" />)}
+      {eye(0, 0)}{eye(size - 7, 0)}{eye(0, size - 7)}
+    </svg>
   );
 }

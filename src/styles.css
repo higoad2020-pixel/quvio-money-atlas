@@ -4301,3 +4301,4 @@ th {
     align-items: flex-start;
   }
 }
+.deposit-demo-address { overflow-wrap: anywhere; font-family: var(--font-mono, monospace); font-size: 12px; }
