@@ -4776,6 +4776,7 @@ th {
   flex: 1 1 380px;
   min-width: 0;
   width: 50%;
+  margin-inline: auto;
   padding: 8px 8px 8px 16px;
   border: 1px solid var(--border);
   border-radius: 10px;
