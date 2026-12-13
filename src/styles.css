@@ -427,6 +427,15 @@ h3 {
   margin-left: var(--sidebar-width);
   transition: margin-left 0.2s;
 }
+/* Header and overview text scale: 1 everywhere else, 1.15 in these two scopes. */
+:root {
+  --text-scale: 1;
+}
+.topbar,
+.overview-page {
+  --text-scale: 1.15;
+}
+
 .topbar {
   height: 82px;
   display: flex;
@@ -440,7 +449,7 @@ h3 {
   gap: 14px;
   align-items: center;
   color: var(--muted-foreground);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .breadcrumb strong {
   font-weight: 450;
@@ -483,7 +492,7 @@ h3 {
   display: grid;
   place-items: center;
   color: var(--primary-foreground);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 600;
   border: 3px solid var(--accent);
 }
@@ -493,11 +502,11 @@ h3 {
   gap: 4px;
 }
 .profile-text strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 500;
 }
 .profile-text small {
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   color: var(--muted-foreground);
 }
 .profile > svg {
@@ -530,13 +539,13 @@ h3 {
   margin-bottom: 28px;
 }
 .page-heading h1 {
-  font-size: 29px;
+  font-size: calc(29px * var(--text-scale));
   font-weight: 500;
   letter-spacing: -1px;
   margin-bottom: 8px;
 }
 .page-heading p {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--muted-foreground);
 }
 .heading-actions {
@@ -545,12 +554,12 @@ h3 {
   gap: 20px;
 }
 .today-label {
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   color: var(--muted-foreground);
 }
 .heading-actions button,
 .heading-actions a {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   height: 35px;
 }
 .panel {
@@ -569,7 +578,7 @@ h3 {
 }
 .section-heading p {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   margin-top: 6px;
 }
 .overview-top {
@@ -598,13 +607,13 @@ h3 {
   display: flex;
   gap: 9px;
   align-items: center;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--muted-foreground);
 }
 .small-demo {
   display: inline-flex;
   align-items: center;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   letter-spacing: 0.65px;
   color: var(--muted-foreground);
   border: 1px solid var(--border);
@@ -613,7 +622,7 @@ h3 {
   white-space: nowrap;
 }
 .portfolio-value {
-  font-size: 37px;
+  font-size: calc(37px * var(--text-scale));
   letter-spacing: -1.9px;
   margin-top: 15px;
   position: relative;
@@ -624,7 +633,7 @@ h3 {
 }
 .portfolio-value .currency {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--muted-foreground);
   letter-spacing: 0;
   margin-left: 14px;
@@ -633,7 +642,7 @@ h3 {
   display: flex;
   gap: 11px;
   align-items: center;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   color: var(--muted-foreground);
   margin-top: 7px;
   position: relative;
@@ -665,11 +674,11 @@ h3 {
   border: 0;
 }
 .portfolio-bottom span {
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   color: var(--muted-foreground);
 }
 .portfolio-bottom strong {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 400;
 }
 .portfolio-decoration {
@@ -702,7 +711,7 @@ h3 {
 }
 .quick-actions > p {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   padding: 0 24px;
 }
 .quick-action-grid {
@@ -716,7 +725,7 @@ h3 {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   color: var(--muted-foreground);
 }
 .quick-action-grid a > span {
@@ -741,7 +750,7 @@ h3 {
   border-top: 1px solid var(--border);
   padding: 15px 0;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .live-dot {
   width: 5px;
@@ -765,7 +774,7 @@ h3 {
   gap: 9px;
   margin-bottom: 12px;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .stat-icon {
   display: inline-flex;
@@ -781,11 +790,11 @@ h3 {
 }
 .stat-card > strong {
   display: block;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
   font-weight: 400;
 }
 .stat-card > p {
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   color: var(--muted-foreground);
   margin-top: 10px;
 }
@@ -808,7 +817,7 @@ h3 {
 }
 .chart-ranges button {
   padding: 5px 9px;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   border-radius: 4px;
   color: var(--muted-foreground);
 }
@@ -823,7 +832,7 @@ h3 {
   justify-content: space-between;
 }
 .chart-summary > strong {
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
   font-weight: 400;
 }
 .chart-summary > span {
@@ -831,7 +840,7 @@ h3 {
   align-items: center;
   gap: 6px;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .legend-dot {
   width: 7px;
@@ -854,7 +863,7 @@ h3 {
   );
 }
 .chart-disclaimer {
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   color: var(--muted-foreground);
   padding: 13px 24px 16px;
 }
@@ -909,7 +918,7 @@ h3 {
   gap: 9px;
   padding: 10px 0;
   border-top: 1px solid var(--border);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .allocation-legend > div > span:nth-child(2) {
   display: flex;
@@ -918,11 +927,11 @@ h3 {
 }
 .allocation-legend small {
   color: var(--muted-foreground);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .allocation-legend strong {
   margin-left: auto;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 400;
 }
 .legend-dot.ethereum {
@@ -1681,7 +1690,7 @@ td {
 .avatar.large {
   width: 56px;
   height: 56px;
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale));
 }
 .profile-setting h3 {
   font-size: 14px;
@@ -1745,7 +1754,7 @@ td {
     padding: 0 45px;
   }
   .portfolio-value {
-    font-size: 44px;
+    font-size: calc(44px * var(--text-scale));
   }
   .portfolio-card {
     min-height: 246px;
@@ -1792,22 +1801,22 @@ td {
     gap: 16px;
   }
   .portfolio-value {
-    font-size: 31px;
+    font-size: calc(31px * var(--text-scale));
   }
   .portfolio-caption {
-    font-size: 8px;
+    font-size: calc(8px * var(--text-scale));
   }
   .portfolio-bottom strong {
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale));
   }
   .stat-card {
     padding: 16px 13px;
   }
   .stat-card > strong {
-    font-size: 17px;
+    font-size: calc(17px * var(--text-scale));
   }
   .stat-top {
-    font-size: 9px;
+    font-size: calc(9px * var(--text-scale));
   }
   .section-heading {
     padding: 20px 18px;
@@ -1873,10 +1882,10 @@ td {
     min-height: 231px;
   }
   .portfolio-value {
-    font-size: 38px;
+    font-size: calc(38px * var(--text-scale));
   }
   .portfolio-bottom strong {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale));
   }
   .investment-empty {
     flex-wrap: wrap;
@@ -1932,7 +1941,7 @@ td {
   }
   .breadcrumb {
     gap: 9px;
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale));
   }
   .breadcrumb > span,
   .breadcrumb > svg {
@@ -1959,10 +1968,10 @@ td {
     margin-bottom: 23px;
   }
   .page-heading h1 {
-    font-size: 27px;
+    font-size: calc(27px * var(--text-scale));
   }
   .page-heading p {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale));
     max-width: 250px;
     line-height: 1.8;
   }
@@ -1970,32 +1979,32 @@ td {
     padding-top: 5px;
   }
   .heading-actions > a {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale));
     padding: 0 10px;
   }
   .portfolio-card {
     padding: 22px 20px 0;
   }
   .portfolio-value {
-    font-size: 34px;
+    font-size: calc(34px * var(--text-scale));
   }
   .portfolio-top .small-demo {
-    font-size: 6px;
+    font-size: calc(6px * var(--text-scale));
     padding: 4px;
   }
   .portfolio-caption {
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 8px;
+    font-size: calc(8px * var(--text-scale));
   }
   .portfolio-bottom {
     margin-top: 22px;
   }
   .portfolio-bottom span {
-    font-size: 8px;
+    font-size: calc(8px * var(--text-scale));
   }
   .portfolio-bottom strong {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale));
   }
   .portfolio-bottom > div {
     padding-left: 10px;
@@ -2012,14 +2021,14 @@ td {
     padding: 15px;
   }
   .stat-card > strong {
-    font-size: 18px;
+    font-size: calc(18px * var(--text-scale));
   }
   .stat-card > p {
-    font-size: 8px;
+    font-size: calc(8px * var(--text-scale));
     line-height: 1.7;
   }
   .stat-top {
-    font-size: 9px;
+    font-size: calc(9px * var(--text-scale));
   }
   .stat-icon {
     width: 28px;
@@ -2032,26 +2041,26 @@ td {
     padding: 20px 17px;
   }
   .section-heading h2 {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale));
   }
   .section-heading p {
-    font-size: 9px;
+    font-size: calc(9px * var(--text-scale));
   }
   .chart-ranges {
     gap: 0;
   }
   .chart-ranges button {
     padding: 5px 6px;
-    font-size: 8px;
+    font-size: calc(8px * var(--text-scale));
   }
   .chart-summary {
     padding: 0 18px;
   }
   .chart-summary > strong {
-    font-size: 18px;
+    font-size: calc(18px * var(--text-scale));
   }
   .chart-summary > span {
-    font-size: 8px;
+    font-size: calc(8px * var(--text-scale));
   }
   .performance-chart {
     margin-left: 7px;
@@ -2352,7 +2361,7 @@ th {
 }
 .header-navigation a {
   padding: 7px 12px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   color: var(--muted-foreground);
   border-radius: 4px;
 }
@@ -2375,12 +2384,12 @@ th {
   margin-bottom: 23px;
 }
 .page-heading h1 {
-  font-size: 23px;
+  font-size: calc(23px * var(--text-scale));
   letter-spacing: -0.6px;
   margin-bottom: 5px;
 }
 .page-heading p {
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .panel {
   border-radius: 5px;
@@ -2390,11 +2399,11 @@ th {
   padding: 18px 20px 15px;
 }
 .section-heading h2 {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 500;
 }
 .section-heading p {
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .mint-overview {
   display: grid;
@@ -2419,13 +2428,13 @@ th {
   gap: 9px;
 }
 .mint-account .portfolio-value {
-  font-size: 30px;
+  font-size: calc(30px * var(--text-scale));
   margin-top: 14px;
 }
 .mint-account .portfolio-caption {
   flex-wrap: wrap;
   gap: 5px;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .mint-account .portfolio-bottom {
   display: grid;
@@ -2443,10 +2452,10 @@ th {
   border-left: 0;
 }
 .mint-account .portfolio-bottom span {
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .mint-account .portfolio-bottom strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   margin-top: 0;
 }
 .mint-account .portfolio-decoration {
@@ -2461,7 +2470,7 @@ th {
   padding: 12px;
 }
 .mint-account .stat-top {
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   margin-bottom: 9px;
 }
 .mint-account .stat-icon {
@@ -2475,10 +2484,10 @@ th {
   height: 13px;
 }
 .mint-account .stat-card > strong {
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 .mint-account .stat-card > p {
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   line-height: 1.5;
   margin-top: 7px;
 }
@@ -2501,7 +2510,7 @@ th {
   color: var(--primary-foreground);
 }
 .chart-summary > strong {
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale));
 }
 .mint-overview .quick-actions {
   display: block;
@@ -2518,7 +2527,7 @@ th {
   border-radius: 4px;
   padding: 8px;
   gap: 8px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .mint-overview .quick-action-grid a > span {
   width: 24px;
@@ -2531,7 +2540,7 @@ th {
 }
 .mint-overview .quick-note {
   margin: 0 18px;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .mint-overview .allocation-panel {
   display: grid;
@@ -2645,7 +2654,7 @@ th {
     grid-template-columns: 1fr;
   }
   .mint-account .portfolio-value {
-    font-size: 34px;
+    font-size: calc(34px * var(--text-scale));
   }
   .mint-account .portfolio-bottom {
     grid-template-columns: 1fr;
@@ -4116,7 +4125,7 @@ th {
   gap: 10px;
 }
 .investment-side-panels .section-heading h2 {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .investment-how .text-link {
   display: inline-flex;

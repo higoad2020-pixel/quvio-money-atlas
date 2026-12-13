@@ -45,6 +45,7 @@ use the editor.
 - Financial forms only validate or preview inputs; never fabricate provider addresses, products, quotes, or successful transfers.
 - Use semantic tokens in src/styles.css for the shared mint-and-charcoal theme and the mint-overview grid for the chart-led overview, so every existing page shares one visual language without changing financial logic.
 - Apply global content scaling on body in src/styles.css, including portaled dialogs, and compensate viewport-based minimum heights so scaling does not add empty scroll space.
+- Scale scoped text with the `--text-scale` custom property in src/styles.css (1 by default, raised on a specific scope) instead of adding another zoom layer, so embedded iframe documents keep their own sizing.
 - Keep the uploaded AI convergence presentation in its own dashboard component with scoped styles and panel-local horizontal scrolling, so its standalone page rules cannot alter the surrounding dashboard.
 - Keep the supplied Scanner HTML in a script-and-download-only sandboxed iframe with precompiled local styles and validated URL view messages, so its document globals and exchange polling stay isolated from the dashboard.
 - Share the Scanner iframe host between overview and Scanner routes, with separate uploaded documents and route-specific URL state, so revising one presentation does not change the other.

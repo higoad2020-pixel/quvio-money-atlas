@@ -121,7 +121,7 @@ export function PerformanceChart() {
                 axisLine={false}
                 tickLine={false}
                 minTickGap={45}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 11.5 }}
                 tickFormatter={(v) =>
                   range === "1Y"
                     ? ([
@@ -148,7 +148,7 @@ export function PerformanceChart() {
                 tickFormatter={(v) => `$${v / 1000}k`}
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 11.5 }}
               />
               <Tooltip
                 contentStyle={{
@@ -177,7 +177,7 @@ export function PerformanceChart() {
 }
 export function OverviewPage() {
   return (
-    <>
+    <div className="overview-page">
       <PageHeading
         title="Overview"
         description="Welcome back, Jamie. Let’s look at the bigger picture."
@@ -225,6 +225,6 @@ export function OverviewPage() {
         <ArbitrageTerminal />
         <OverviewScanner />
       </div>
-    </>
+    </div>
   );
 }
