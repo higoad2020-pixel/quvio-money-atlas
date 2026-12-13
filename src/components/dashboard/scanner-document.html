@@ -1807,6 +1807,70 @@ html, body { background-color: #0a0a0a; min-height: 0; }
       flex-shrink: 0;
     }
   </style>
+
+  <style>
+    /* The embedded viewport includes the dashboard's 15% content scaling. */
+    @media (max-width: 640px) {
+      body > .w-full, #controlsBar, main, header, nav { min-width: 0; max-width: 100%; }
+      button, input, select { min-height: 38px; }
+      button svg { flex-shrink: 0; }
+      header > div:first-child > div { gap: 8px; }
+      header > div:last-child {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      header > div:last-child > * { min-width: 0; justify-content: center; }
+      nav[aria-label="Scanner Strategy Modes"] > div:first-child {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      .mode-tab-btn { padding: 10px 6px; text-align: center; justify-content: center; }
+      section[aria-label="Live Arbitrage Summary"] { grid-template-columns: minmax(0, 1fr); }
+      section[aria-label="Live Arbitrage Summary"] > div { min-width: 0; padding: 14px; }
+      section[aria-label="Live Arbitrage Summary"] > div > div { flex-wrap: wrap; gap: 8px; }
+      section[aria-label="Live Arbitrage Summary"] .truncate { white-space: normal; overflow: visible; }
+      #controlsBar { padding: 12px; }
+      #controlsBar div { min-width: 0; }
+      #controlsBar > div:first-child > div:last-child {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+      }
+      #controlsBar > div:last-child > div:last-child {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+      }
+      #controlsBar label { justify-content: space-between; }
+      #controlsBar label input { margin-left: auto; }
+      #sortSelect { width: 100%; min-width: 0; }
+      #watchlistFilterBtn { justify-content: center; }
+      #venueToggleContainer { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .venue-toggle-btn { min-width: 0; justify-content: center; }
+      #networkErrorBanner { flex-direction: column; align-items: flex-start; }
+      #scannerRows > div, #triangularRows > div, #fundingRows > div, #paperLogRows > div { padding: 14px 12px; min-width: 0; }
+      #scannerRows > div > div, #triangularRows > div > div, #fundingRows > div > div, #paperLogRows > div > div {
+        min-width: 0; flex-wrap: wrap; gap: 8px;
+      }
+      #scannerRows > div > div:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #routeModal, #webhookModal { padding: 8px; }
+      #routeModal > div, #webhookModal > div { min-width: 0; }
+      #routeModal > div > div, #webhookModal > div > div { padding: 12px; }
+      #routeModal > div > div:first-child, #webhookModal > div > div:first-child {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px;
+      }
+      #routeModal > div > div:first-child > div { min-width: 0; align-items: flex-start; }
+      #modalCoinBadge { flex-shrink: 0; }
+      #routeModal > div > div:nth-child(2) .flex { flex-wrap: wrap; gap: 8px; }
+      #routeModal > div > div:nth-child(2) .flex > span { overflow-wrap: anywhere; }
+      #routeModal > div > div:last-child > div { width: 100%; }
+      #routeModal > div > div:last-child button { flex: 1 1 auto; }
+      #networkPickerGrid, #modalVenueMatrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #networkPickerGrid > *, #modalVenueMatrix > * { min-width: 0; overflow-wrap: anywhere; }
+    }
+  </style>
 </head>
 
 <body class="bg-black text-emerald-50 font-sans min-h-screen overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">

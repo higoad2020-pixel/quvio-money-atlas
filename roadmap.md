@@ -19,3 +19,8 @@
 
 - [x] Replace Manage your funds and Crypto AI Convergence with the revised uploaded Scanner.
 - [x] Verify dashboard Scanner filters, refreshed links, and desktop/mobile layout; keep the standalone Scanner unchanged.
+
+# Scanner mobile layout
+
+- [x] Make both Scanner views readable and usable on narrow phone screens.
+- [x] Verify mobile controls, live result cards, popup overlays and desktop layout.
