@@ -4155,12 +4155,6 @@ th {
 .investment-strategy dd {
   font-family: var(--font-mono);
 }
-.investment-guide-button {
-  width: 100%;
-  margin-top: 22px;
-  font-size: 10px;
-  min-height: 38px;
-}
 .investment-preview > h3 {
   font-size: 19px;
   font-weight: 600;

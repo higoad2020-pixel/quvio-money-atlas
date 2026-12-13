@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
 import {
@@ -40,7 +40,6 @@ export function InvestmentsPage() {
   const rateAvailable = dailyRate !== null;
   const rateLabel = dailyRate === null ? "Not specified" : `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 5 }).format(dailyRate)}% daily`;
   const tab = search.tab === "completed" ? "completed" : "active";
-  const [details, setDetails] = useState(false);
   const [amount, setAmount] = useState("");
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [activationOpen, setActivationOpen] = useState(false);
@@ -235,13 +234,6 @@ export function InvestmentsPage() {
                 ))}
               </dl>
             </div>
-            <Button
-              variant="outline"
-              className="investment-guide-button"
-              onClick={() => setDetails(true)}
-            >
-              Review investment checklist <ArrowUpRight size={14} />
-            </Button>
           </Panel>
         </aside>
       </div>
@@ -325,29 +317,6 @@ export function InvestmentsPage() {
             </Button>
             <Button onClick={confirmActivation}>Activate demo bot</Button>
           </div>
-        </DialogContent>
-      </Dialog>
-      <Dialog open={details} onOpenChange={setDetails}>
-        <DialogContent>
-          <DialogTitle>Before you invest</DialogTitle>
-          <DialogDescription>Always review these details for a verified product.</DialogDescription>
-          <div className="detail-list">
-            {[
-              "Product name and description",
-              "Minimum and maximum investment",
-              "Investment term and maturity date",
-              "All fees and exit conditions",
-              "Risk disclosure and potential loss of principal",
-            ].map((label) => (
-              <div key={label}>
-                <ShieldCheck size={16} />
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-          <Notice>
-            Returns are not guaranteed. You may lose part or all of your invested capital.
-          </Notice>
         </DialogContent>
       </Dialog>
     </div>
