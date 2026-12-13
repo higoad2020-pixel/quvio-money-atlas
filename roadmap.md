@@ -39,3 +39,10 @@
 
 - [x] Give the terminal explicit available-width sizing and a stacked mobile toolbar.
 - [x] Verify phone widths, orientation changes, full content height and desktop controls.
+- [x] Enlarge terminal controls and text on phones while keeping every section reachable.
+
+# Deposit reference redesign
+
+- [x] Match the supplied amount, payment-method and payment-details layouts.
+- [x] Offer only USDT BEP20, USDT TRC20, BNB and TRON TRX without inventing wallet or payment data.
+- [x] Verify the complete Deposit flow and responsive layouts.

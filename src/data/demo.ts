@@ -88,6 +88,29 @@ export const demoTransactions: Transaction[] = [
     network: "Ethereum",
   },
 ];
+export type DepositMethod = {
+  id: string;
+  name: string;
+  symbol: "USDT" | "BNB" | "TRX";
+  network: string;
+  tone: "usdt" | "bnb" | "tron";
+};
+export const depositMethods: DepositMethod[] = [
+  {
+    id: "bep20-usdt",
+    name: "USDT BEP20",
+    symbol: "USDT",
+    network: "BNB Smart Chain",
+    tone: "usdt",
+  },
+  { id: "trc20-usdt", name: "USDT TRC20", symbol: "USDT", network: "TRON", tone: "usdt" },
+  { id: "bnb", name: "BNB", symbol: "BNB", network: "BNB Smart Chain", tone: "bnb" },
+  { id: "tron-trx", name: "TRON TRX", symbol: "TRX", network: "TRON", tone: "tron" },
+];
+export function isDepositAmountValid(value: string) {
+  const amount = Number(value);
+  return value.trim() !== "" && Number.isFinite(amount) && amount > 0;
+}
 export const money = (value: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
 export function withdrawalQuote(amount: number, balance: number) {

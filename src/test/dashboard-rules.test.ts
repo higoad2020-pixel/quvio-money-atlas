@@ -1,5 +1,26 @@
 import { describe, it, expect } from "vitest";
-import { withdrawalQuote, demoTransactions, filterTransactions } from "@/data/demo";
+import {
+  withdrawalQuote,
+  demoTransactions,
+  filterTransactions,
+  depositMethods,
+  isDepositAmountValid,
+} from "@/data/demo";
+describe("Deposit options", () => {
+  it("offers only the four requested payment methods", () => {
+    expect(depositMethods.map((method) => [method.name, method.symbol])).toEqual([
+      ["USDT BEP20", "USDT"],
+      ["USDT TRC20", "USDT"],
+      ["BNB", "BNB"],
+      ["TRON TRX", "TRX"],
+    ]);
+  });
+  it("requires a positive finite deposit amount", () => {
+    expect(isDepositAmountValid("100")).toBe(true);
+    for (const amount of ["", "0", "-1", "abc", "Infinity"])
+      expect(isDepositAmountValid(amount)).toBe(false);
+  });
+});
 describe("Demo withdrawal preview", () => {
   it("deducts the illustrative fee from net amount", () => {
     expect(withdrawalQuote(100, 12450).net).toBe(97.5);

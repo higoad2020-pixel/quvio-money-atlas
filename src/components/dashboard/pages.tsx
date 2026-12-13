@@ -9,13 +9,11 @@ import {
 } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import {
-  ArrowDownToLine,
   ArrowUpFromLine,
   ArrowDown,
   ArrowUpRight,
   ArrowLeftRight,
   Copy,
-  QrCode,
   ShieldCheck,
   Info,
   Plus,
@@ -114,117 +112,7 @@ function NetworkSelect({
     </Field>
   );
 }
-export function DepositPage() {
-  const [asset, setAsset] = useState("USDT");
-  const [network, setNetwork] = useState("Ethereum");
-  return (
-    <>
-      <PageHeading
-        title="Deposit"
-        description="Make room for your next move. Add crypto to your portfolio."
-      />
-      <div className="two-column">
-        <Panel className="form-panel">
-          <div className="section-heading">
-            <h2>Deposit cryptocurrency</h2>
-            <span className="stat-icon">
-              <ArrowDownToLine size={19} />
-            </span>
-          </div>
-          <div className="form-grid">
-            <AssetSelect
-              value={asset}
-              onChange={(v) => {
-                setAsset(v);
-                setNetwork(v === "BTC" ? "Bitcoin" : "Ethereum");
-              }}
-            />
-            <NetworkSelect asset={asset} value={network} onChange={setNetwork} />
-          </div>
-          <div className="wallet-placeholder">
-            <QrCode size={82} strokeWidth={1} />
-            <span>QR code unavailable in demo</span>
-          </div>
-          <Field label="Your deposit address">
-            <div className="address-field">
-              <input readOnly value="No live wallet connected" />
-              <Button variant="ghost" disabled aria-label="Copy deposit address">
-                <Copy size={16} />
-              </Button>
-            </div>
-          </Field>
-          <Notice>
-            No live deposit address has been generated. Do not send cryptocurrency to this demo.
-          </Notice>
-          <div className="detail-list">
-            <div>
-              <span>Selected asset</span>
-              <strong>{asset}</strong>
-            </div>
-            <div>
-              <span>Selected network</span>
-              <strong>{network}</strong>
-            </div>
-            <div>
-              <span>Minimum deposit</span>
-              <span>Set by provider · Not connected</span>
-            </div>
-            <div>
-              <span>Network confirmations</span>
-              <span>Available when connected</span>
-            </div>
-          </div>
-        </Panel>
-        <Panel className="form-panel">
-          <h2>Before you deposit</h2>
-          <div className="instruction-list">
-            {[
-              [
-                "Choose the right asset",
-                "The asset you send must match your selected cryptocurrency.",
-              ],
-              [
-                "Double-check the network",
-                "Only use the network shown with your verified deposit address.",
-              ],
-              [
-                "Allow time for confirmation",
-                "Deposits become available after the required network confirmations.",
-              ],
-              [
-                "Keep your transaction ID",
-                "Your transaction hash helps you track and verify a transfer.",
-              ],
-            ].map(([title, text], i) => (
-              <div key={title}>
-                <span>{i + 1}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="security-note">
-            <ShieldCheck size={24} />
-            <h3>Your assets deserve attention.</h3>
-            <p>
-              Blockchain transfers cannot usually be reversed. Always verify the details before
-              sending.
-            </p>
-          </div>
-        </Panel>
-      </div>
-      <Panel className="mt-6">
-        <div className="section-heading">
-          <h2>Recent deposits</h2>
-          <span className="small-demo">DEMO RECORDS</span>
-        </div>
-        <TransactionTable rows={demoTransactions.filter((r) => r.type === "Deposit")} />
-      </Panel>
-    </>
-  );
-}
+export { DepositPage } from "./deposit";
 export function WithdrawPage() {
   const [asset, setAsset] = useState("USDT");
   const [network, setNetwork] = useState("Ethereum");
