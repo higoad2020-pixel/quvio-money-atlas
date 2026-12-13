@@ -87,6 +87,7 @@
 
 - [x] Give the "Available demo balance" box more room above the label, keeping the top and bottom space equal.
 - [x] Verify the box on desktop and phones without changing Deposit or Investments.
+- [x] Reduce the Withdraw balance box width to 25% of the page on desktop.
 
 # Deposit Continue and wallet details
 

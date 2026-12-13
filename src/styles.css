@@ -1332,6 +1332,9 @@ td {
   line-height: 1;
   padding-bottom: 2px;
 }
+.withdraw-two-column {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32.2%);
+}
 .form-hint {
   font-size: 10px;
   color: var(--muted-foreground);

@@ -103,7 +103,7 @@ export function WithdrawPage() {
   return (
     <>
       <PageHeading title="Withdraw" description="Your funds, your next destination." />
-      <div className="two-column">
+      <div className="two-column withdraw-two-column">
         <Panel className="form-panel">
           <div className="section-heading">
             <h2>Withdrawal details</h2>
