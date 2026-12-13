@@ -435,19 +435,16 @@ export function ReferralsPage() {
           label="Total referrals"
           value="0"
           icon={<Users size={18} />}
-          detail="No referral records connected"
         />
         <StatCard
-          label="Qualified referrals"
+          label="Active referrals"
           value="0"
           icon={<ShieldCheck size={18} />}
-          detail="Qualification rules not configured"
         />
         <StatCard
           label="Earned commissions"
           value="$0.00"
           icon={<CircleDollarSign size={18} />}
-          detail="No actual commissions recorded"
         />
       </div>
       <ReferralSponsorCard />
