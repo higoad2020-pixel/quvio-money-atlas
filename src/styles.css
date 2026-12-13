@@ -4506,6 +4506,7 @@ th {
 .position-mini-track {
   height: 4px;
   margin-top: 8px;
+  grid-column: 1 / -1;
 }
 .position-foot {
   display: grid;
@@ -4541,6 +4542,13 @@ th {
 .position-foot-cell > strong > em {
   font-style: normal;
   font-weight: 600;
+}
+.position-foot-cell--end {
+  justify-items: end;
+  text-align: right;
+}
+.position-reinvest {
+  margin-top: 2px;
 }
 @media (max-width: 736px) {
   .position-card {

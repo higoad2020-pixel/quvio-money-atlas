@@ -41,7 +41,13 @@ const countdownFormat = (totalSeconds: number) => {
   return `${pad(Math.floor(totalSeconds / 3600))}:${pad(Math.floor((totalSeconds % 3600) / 60))}:${pad(totalSeconds % 60)}`;
 };
 
-function PositionCard({ position }: { position: ActivePosition }) {
+function PositionCard({
+  position,
+  onReinvestChange,
+}: {
+  position: ActivePosition;
+  onReinvestChange: (value: number) => void;
+}) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000);
@@ -116,17 +122,35 @@ function PositionCard({ position }: { position: ActivePosition }) {
           <div className="position-foot-cell">
             <span>Opened</span>
             <strong>{openedLabel}</strong>
-            <div className="position-mini-track">
-              <span style={{ width: `${data.progress}%` }} />
-            </div>
           </div>
-          <div className="position-foot-cell">
+          <div className="position-foot-cell position-foot-cell--end">
             <span>Next accrual</span>
             <strong>
               in {countdownFormat(secondsLeft)} <em className="positive">+{money(data.nextAccrual)}</em>
             </strong>
           </div>
+          <div className="position-mini-track">
+            <span style={{ width: `${data.progress}%` }} />
+          </div>
         </div>
+      </div>
+
+      <div className="investment-reinvest position-reinvest">
+        <div className="investment-reinvest-heading">
+          <label htmlFor="position-reinvest">Compound reinvest</label>
+          <span className="financial">{position.reinvest}%</span>
+        </div>
+        <input
+          id="position-reinvest"
+          className="investment-reinvest-slider"
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          value={position.reinvest}
+          aria-valuetext={`${position.reinvest}% of each day's profit reinvested`}
+          onChange={(event) => onReinvestChange(Number(event.target.value))}
+        />
       </div>
     </article>
   );
@@ -382,7 +406,12 @@ export function InvestmentsPage() {
           </div>
         </div>
         {activeBot && tab === "active" ? (
-          <PositionCard position={activeBot} />
+          <PositionCard
+            position={activeBot}
+            onReinvestChange={(value) =>
+              setActiveBot((current) => (current ? { ...current, reinvest: value } : current))
+            }
+          />
         ) : (
           <>
             <div className="table-scroll">
