@@ -49,7 +49,7 @@ import {
   StatusBadge,
   StatCard,
 } from "./shared";
-import { PaymentMethodCards } from "./payment-methods";
+import { MethodIcon, PaymentMethodCards } from "./payment-methods";
 function Field({ label, children }: { label: string; children: ReactNode }) {
   const id = useId();
   const connect = (nodes: ReactNode): ReactNode =>
@@ -188,10 +188,10 @@ export function WithdrawPage() {
         </Panel>
         <div>
           <Panel className="balance-panel">
-            <span className="stat-icon">
-              <WalletIcon />
-            </span>
-            <p>Available demo balance</p>
+            <p className="balance-method-label">
+              <MethodIcon symbol={selected.symbol} tone={selected.tone} />
+              Available demo balance
+            </p>
             <strong className="financial">{money(demoPortfolio.available)}</strong>
             <span className="small-demo">NOT REAL FUNDS</span>
           </Panel>
@@ -238,9 +238,6 @@ export function WithdrawPage() {
       </ConfirmationDialog>
     </>
   );
-}
-function WalletIcon() {
-  return <CircleDollarSign size={20} />;
 }
 export function InvestmentsPage() {
   const search = useSearch({ strict: false }) as { tab?: string };
