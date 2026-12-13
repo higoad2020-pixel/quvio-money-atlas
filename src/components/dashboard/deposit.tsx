@@ -72,8 +72,8 @@ export function DepositPage() {
                   <div className="deposit-warning" role="note">
                     <AlertTriangle size={16} />
                     <span>
-                      Do not send funds. Only use a verified {selected.name} address from a
-                      connected provider.
+                      Do not send funds. Only use a verified {selected.name} address from Paykassa
+                      once it is connected.
                     </span>
                   </div>
                 </div>
@@ -85,7 +85,7 @@ export function DepositPage() {
                   {[
                     [
                       "Use a verified address",
-                      "A connected provider supplies the address and QR code.",
+                      "Paykassa will supply the address and QR code once it is connected.",
                     ],
                     [
                       "Match asset and network",
@@ -93,7 +93,7 @@ export function DepositPage() {
                     ],
                     [
                       "Wait for confirmation",
-                      "A connected provider confirms receipt before updating a balance.",
+                      "Paykassa will confirm receipt before updating a balance.",
                     ],
                   ].map(([title, text], index) => (
                     <div key={title}>
@@ -132,9 +132,9 @@ export function DepositPage() {
                       </button>
                     </div>
                   </div>
-              <h2>Wallet connection required</h2>
+              <h2>Paykassa connection required</h2>
               <p>
-                A deposit address and payment status appear here only after a provider is connected.
+                A deposit address and payment status appear here only after Paykassa is connected.
               </p>
               <div className="deposit-progress-list">
                 <div className="complete">
