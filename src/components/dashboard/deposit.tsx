@@ -16,12 +16,20 @@ import {
   WalletCards,
 } from "lucide-react";
 import { demoPortfolio, depositMethods, isDepositAmountValid, money } from "@/data/demo";
+import usdtLogo from "@/assets/usdt.svg.asset.json";
+import trxLogo from "@/assets/trx.svg.asset.json";
+import bnbLogo from "@/assets/bnb.svg.asset.json";
 
 function MethodIcon({ symbol, tone }: { symbol: string; tone: string }) {
+  const logo = symbol === "USDT" ? usdtLogo : symbol === "BNB" ? bnbLogo : trxLogo;
   return (
-    <span className={`deposit-method-icon ${tone}`} aria-hidden="true">
-      {symbol === "USDT" ? "₮" : symbol}
-    </span>
+    <img
+      className={`deposit-method-icon ${tone}`}
+      src={logo.url}
+      alt=""
+      width={32}
+      height={32}
+    />
   );
 }
 
@@ -130,21 +138,6 @@ export function DepositPage() {
                       </section>
                     </div>
                   ))}
-                </div>
-              </div>
-
-              <div className="deposit-facts">
-                <div>
-                  <span>NETWORK FEE</span>
-                  <strong>Set by provider</strong>
-                </div>
-                <div>
-                  <span>MIN CONFIRMATIONS</span>
-                  <strong>Set by provider</strong>
-                </div>
-                <div>
-                  <span>SUPPORT</span>
-                  <Link to="/support">Open help center</Link>
                 </div>
               </div>
 
