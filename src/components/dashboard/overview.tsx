@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { demoPortfolio, demoTransactions, money } from "@/data/demo";
 import { Panel, PageHeading, StatCard, TransactionTable, Button, EmptyState } from "./shared";
+import { AIConvergence } from "./ai-convergence";
 const points = [
   34, 34.8, 34.4, 35.9, 36.1, 35.8, 38.8, 38.3, 37.6, 38, 37.6, 39.5, 39.1, 40.8, 39.8, 41.2, 42.1,
   41.9, 43.8, 43.1, 44.9, 44.3, 46, 44.8, 45.2, 47.2, 46.5, 48.25,
@@ -177,38 +178,6 @@ export function PerformanceChart() {
     </Panel>
   );
 }
-function Allocation() {
-  return (
-    <Panel className="allocation-panel">
-      <div className="section-heading">
-        <h2>Asset allocation</h2>
-        <span className="small-demo">DEMO</span>
-      </div>
-      <div className="allocation-donut">
-        <div>
-          <small>Total assets</small>
-          <strong>3</strong>
-        </div>
-      </div>
-      <div className="allocation-legend">
-        {[
-          { name: "Bitcoin", code: "BTC", percent: "48.5%", className: "bitcoin" },
-          { name: "Ethereum", code: "ETH", percent: "31.2%", className: "ethereum" },
-          { name: "Tether", code: "USDT", percent: "20.3%", className: "tether" },
-        ].map((item) => (
-          <div key={item.code}>
-            <span className={`legend-dot ${item.className}`} />
-            <span>
-              {item.name}
-              <small>{item.code}</small>
-            </span>
-            <strong className="financial">{item.percent}</strong>
-          </div>
-        ))}
-      </div>
-    </Panel>
-  );
-}
 export function OverviewPage() {
   return (
     <>
@@ -282,7 +251,7 @@ export function OverviewPage() {
             You're exploring a demo workspace
           </div>
         </Panel>
-        <Allocation />
+        <AIConvergence />
       </div>
       <Panel className="transactions-panel">
         <div className="section-heading">

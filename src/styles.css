@@ -2547,3 +2547,375 @@ th {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Uploaded static pipeline: scoped so standalone HTML cannot affect the dashboard. */
+.ai-convergence {
+  --bg-obsidian: #000;
+  --card-bg: rgba(8, 12, 10, 0.92);
+  --border-hairline: rgba(16, 185, 129, 0.2);
+  --emerald-400: #34d399;
+  --green-300: #86efac;
+  --text-primary: #f0fdf4;
+  --text-secondary: #7ea38e;
+  --text-muted: #4b6958;
+  min-width: 0;
+  background: var(--bg-obsidian);
+}
+.ai-convergence .pipeline-scroll {
+  overflow-x: auto;
+  margin: 0 12px;
+  container-type: inline-size;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hairline) var(--bg-obsidian);
+}
+.ai-convergence .pipeline-scroll:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.ai-convergence .pipeline-track {
+  position: relative;
+  width: 100%;
+  height: clamp(122px, 14cqw, 188px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(8px, 1.2cqw, 18px);
+  user-select: none;
+  overflow: hidden;
+}
+
+.ai-convergence .connector-line {
+  flex: 1;
+  height: 1.5px;
+  background: rgba(16, 185, 129, 0.16);
+  position: relative;
+  z-index: 2;
+}
+
+.ai-convergence .connector-line.is-inactive {
+  height: 0;
+  background: none;
+  border-top: 1.5px dashed rgba(126, 163, 142, 0.22);
+}
+
+.ai-convergence .agent-card {
+  position: relative;
+  z-index: 5;
+  width: 12.1%;
+  min-width: 0;
+  flex-shrink: 0;
+  height: clamp(82px, 9.2cqw, 118px);
+  border-radius: clamp(10px, 1.2cqw, 15px);
+  background: linear-gradient(160deg, var(--card-bg) 0%, rgba(7, 12, 9, 0.92) 100%);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.54),
+    inset 0 1px 0 rgba(134, 239, 172, 0.06);
+  padding: clamp(6px, 0.9cqw, 11px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ai-convergence .agent-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--emerald-400),
+    var(--green-300),
+    var(--emerald-400),
+    transparent
+  );
+  opacity: 0;
+}
+
+.ai-convergence .port-dot {
+  position: absolute;
+  top: 50%;
+  width: clamp(5px, 0.55cqw, 7px);
+  height: clamp(5px, 0.55cqw, 7px);
+  border-radius: 999px;
+  background: #0b1610;
+  border: 1.5px solid rgba(52, 211, 153, 0.25);
+  box-shadow: none;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 7;
+}
+
+.ai-convergence .port-in {
+  left: clamp(-3.5px, -0.3cqw, -2.5px);
+}
+
+.ai-convergence .port-out {
+  right: clamp(-3.5px, -0.3cqw, -2.5px);
+}
+
+.ai-convergence .port-dot.port-inactive {
+  background: #0a0e0c;
+  border-color: rgba(126, 163, 142, 0.22);
+  box-shadow: none;
+}
+
+.ai-convergence .agent-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ai-convergence .agent-icon {
+  width: clamp(20px, 2.5cqw, 32px);
+  height: clamp(20px, 2.5cqw, 32px);
+  border-radius: clamp(6px, 0.75cqw, 9px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  color: var(--text-secondary);
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.ai-convergence .agent-icon svg {
+  width: clamp(11px, 1.35cqw, 17px);
+  height: clamp(11px, 1.35cqw, 17px);
+}
+
+.ai-convergence .lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px clamp(4px, 0.45cqw, 6px);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: clamp(6.5px, 0.68cqw, 8.5px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(16, 185, 129, 0.04);
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  white-space: nowrap;
+}
+
+.ai-convergence .lock-dot {
+  width: clamp(4px, 0.38cqw, 5px);
+  height: clamp(4px, 0.38cqw, 5px);
+  border-radius: 999px;
+  background: var(--text-muted);
+  box-shadow: none;
+}
+
+.ai-convergence .agent-title {
+  font-size: clamp(10px, 1.12cqw, 14px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-top: clamp(4px, 0.55cqw, 7px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-convergence .agent-sub {
+  font-size: clamp(7.5px, 0.82cqw, 10.5px);
+  color: var(--text-secondary);
+  line-height: 1.25;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-convergence .consensus-node {
+  position: relative;
+  z-index: 6;
+  width: clamp(92px, 11.4cqw, 150px);
+  height: clamp(92px, 11.4cqw, 150px);
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 42%, #0b140f 0%, #060b08 72%, #040705 100%);
+  box-shadow:
+    0 0 36px rgba(0, 0, 0, 0.72),
+    0 0 16px rgba(16, 185, 129, 0.05),
+    inset 0 0 18px rgba(16, 185, 129, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-convergence .consensus-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ai-convergence .consensus-label {
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.85cqw, 10.5px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(52, 211, 153, 0.62);
+  text-transform: uppercase;
+}
+
+.ai-convergence .consensus-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(7px, 0.85cqw, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-top: clamp(2px, 0.3cqw, 4px);
+}
+
+.ai-convergence .consensus-checks {
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, 0.4cqw, 6px);
+  margin-top: clamp(4px, 0.7cqw, 9px);
+}
+
+.ai-convergence .mini-check {
+  width: clamp(11px, 1.38cqw, 17px);
+  height: clamp(11px, 1.38cqw, 17px);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.04);
+  border: 1px solid rgba(34, 197, 94, 0.16);
+  color: rgba(126, 163, 142, 0.24);
+  box-shadow: none;
+}
+
+.ai-convergence .mini-check svg {
+  width: clamp(6.5px, 0.76cqw, 9.5px);
+  height: clamp(6.5px, 0.76cqw, 9.5px);
+}
+
+.ai-convergence .trade-pill {
+  position: relative;
+  z-index: 6;
+  width: 14.2%;
+  min-width: 0;
+  flex-shrink: 0;
+  height: clamp(72px, 8.2cqw, 104px);
+  border-radius: clamp(12px, 1.4cqw, 17px);
+  background: linear-gradient(145deg, rgba(10, 14, 12, 0.92) 0%, rgba(5, 8, 6, 0.94) 100%);
+  border: 1px dashed rgba(126, 163, 142, 0.24);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(6px, 0.75cqw, 10px);
+  opacity: 0.62;
+}
+
+.ai-convergence .trade-kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.78cqw, 9.5px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ai-convergence .trade-main {
+  font-size: clamp(10.5px, 1.32cqw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  line-height: 1.15;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.ai-convergence .trade-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: clamp(4px, 0.5cqw, 7px);
+  padding: 2px clamp(5px, 0.55cqw, 8px);
+  border-radius: 999px;
+  background: rgba(126, 163, 142, 0.07);
+  border: 1px solid rgba(126, 163, 142, 0.18);
+  font-family: var(--font-mono);
+  font-size: clamp(6.5px, 0.66cqw, 8.5px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ai-convergence .inactive-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--text-muted);
+}
+
+.ai-convergence .pipeline-track {
+  min-width: 560px;
+  height: 155px;
+}
+.ai-convergence .agent-card {
+  height: 98px;
+}
+.ai-convergence .agent-top {
+  flex-wrap: wrap;
+}
+.ai-convergence .agent-icon {
+  width: 22px;
+  height: 22px;
+}
+.ai-convergence .agent-title {
+  font-size: 10px;
+}
+.ai-convergence .agent-sub {
+  font-size: 8px;
+  white-space: normal;
+}
+.ai-convergence .lock-pill {
+  font-size: 7px;
+}
+.ai-convergence .consensus-node {
+  width: 78px;
+  height: 78px;
+}
+.ai-convergence .consensus-label,
+.ai-convergence .consensus-count {
+  font-size: 7px;
+}
+.ai-convergence .trade-main {
+  font-size: 10px;
+}
+.ai-convergence .trade-kicker,
+.ai-convergence .trade-status-tag {
+  font-size: 7px;
+}
+.ai-convergence .pipeline-disclaimer {
+  margin: 0;
+  padding: 8px 18px 16px;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  line-height: 1.6;
+}

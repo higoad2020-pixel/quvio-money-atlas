@@ -40,3 +40,4 @@ use the editor.
 - Financial forms only validate or preview inputs; never fabricate provider addresses, products, quotes, or successful transfers.
 - Use semantic tokens in src/styles.css for the shared mint-and-charcoal theme and the mint-overview grid for the chart-led overview, so every existing page shares one visual language without changing financial logic.
 - Apply global content scaling on body in src/styles.css, including portaled dialogs, and compensate viewport-based minimum heights so scaling does not add empty scroll space.
+- Keep the uploaded AI convergence presentation in its own dashboard component with scoped styles and panel-local horizontal scrolling, so its standalone page rules cannot alter the surrounding dashboard.
