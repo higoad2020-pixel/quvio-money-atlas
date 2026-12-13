@@ -4132,6 +4132,7 @@ th {
     min-height: 80px;
   }
   .investment-estimates {
+    grid-template-columns: minmax(0, 1fr);
     gap: 7px;
   }
   .investment-estimate {

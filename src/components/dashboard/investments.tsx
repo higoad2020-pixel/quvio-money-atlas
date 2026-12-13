@@ -1,18 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { ArrowUpRight, Info, ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Panel, PageHeading, Button, Notice, EmptyState } from "./shared";
-import { investmentTerms } from "@/data/demo";
+import { investmentTerms, investmentPreview, money } from "@/data/demo";
 
 const route = getRouteApi("/investments");
 
 export function InvestmentsPage() {
   const search = route.useSearch();
-  const term = investmentTerms.some((option) => option.days === search.term) ? search.term : "8";
+  const term = investmentTerms.find((option) => option.days === search.term)?.days ?? "8";
   const tab = search.tab === "completed" ? "completed" : "active";
   const [details, setDetails] = useState(false);
   const [amount, setAmount] = useState("");
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  useEffect(() => setStartDate(new Date()), []);
+  const preview = startDate ? investmentPreview(Number(amount), term, startDate) : null;
 
   return (
     <div className="investments-page">
@@ -68,20 +71,46 @@ export function InvestmentsPage() {
           </div>
           <div className="investment-estimates">
             {[
-              ["Est. yield", "Provider required"],
-              ["Daily", "Provider required"],
-              ["Matures", "Not scheduled"],
-            ].map(([label, hint]) => (
+              [
+                "Total profit",
+                preview?.valid ? money(preview.totalProfit) : "—",
+                "Estimated over the full term",
+              ],
+              [
+                "Daily profit",
+                preview?.valid ? money(preview.dailyProfit) : "—",
+                "Based on your principal",
+              ],
+              [
+                "Plan end date",
+                preview
+                  ? new Intl.DateTimeFormat("en-GB", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    }).format(preview.endDate)
+                  : "—",
+                "If the plan starts today",
+              ],
+            ].map(([label, value, hint]) => (
               <div className="investment-estimate" key={label}>
                 <div>
                   <span>{label}</span>
                   <Info size={13} aria-hidden="true" />
                 </div>
-                <strong>—</strong>
+                <strong>{value}</strong>
                 <small>{hint}</small>
               </div>
             ))}
           </div>
+          <p className="investment-provider-note">
+            Principal{preview?.valid ? ` (${money(preview.principal)})` : ""} is returned at the end
+            of the plan.
+          </p>
+          <p className="investment-provider-note">
+            Demo estimates use your supplied daily rates without compounding. Returns are not
+            guaranteed.
+          </p>
           <Button className="investment-stake-button" disabled>
             Investing unavailable · {term}-day term
           </Button>

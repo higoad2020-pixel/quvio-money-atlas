@@ -33,7 +33,7 @@ use the editor.
 
 ## Dashboard architecture
 
-- Keep the reference-inspired Investments presentation in its own dashboard module and leave provider-dependent metrics unavailable until connected, so layout previews cannot imply real returns.
+- Keep the reference-inspired Investments presentation in its own dashboard module; calculate only explicitly labeled simple-interest previews from user-supplied plans in src/data/demo.ts, leaving actual provider performance unavailable so estimates never imply executed returns.
 
 - Share Deposit and Withdraw payment cards in `src/components/dashboard/payment-methods.tsx`, because both pages must retain identical options, uploaded logos, and selection styling.
 - Keep the existing React/Vite TanStack file router; do not add backend handlers, because Phase 1 is client-side presentation only.

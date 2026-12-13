@@ -61,3 +61,8 @@
 
 - [x] Replace the four investment terms and display the user's confirmed daily percentages.
 - [x] Check term selection and daily labels on desktop and phones.
+
+# Investment plan summaries
+
+- [x] Calculate plan-based daily and total profit estimates and the prospective end date; explain principal return at term end.
+- [x] Test calculations and check desktop and phone plan summaries.

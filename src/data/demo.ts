@@ -6,6 +6,17 @@ export const investmentTerms = [
   { days: "24", rate: "3.00%" },
   { days: "32", rate: "3.50%" },
 ];
+// Simple-interest preview: daily profit is based on principal, not reinvested profits.
+export function investmentPreview(amount: number, term: string, startDate: Date) {
+  const plan = investmentTerms.find((option) => option.days === term) ?? investmentTerms[0]!;
+  const days = Number(plan.days);
+  const endDate = new Date(startDate);
+  endDate.setDate(endDate.getDate() + days);
+  const valid = Number.isFinite(amount) && amount > 0;
+  const dailyProfit = valid ? (amount * Number.parseFloat(plan.rate)) / 100 : 0;
+  const totalProfit = dailyProfit * days;
+  return { valid, dailyProfit, totalProfit, principal: valid ? amount : 0, endDate };
+}
 export const demoPortfolio = {
   total: 48250.84,
   available: 12450.0,
