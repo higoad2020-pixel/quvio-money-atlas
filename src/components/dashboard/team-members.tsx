@@ -3,19 +3,21 @@ import { Search, UserPlus } from "lucide-react";
 import {
   filterTeamMembers,
   money,
+  teamLevelParam,
   teamLevels,
   teamMemberCount,
   type TeamLevel,
+  type TeamLevelParam,
 } from "@/data/demo";
 
 export function TeamMembersPanel() {
-  const search = useSearch({ strict: false }) as { level?: string; q?: string };
+  const search = useSearch({ strict: false }) as { level?: TeamLevelParam; q?: string };
   const navigate = useNavigate({ from: "/referrals" });
   const level: TeamLevel =
     search.level === undefined || search.level === "all" ? "all" : Number(search.level.slice(1));
   const query = search.q ?? "";
   const rows = filterTeamMembers(level, query);
-  const update = (values: { level?: string; q?: string }) =>
+  const update = (values: { level?: TeamLevelParam; q?: string }) =>
     navigate({ search: { ...search, ...values } });
   const allCount = teamMemberCount("all");
 
@@ -57,7 +59,7 @@ export function TeamMembersPanel() {
               type="button"
               className={`team-level-tab${level === item ? " is-active" : ""}`}
               aria-pressed={level === item}
-              onClick={() => update({ level: `l${item}` })}
+              onClick={() => update({ level: teamLevelParam(item) })}
             >
               L{item}
               {count > 0 ? <span>({count})</span> : null}

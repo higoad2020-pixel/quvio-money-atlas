@@ -258,6 +258,11 @@ export type TeamMember = {
 // Referral levels run L1 to L5; "all" shows every member regardless of level.
 export type TeamLevel = "all" | number;
 export const teamLevels = [1, 2, 3, 4, 5];
+export const teamLevelParams = ["all", "l1", "l2", "l3", "l4", "l5"] as const;
+export type TeamLevelParam = (typeof teamLevelParams)[number];
+export function teamLevelParam(level: number): TeamLevelParam {
+  return `l${level}` as TeamLevelParam;
+}
 
 export const teamMembers: TeamMember[] = [
   {
