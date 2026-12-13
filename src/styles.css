@@ -3146,12 +3146,14 @@ th {
   border: 1px solid var(--deposit-line);
 }
 .deposit-amount-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 21px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
   color: var(--deposit-ink);
 }
 .deposit-fund-card > .deposit-amount-label:first-child {

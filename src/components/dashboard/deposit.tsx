@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Copy, CreditCard, QrCode } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, Copy, CreditCard, QrCode } from "lucide-react";
 import { demoPortfolio, depositMethods, isDepositAmountValid, money } from "@/data/demo";
 import { Panel } from "./shared";
 import { MethodIcon, PaymentMethodCards } from "./payment-methods";
@@ -48,7 +48,10 @@ export function DepositPage() {
         <form onSubmit={showDetails} noValidate>
           <section className="deposit-fund-card">
             <label className="deposit-amount-label" htmlFor="deposit-amount">
-              DEPOSIT AMOUNT (USD)
+              <span className="deposit-title-icon">
+                <ArrowDownToLine size={17} />
+              </span>
+              <span>DEPOSIT AMOUNT</span>
             </label>
             <div
               className={`deposit-amount-input ${showAmountError && !amountIsValid ? "invalid" : ""}`}

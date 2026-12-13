@@ -33,7 +33,7 @@ describe("Deposit wallet details reveal", () => {
   it("keeps the wallet details hidden when the amount is not greater than zero", () => {
     render(<DepositPage />);
 
-    fireEvent.change(screen.getByLabelText("DEPOSIT AMOUNT (USD)"), { target: { value: "0" } });
+    fireEvent.change(screen.getByLabelText("DEPOSIT AMOUNT"), { target: { value: "0" } });
     fireEvent.click(screen.getByRole("button", { name: "Deposit" }));
 
     expect(screen.getByRole("alert")).toHaveTextContent("Enter an amount greater than zero.");
