@@ -55,7 +55,7 @@ export function YieldCalculator() {
               <path d={path} fill="none" stroke="var(--primary-light)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
-          <div className="yield-footer"><span>Illustrative simulation · Selected asset <strong>{rail}</strong></span><Button disabled={!valid} onClick={() => setFeedback(`Paper preview: ${money(principal)} · ${plan.name} · ${plan.days} days · ${rail}. No orders placed or funds moved.`)}>Preview This Allocation →</Button></div>
+          <div className="yield-footer"><span>Selected asset <strong>{rail}</strong></span><Button disabled={!valid} onClick={() => setFeedback(`Paper preview: ${money(principal)} · ${plan.name} · ${plan.days} days · ${rail}. No orders placed or funds moved.`)}>Preview This Allocation →</Button></div>
           <p className="yield-note">Daily yield is the first day’s estimate. All amounts are in USD; no token conversion or settlement is performed.</p>
           {feedback && <p className="yield-feedback" aria-live="polite">{feedback}</p>}
         </div>
