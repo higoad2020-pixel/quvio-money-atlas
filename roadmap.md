@@ -165,3 +165,11 @@
 - [x] Prepare manual bootstrap instructions specifically for higoad2020@gmail.com, without automatic promotion.
 
 - [ ] Verify actual owner password login after signup and manual assignment. Blocked: owner account does not exist; temporary account password preparation was refused.
+
+# Administration four functional modules
+- [ ] Complete All Users with real status, profile, balance and history records plus secure account actions.
+- [ ] Complete Deposits, Withdrawals and Transactions with atomic review workflows and CSV export.
+- [ ] Complete Referrals using only actual referral relationships and commission records.
+- [ ] Complete Support Tickets with persistent admin/customer conversations.
+- [ ] Verify permissions, duplicate-action protection, persistence, CSV export and desktop/mobile layouts.
+- [ ] Real payment-provider submissions and confirmations. Blocked: no provider is connected; modules must start empty and never infer payment.
