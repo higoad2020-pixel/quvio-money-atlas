@@ -5082,3 +5082,48 @@ th {
   .vault-features li, .vault-cta { font-size: 12px; }
   .vault-projections { padding: 14px; }
 }
+
+/* Deposit, Withdraw, Activate Bot, Transactions, Referrals and Settings keep a
+   200px gutter on both sides; narrower screens scale it down so content stays usable. */
+.main-content.wide-gutters {
+  padding-left: 200px;
+  padding-right: 200px;
+}
+
+@media (max-width: 1199.5px) {
+  .main-content.wide-gutters {
+    padding-left: 96px;
+    padding-right: 96px;
+  }
+}
+
+@media (max-width: 920px) {
+  .main-content.wide-gutters {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 736px) {
+  .main-content.wide-gutters {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* With the 200px gutters the content column gets narrow well before a phone,
+   so these pages stack their side-by-side sections earlier. */
+@media (min-width: 737px) and (max-width: 1499.5px) {
+  .main-content.wide-gutters .quvio-vault-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .main-content.wide-gutters .deposit-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .main-content.wide-gutters .deposit-entry-layout,
+  .main-content.wide-gutters .withdraw-two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

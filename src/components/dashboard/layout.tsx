@@ -37,6 +37,16 @@ const navigation = [
   { label: "Support", to: "/support", icon: LifeBuoy },
   { label: "Settings", to: "/settings", icon: Settings },
 ] as const;
+
+// These pages keep a wide gutter on both sides so their content never runs edge to edge.
+const wideGutterPaths = new Set([
+  "/deposit",
+  "/withdraw",
+  "/investments",
+  "/transactions",
+  "/referrals",
+  "/settings",
+]);
 export function Sidebar({
   collapsed,
   onCollapse,
@@ -233,6 +243,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const hydrated = useHydrated();
+  const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <div
       className={`dashboard ${collapsed ? "is-collapsed" : ""}`}
@@ -246,7 +257,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       />
       <div className="main-shell">
         <Topbar onMenu={() => setMobileOpen(true)} />
-        <main className="main-content">
+        <main className={`main-content ${wideGutterPaths.has(path) ? "wide-gutters" : ""}`}>
           {children}
           <footer className="page-footer">
             <span>© 2026 Quvio. Your portfolio, in perspective.</span>
