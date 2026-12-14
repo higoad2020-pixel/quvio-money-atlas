@@ -3076,11 +3076,11 @@ th {
 }
 .deposit-intro {
   max-width: none;
-  margin: 0 -28px 22px;
+  margin: 0 0 22px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 32.2%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, calc(32.2% + 30px));
   align-items: center;
-  gap: 48px;
+  gap: 20px;
 }
 .deposit-eyebrow {
   display: block;
@@ -4357,7 +4357,10 @@ th {
 .deposit-entry-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, calc(32.2% + 30px)); gap: 20px; align-items: start; }
 .deposit-entry-col { display: grid; gap: 14px; }
 .deposit-entry-side { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
-@media (max-width: 977.5px) { .deposit-entry-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 977.5px) {
+  .deposit-entry-layout { grid-template-columns: minmax(0, 1fr); }
+  .deposit-intro { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
 .deposit-entry-layout > form { max-width: none; width: 100%; margin: 0; }
 .deposit-side-empty {
   display: grid;
@@ -5118,10 +5121,6 @@ th {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .main-content.wide-gutters .deposit-intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
 }
 
 /* With Payment Detail kept on the right, the form column gets narrow, so the
@@ -5134,6 +5133,12 @@ th {
     padding: 20px;
   }
   .main-content.wide-gutters .withdraw-balance .balance-panel > strong {
+    font-size: 20px;
+  }
+  .main-content.wide-gutters .deposit-balance-panel {
+    padding: 20px;
+  }
+  .main-content.wide-gutters .deposit-balance-panel > strong {
     font-size: 20px;
   }
 }
