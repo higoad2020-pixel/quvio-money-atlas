@@ -21,6 +21,7 @@ import {
 } from "@/lib/admin-users";
 import type { z } from "zod";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { UserAdjustmentForm } from "./user-adjustment";
 
 const gate = getRouteApi("/_admin");
 type UserDetails = z.infer<typeof adminUserDetailsSchema>;
@@ -49,6 +50,7 @@ function UserRecords({ canManage }: { canManage: boolean }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   const [username, setUsername] = useState<string | null>(null);
+  const [adjustmentAction, setAdjustmentAction] = useState<"bonus" | "penalty" | null>(null);
   const queryClient = useQueryClient();
   const detailsQuery = useQuery({
     ...adminUserDetailsOptions(selectedId ?? "00000000-0000-0000-0000-000000000000"),
@@ -249,7 +251,43 @@ function UserRecords({ canManage }: { canManage: boolean }) {
                 })
               }
               onAction={setPendingAction}
+              onAdjustment={setAdjustmentAction}
             />
+          )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={adjustmentAction !== null}
+        onOpenChange={(open) => !open && setAdjustmentAction(null)}
+      >
+        <DialogContent>
+          <DialogTitle>
+            {adjustmentAction === "penalty" ? "Send penalty" : "Send bonus"}
+          </DialogTitle>
+          <DialogDescription>
+            Record an administrative adjustment for the selected user. This does not send an
+            external payment.
+          </DialogDescription>
+          {selected && adjustmentAction && (
+            <>
+              <p className="admin-confirm-target">
+                {selected.username || selected.email || selected.id}
+              </p>
+              <p className="admin-panel-note">
+                Adjustment processing is not configured yet. The owner must confirm whether these
+                actions change stored balances or only record adjustments.
+              </p>
+              <UserAdjustmentForm
+                key={`${selected.id}-${adjustmentAction}`}
+                userId={selected.id}
+                action={adjustmentAction}
+                busy={false}
+                enabled={false}
+                onSubmit={() => {}}
+                onCancel={() => setAdjustmentAction(null)}
+              />
+            </>
           )}
         </DialogContent>
       </Dialog>
@@ -314,6 +352,7 @@ function AccountDetails({
   saving,
   onSave,
   onAction,
+  onAdjustment,
 }: {
   account: UserDetails;
   canManage: boolean;
@@ -322,6 +361,7 @@ function AccountDetails({
   saving: boolean;
   onSave: () => void;
   onAction: (action: PendingAction) => void;
+  onAdjustment: (action: "bonus" | "penalty") => void;
 }) {
   const [usernameError, setUsernameError] = useState("");
   return (
@@ -358,6 +398,22 @@ function AccountDetails({
           </strong>
         </div>
       </div>
+      {canManage && (
+        <section className="admin-detail-section">
+          <h3>Bonus and penalty</h3>
+          <p className="admin-muted">
+            Choose an adjustment, then enter its amount, type and payment system.
+          </p>
+          <div className="admin-account-actions">
+            <button className="admin-primary" onClick={() => onAdjustment("bonus")}>
+              Send bonus
+            </button>
+            <button className="admin-danger-outline" onClick={() => onAdjustment("penalty")}>
+              Send penalty
+            </button>
+          </div>
+        </section>
+      )}
       {canManage && !account.roles.length && (
         <section className="admin-detail-section">
           <h3>Permitted profile information</h3>

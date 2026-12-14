@@ -935,6 +935,7 @@
   font-size: 11px;
 }
 .admin-field input,
+.admin-adjustment-form select,
 .admin-field textarea,
 .admin-inline-form input,
 .admin-reply-form textarea,
@@ -956,6 +957,7 @@
   line-height: 1.6;
 }
 .admin-account-details,
+.admin-adjustment-form,
 .admin-support-detail {
   display: grid;
   gap: 16px;
