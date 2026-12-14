@@ -10,7 +10,7 @@ export const withdrawalStatusSchema = z.enum([
   "rejected",
 ]);
 export const transactionStatusSchema = z.enum(["pending", "completed", "rejected"]);
-export const transactionKindSchema = z.enum(["deposit", "withdrawal"]);
+export const transactionKindSchema = z.enum(["deposit", "withdrawal", "bonus", "penalty"]);
 const userFields = {
   id: z.string(),
   user_id: z.string(),
@@ -104,8 +104,9 @@ export function transactionInput(search: {
 }) {
   const minimum = validAmount(search.min);
   const maximum = validAmount(search.max);
-  const kind: "all" | "deposit" | "withdrawal" =
-    search.kind === "deposit" || search.kind === "withdrawal" ? search.kind : "all";
+  const kind: z.infer<typeof transactionKindSchema> | "all" = transactionKindSchema.safeParse(search.kind).success
+    ? transactionKindSchema.parse(search.kind)
+    : "all";
   const status: "all" | "pending" | "completed" | "rejected" =
     search.status === "pending" || search.status === "completed" || search.status === "rejected"
       ? search.status

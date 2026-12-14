@@ -3,6 +3,14 @@ import { getAdminAudit, getAdminDashboard, getAdminDirectory } from "./admin.fun
 import { directoryInput } from "./admin";
 import { getAdminUserDetails, getAdminUsers } from "./admin-users.functions";
 import { userDirectoryInput } from "./admin-users";
+import { getAdminAdjustments } from "./admin-adjustments.functions";
+export const adminAdjustmentsOptions = (userId: string) =>
+  queryOptions({
+    queryKey: ["admin", "adjustments", userId],
+    queryFn: () => getAdminAdjustments({ data: { userId } }),
+    retry: false,
+    staleTime: 0,
+  });
 import {
   getAdminDeposits,
   getAdminTransactions,

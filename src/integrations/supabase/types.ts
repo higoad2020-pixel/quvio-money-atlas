@@ -64,6 +64,46 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_balance_adjustments: {
+        Row: {
+          action: string
+          actor_id: string
+          adjustment_type: string
+          amount: number
+          balance_after: number
+          created_at: string
+          currency: string
+          id: string
+          payment_system: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          adjustment_type: string
+          amount: number
+          balance_after: number
+          created_at?: string
+          currency: string
+          id: string
+          payment_system: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          adjustment_type?: string
+          amount?: number
+          balance_after?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          payment_system?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       deposits: {
         Row: {
           admin_reason: string | null
@@ -392,6 +432,17 @@ export type Database = {
     }
     Functions: {
       admin_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_apply_balance_adjustment: {
+        Args: {
+          _action: string
+          _amount: string
+          _payment_system: string
+          _request_id: string
+          _type: string
+          _user_id: string
+        }
+        Returns: Json
+      }
       admin_assert_account_action: { Args: { _user_id: string }; Returns: Json }
       admin_assign_ticket: {
         Args: { _assignee: string; _ticket_id: string }
@@ -532,7 +583,7 @@ export type Database = {
         | "support_manager"
         | "viewer"
       deposit_status: "pending" | "approved" | "rejected"
-      financial_transaction_kind: "deposit" | "withdrawal"
+      financial_transaction_kind: "deposit" | "withdrawal" | "bonus" | "penalty"
       financial_transaction_status: "pending" | "completed" | "rejected"
       referral_commission_status: "none" | "pending" | "paid"
       referral_status: "active" | "inactive"
@@ -681,7 +732,7 @@ export const Constants = {
         "viewer",
       ],
       deposit_status: ["pending", "approved", "rejected"],
-      financial_transaction_kind: ["deposit", "withdrawal"],
+      financial_transaction_kind: ["deposit", "withdrawal", "bonus", "penalty"],
       financial_transaction_status: ["pending", "completed", "rejected"],
       referral_commission_status: ["none", "pending", "paid"],
       referral_status: ["active", "inactive"],

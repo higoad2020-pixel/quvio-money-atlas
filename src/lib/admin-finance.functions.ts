@@ -15,7 +15,7 @@ const listInput = z.object({
   status: z.string().max(20),
 });
 const transactionInputSchema = listInput.extend({
-  kind: z.enum(["all", "deposit", "withdrawal"]),
+  kind: z.enum(["all", "deposit", "withdrawal", "bonus", "penalty"]),
   status: z.enum(["all", "pending", "completed", "rejected"]),
   from: z
     .string()

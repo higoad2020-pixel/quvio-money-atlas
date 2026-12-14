@@ -17,3 +17,37 @@ export const adjustmentInputSchema = z.object({
   paymentSystem: z.enum(adjustmentPaymentSystems),
 });
 export type AdjustmentInput = z.infer<typeof adjustmentInputSchema>;
+export const adjustmentResultSchema = z.object({
+  id: z.string().uuid(),
+  currency: z.string(),
+  balanceAfter: z.number(),
+  duplicate: z.boolean(),
+});
+export const adjustmentHistorySchema = z.array(
+  z.object({
+    id: z.string(),
+    action: z.enum(["bonus", "penalty"]),
+    amount: z.number(),
+    adjustment_type: z.string(),
+    payment_system: z.string(),
+    currency: z.string(),
+    balance_after: z.number(),
+    created_at: z.string(),
+  }),
+);
+export function adjustmentCurrency(system: string) {
+  return system === "BNB" ? "BNB" : system === "TRON TRX" ? "TRX" : "USDT";
+}
+export function adjustmentBalancePreview(
+  available: number,
+  amount: string,
+  action: "bonus" | "penalty",
+) {
+  const parsed = adjustmentAmountSchema.safeParse(amount);
+  if (!parsed.success) return null;
+  const value = Number(parsed.data);
+  return {
+    after: action === "bonus" ? available + value : available - value,
+    insufficient: action === "penalty" && value > available,
+  };
+}

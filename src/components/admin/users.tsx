@@ -5,7 +5,13 @@ import { Eye, Search, ShieldAlert, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { canReadDirectory } from "@/lib/admin";
-import { adminUserDetailsOptions, adminUsersOptions } from "@/lib/admin.queries";
+import {
+  adminUserDetailsOptions,
+  adminUsersOptions,
+  adminAdjustmentsOptions,
+} from "@/lib/admin.queries";
+import { applyAdminAdjustment } from "@/lib/admin-adjustments.functions";
+import type { AdjustmentInput } from "@/lib/admin-adjustments";
 import {
   changeAdminAccountStatus,
   deleteAdminAccount,
@@ -57,6 +63,23 @@ function UserRecords({ canManage }: { canManage: boolean }) {
     enabled: selectedId !== null,
   });
   const selected = detailsQuery.data;
+  const historyQuery = useQuery({
+    ...adminAdjustmentsOptions(selectedId ?? "00000000-0000-0000-0000-000000000000"),
+    enabled: selectedId !== null,
+  });
+  const adjustmentFn = useServerFn(applyAdminAdjustment);
+  const adjustmentMutation = useMutation({
+    mutationFn: (input: AdjustmentInput) => adjustmentFn({ data: input }),
+    onSuccess: async (result, input) => {
+      toast.success(
+        result.duplicate
+          ? "Adjustment already recorded; balance was not changed again"
+          : `${input.action === "bonus" ? "Bonus credited" : "Penalty debited"}: ${input.amount} ${result.currency}`,
+      );
+      setAdjustmentAction(null);
+      await invalidate();
+    },
+  });
   const updateFn = useServerFn(updateAdminUsername);
   const statusFn = useServerFn(changeAdminAccountStatus);
   const deleteFn = useServerFn(deleteAdminAccount);
@@ -251,15 +274,40 @@ function UserRecords({ canManage }: { canManage: boolean }) {
                 })
               }
               onAction={setPendingAction}
-              onAdjustment={setAdjustmentAction}
+              onAdjustment={(action) => {
+                adjustmentMutation.reset();
+                setAdjustmentAction(action);
+              }}
             />
+          )}
+          {selected && (
+            <section className="admin-detail-section">
+              <h3>Bonus and penalty history</h3>
+              {historyQuery.isPending && <p className="admin-muted">Loading adjustments…</p>}
+              {historyQuery.isError && <p className="admin-error">{historyQuery.error.message}</p>}
+              {historyQuery.data?.length === 0 && (
+                <p className="admin-muted">No bonus or penalty adjustments recorded.</p>
+              )}
+              {historyQuery.data?.map((row) => (
+                <div className="admin-history-row" key={row.id}>
+                  <strong>
+                    {row.action} · {formatBalance(row.amount, row.currency)}
+                  </strong>
+                  <span>
+                    {row.adjustment_type} · {row.payment_system}
+                  </span>
+                  <span>Balance after: {formatBalance(row.balance_after, row.currency)}</span>
+                  <span>{new Date(row.created_at).toLocaleString("en-US")}</span>
+                </div>
+              ))}
+            </section>
           )}
         </DialogContent>
       </Dialog>
 
       <Dialog
         open={adjustmentAction !== null}
-        onOpenChange={(open) => !open && setAdjustmentAction(null)}
+        onOpenChange={(open) => !open && !adjustmentMutation.isPending && setAdjustmentAction(null)}
       >
         <DialogContent>
           <DialogTitle>
@@ -275,16 +323,20 @@ function UserRecords({ canManage }: { canManage: boolean }) {
                 {selected.username || selected.email || selected.id}
               </p>
               <p className="admin-panel-note">
-                Adjustment processing is not configured yet. The owner must confirm whether these
-                actions change stored balances or only record adjustments.
+                {adjustmentAction === "bonus"
+                  ? "Bonus adds to the selected currency’s available balance."
+                  : "Penalty subtracts from the selected currency’s available balance. Locked funds cannot be used."}{" "}
+                Every adjustment is saved in transaction history and the audit log.
               </p>
               <UserAdjustmentForm
                 key={`${selected.id}-${adjustmentAction}`}
                 userId={selected.id}
                 action={adjustmentAction}
-                busy={false}
-                enabled={false}
-                onSubmit={() => {}}
+                balances={selected.balances}
+                busy={adjustmentMutation.isPending}
+                enabled={canManage}
+                saveError={adjustmentMutation.error?.message ?? ""}
+                onSubmit={(input) => adjustmentMutation.mutate(input)}
                 onCancel={() => setAdjustmentAction(null)}
               />
             </>

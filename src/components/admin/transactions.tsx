@@ -54,7 +54,9 @@ function TransactionRecords() {
         <div>
           <span className="admin-eyebrow">FINANCIAL MANAGEMENT</span>
           <h1>Transactions</h1>
-          <p>Actual deposit and withdrawal ledger events with server-generated CSV export.</p>
+          <p>
+            Actual deposits, withdrawals, bonuses and penalties with server-generated CSV export.
+          </p>
         </div>
         <button
           className="admin-primary admin-export"
@@ -80,7 +82,7 @@ function TransactionRecords() {
             label="Type"
             value={search.kind}
             onChange={(value) => update({ kind: value, page: 1 })}
-            options={["all", "deposit", "withdrawal"]}
+            options={["all", "deposit", "withdrawal", "bonus", "penalty"]}
           />
           <Filter
             label="Status"

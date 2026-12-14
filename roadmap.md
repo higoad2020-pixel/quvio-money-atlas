@@ -181,6 +181,6 @@
 
 # User bonus and penalty
 - [x] Add selected-user Bonus and Penalty forms with Amount, free-text Type and Payment system.
-- [ ] Save authorized, auditable adjustments with the owner's chosen balance effect. Waiting: owner's balance-effect answer.
-- [x] Verify input validation and mobile/desktop forms using a temporary admin account (164 tests pass); submission remains disabled.
+- [ ] Save authorized, auditable adjustments: Bonus credits and Penalty debits stored available balances.
+- [x] Verify input validation and mobile/desktop forms using a temporary admin account (164 tests pass); forms verified before balance processing.
 - [ ] Verify saving, permissions and persistence after the owner chooses the balance effect.

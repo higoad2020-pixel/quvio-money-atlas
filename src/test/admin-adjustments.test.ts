@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { adjustmentInputSchema } from "@/lib/admin-adjustments";
+import {
+  adjustmentInputSchema,
+  adjustmentBalancePreview,
+  adjustmentCurrency,
+} from "@/lib/admin-adjustments";
+import { transactionInput } from "@/lib/admin-finance";
 
 const input = {
   requestId: "00000000-0000-4000-8000-000000000001",
@@ -10,6 +15,26 @@ const input = {
   paymentSystem: "USDT BEP20",
 };
 describe("User bonus and penalty inputs", () => {
+  it("Bonus credits available balance", () => {
+    expect(adjustmentBalancePreview(10, "5", "bonus")).toEqual({ after: 15, insufficient: false });
+  });
+  it("Penalty debits available balance", () => {
+    expect(adjustmentBalancePreview(10, "5", "penalty")).toEqual({ after: 5, insufficient: false });
+  });
+  it("blocks penalties beyond available funds", () => {
+    expect(adjustmentBalancePreview(10, "11", "penalty")?.insufficient).toBe(true);
+  });
+  it.each([
+    ["USDT BEP20", "USDT"],
+    ["USDT TRC20", "USDT"],
+    ["BNB", "BNB"],
+    ["TRON TRX", "TRX"],
+  ])("maps %s to its stored currency", (system, currency) => {
+    expect(adjustmentCurrency(system!)).toBe(currency);
+  });
+  it.each(["bonus", "penalty"])("preserves %s transaction filters", (kind) => {
+    expect(transactionInput({ kind }).kind).toBe(kind);
+  });
   it.each(["bonus", "penalty"])(
     "accepts %s with amount, free-text type and payment system",
     (action) => {
