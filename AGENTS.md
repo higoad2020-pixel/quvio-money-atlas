@@ -72,3 +72,4 @@ use the editor.
 - Keep roles in protected user_roles and bootstrap manually, preventing self-promotion.
 - Keep admin Query options in src/lib/admin.queries.ts and filters in URL state, preserving loader caching and refreshed views.
 - Keep the four functional admin modules on role-checked live records and atomic ledger functions; investor fixtures never create them, and customer support uses persistent owner-only conversations.
+- Keep shared dialog panels opaque without fade animations, so page text never shows through account, financial or support dialogs; animate only the backdrop.
