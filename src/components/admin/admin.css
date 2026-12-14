@@ -9,11 +9,6 @@
 .admin-login button {
   cursor: pointer;
 }
-.admin-shell button:disabled,
-.admin-login button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
 .admin-shell a {
   text-decoration: none;
 }

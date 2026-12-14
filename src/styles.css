@@ -89,6 +89,9 @@
   --asset-orange: oklch(0.76 0.16 65);
   --asset-blue: oklch(0.72 0.11 270);
   --overlay: oklch(0 0 0 / 65%);
+  --disabled-button-surface: oklch(0.24 0 0);
+  --disabled-button-ink: oklch(0.62 0 0);
+  --disabled-button-border: oklch(0.38 0 0);
   --deposit-page: var(--background);
   --deposit-surface: var(--card);
   --deposit-soft: var(--secondary);
@@ -207,6 +210,30 @@ button {
 }
 button:disabled {
   cursor: not-allowed;
+}
+/* Override every button variant, including dialogs outside the admin shell.
+   Keep labels readable instead of fading the whole control into its backdrop. */
+button:disabled,
+button[aria-disabled="true"],
+[role="button"][aria-disabled="true"] {
+  background: var(--disabled-button-surface) !important;
+  color: var(--disabled-button-ink) !important;
+  border: 1px dashed var(--disabled-button-border) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  transform: none !important;
+  cursor: not-allowed !important;
+  transition: none !important;
+  animation: none !important;
+}
+button:disabled {
+  pointer-events: auto;
+}
+button[aria-disabled="true"],
+[role="button"][aria-disabled="true"] {
+  pointer-events: none;
 }
 button,
 a {
