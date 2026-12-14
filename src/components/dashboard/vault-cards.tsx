@@ -28,7 +28,7 @@ function VaultCard({ plan, onActivate }: { plan: VaultPlan; onActivate: (plan: V
       <div className="vault-rate"><strong>{plan.rate.toFixed(2)}%</strong><span>/ est. daily</span></div>
       <p className="vault-engine">Min {money(plan.minimum).replace(".00", "")} · {plan.engine}</p>
       <dl className="vault-projections">
-        <div><dt>Est. Daily Credit</dt><dd>+{money(preview.daily)}</dd></div>
+        <div><dt>Est. Daily Profit</dt><dd>+{money(preview.daily)}</dd></div>
         <div><dt>{plan.days}-Day Est. Profit</dt><dd className="positive">+{money(preview.profit)}</dd></div>
         <div><dt>Maturity Total</dt><dd className="positive">{money(preview.total)}</dd></div>
       </dl>
@@ -42,7 +42,7 @@ function VaultCard({ plan, onActivate }: { plan: VaultPlan; onActivate: (plan: V
           <input id={`vault-amount-${plan.id}`} aria-label={`${plan.name} deposit amount`} type="number" min={plan.minimum} step={plan.step} value={amount} aria-invalid={belowMinimum} aria-describedby={error ? `vault-error-${plan.id}` : undefined} onChange={(event) => { setAmount(event.target.value); setError(""); }} />
           <span>USDT</span>
         </div>
-        <div className="vault-control-heading vault-compound-heading"><label htmlFor={`vault-compound-${plan.id}`}>Compound</label><span className={compound > 0 ? "positive" : ""}>{compound}%</span></div>
+        <div className="vault-control-heading vault-compound-heading"><label htmlFor={`vault-compound-${plan.id}`}>Compound reinvest</label><span className={compound > 0 ? "positive" : ""}>{compound}%</span></div>
         <input id={`vault-compound-${plan.id}`} aria-label={`${plan.name} auto-compound percentage`} className="vault-compound-slider" type="range" min={0} max={100} step={5} value={compound} aria-valuetext={`${compound}% of daily profit reinvested`} style={{ background: `linear-gradient(to right, var(--primary) ${compound}%, var(--secondary) ${compound}%)` }} onChange={(event) => setCompound(Number(event.target.value))} />
         {error && <p className="investment-activation-error" id={`vault-error-${plan.id}`} role="alert">{error}</p>}
         <Button className="vault-cta" variant={recommended ? "default" : "outline"} onClick={activate}>{plan.action}<ArrowRight size={14} aria-hidden="true" /></Button>

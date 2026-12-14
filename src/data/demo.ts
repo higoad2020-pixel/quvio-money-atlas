@@ -353,10 +353,10 @@ export const vaultPlans = [
     features: ["4-Venue CEX Ask→Bid Routing", "Live Scanner & 5m Terminal", "Full Principal Returned at Day 8"] },
   { id: "pro", name: "Pro Convergence", number: "02", days: 16, rate: 3, minimum: 20, step: 1,
     engine: "CEX↔DEX + Triangular", action: "Activate Pro Vault",
-    features: ["All 6 Venues + 3-Leg Triangular Loops", "Priority Sub-18ms L2 Depth Routing", "Auto-Compounding & Zero-Fee Swap"] },
-  { id: "institutional", name: "Institutional Quant", number: "03", days: 24, rate: 3, minimum: 20, step: 1,
+    features: ["All 6 Venues + 3-Leg Triangular Loops", "Priority Sub-18ms L2 Depth Routing", "Full Principal Returned at Day 16"] },
+  { id: "institutional", name: "Institutional Quant", number: "03", days: 24, rate: 3.5, minimum: 20, step: 1,
     engine: "Full Multi-Strategy", action: "Activate Institutional",
-    features: ["Spot + Triangular + Perp Funding Arb", "Dedicated Edge Proxy & VIP Fee Rebates", "Priority Instant Withdrawals & Concierge"] },
+    features: ["Spot + Triangular + Perp Funding Arb", "Dedicated Edge Proxy & VIP Fee Rebates", "Full Principal Returned at Day 24"] },
 ] as const;
 export type VaultPlan = (typeof vaultPlans)[number];
 export function vaultPreview(plan: VaultPlan, amount: number, compound = 0, days: number = plan.days) {
