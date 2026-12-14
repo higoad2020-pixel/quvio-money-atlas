@@ -135,5 +135,5 @@
 
 # Three-tier vault replacement
 
- [x] Replace the crossed-out investment workspace with the supplied three vault cards.
- [x] Check tier estimates, minimum validation, paper activation, positions and desktop/phone layouts.
+- [x] Replace the crossed-out investment workspace with the supplied three vault cards.
+- [x] Check tier estimates, minimum validation, paper activation, positions and desktop/phone layouts.
