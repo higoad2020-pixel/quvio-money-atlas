@@ -33,6 +33,8 @@ use the editor.
 
 ## Dashboard architecture
 
+- Keep the uploaded positions ledger in `src/components/dashboard/your-positions.tsx`, using shared tier helpers and session state from Investments, so presentation changes never override confirmed rates or create real returns.
+
 - Render the supplied vault tiers in a dedicated dashboard module, with plans and projection helpers in src/data/demo.ts; use the selected tier for both estimates and paper positions so legacy duration formulas never affect vault figures.
 
 - Keep the reference-inspired Investments presentation in its own dashboard module; calculate previews only from user-supplied plans in src/data/demo.ts, with profit compounding driven solely by the user's own reinvest setting, leaving actual provider performance unavailable so estimates never imply executed returns.

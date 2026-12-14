@@ -137,3 +137,8 @@
 
 - [x] Replace the crossed-out investment workspace with the supplied three vault cards.
 - [x] Check tier estimates, minimum validation, paper activation, positions and desktop/phone layouts.
+
+# Your positions replacement
+
+- [x] Replace the crossed-out positions box with the uploaded vault-ledger presentation, preserving paper calculations.
+- [x] Verify activation, reinvest estimates, status navigation and desktop/phone layouts.

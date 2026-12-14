@@ -44,6 +44,20 @@ describe("Vault activation flow", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Minimum deposit for Starter Spot is $20.00 USDT");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
+  it("keeps the paper position estimate and reinvest setting when switching status views", async () => {
+    await renderInvestments();
+    fireEvent.click(screen.getByRole("button", { name: "Activate Starter Vault" }));
+    const ledger = within(screen.getByRole("region", { name: "Your positions" }));
+    const position = within(ledger.getByRole("article", { name: "Starter Spot paper position" }));
+    expect(position.getByText("$24.00")).toBeInTheDocument();
+    fireEvent.change(position.getByRole("slider", { name: "Compound reinvest" }), { target: { value: "100" } });
+    expect(position.getByText("$24.37")).toBeInTheDocument();
+    fireEvent.click(ledger.getByRole("link", { name: "Completed 0" }));
+    expect(await ledger.findByText("No completed investments")).toBeInTheDocument();
+    fireEvent.click(ledger.getByRole("link", { name: "Active 1" }));
+    expect(await ledger.findByText("$24.37")).toBeInTheDocument();
+    expect(ledger.getByRole("slider", { name: "Compound reinvest" })).toHaveValue("100");
+  });
   it("uses the new tier for the position and supports stopping it", async () => {
     await renderInvestments();
     fireEvent.click(screen.getByRole("button", { name: "Activate Pro Vault" }));

@@ -4435,27 +4435,46 @@ th {
 .deposit-side-note > svg { flex: none; margin-top: 1px; color: var(--deposit-warning); }
 
 /* Active position card, shown in Your positions after bot activation. */
+.positions-ledger { min-width: 0; }
+.positions-ledger > .section-heading { padding: 0; margin-bottom: 16px; flex-wrap: wrap; }
+.positions-ledger-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.positions-ledger-badge, .position-tier, .position-running { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--background); border-radius: 6px; padding: 5px 8px; font: 500 10px/1.5 var(--font-mono); color: var(--muted-foreground); }
+.positions-ledger-badge > span, .position-running > span { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--primary-light); }
+.positions-ledger .segmented { border-radius: 12px; font-family: var(--font-mono); }
+.positions-ledger .segmented a { border: 1px solid transparent; border-radius: 8px; }
+.positions-ledger .segmented a.active { border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+.positions-ledger-empty { padding: 32px 20px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 16px; color: var(--muted-foreground); }
+.positions-ledger-empty p { font: 12px/1.7 var(--font-mono); }
+.positions-ledger-empty > span { display: block; margin-top: 5px; font-size: 11px; }
 .position-card {
   display: grid;
-  gap: 16px;
-  margin-top: 18px;
-  padding: 20px;
-  border-radius: 10px;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 16px;
+  min-width: 0;
 }
 .position-card-head {
-  display: grid;
-  justify-items: end;
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
+.position-tier-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+.position-tier { color: var(--foreground); text-transform: uppercase; padding: 7px 10px; font-size: 11px; }
+.position-running { color: var(--primary-light); text-transform: uppercase; border-color: color-mix(in srgb, var(--primary) 35%, transparent); background: var(--accent); border-radius: 99px; }
+.position-deposit { display: grid; gap: 4px; text-align: right; margin-left: auto; }
 .position-card-kind {
   font-size: 10px;
   letter-spacing: 1.1px;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
-.position-card-head > strong {
-  font-size: 24px;
-  font-weight: 600;
+.position-deposit > strong {
+  font-size: 28px;
+  font-weight: 700;
 }
 .position-tiles {
   display: grid;
@@ -4468,7 +4487,7 @@ th {
   min-width: 0;
   padding: 13px 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--background);
 }
 .position-tile > span {
@@ -4488,6 +4507,7 @@ th {
   gap: 12px;
   margin-bottom: 8px;
   font-size: 10px;
+  font-family: var(--font-mono);
   color: var(--muted-foreground);
 }
 .position-progress-track,
@@ -4518,6 +4538,9 @@ th {
   gap: 18px;
   min-width: 0;
   padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
 }
 .position-foot-cell {
   display: grid;
@@ -4548,6 +4571,7 @@ th {
 .position-reinvest {
   margin-top: 2px;
 }
+.position-reinvest .vault-compound-slider { margin: 12px 0 6px; }
 @media (max-width: 736px) {
   .position-card {
     gap: 14px;
