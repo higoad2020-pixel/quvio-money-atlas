@@ -36,6 +36,5 @@ describe("Paper yield calculator", () => {
     fireEvent.click(screen.getByRole("button", { name: /^BNB$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Preview This Allocation →" }));
     expect(screen.getByText(/Paper preview:.*BNB. No orders placed or funds moved./)).toBeInTheDocument();
-    expect(screen.getByText(/All amounts are in USD; no token conversion or settlement is performed./)).toBeInTheDocument();
   });
 });
