@@ -225,6 +225,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 17px;
+  container-type: inline-size;
 }
 .admin-stat > div {
   display: flex;
@@ -241,9 +242,14 @@
   display: block;
   font: 500 28px var(--font-heading);
   margin: 13px 0 9px;
+  overflow-wrap: anywhere;
 }
 .admin-stat .unavailable {
   color: var(--muted-foreground);
+}
+.admin-stat .unavailable-text {
+  font-size: min(19px, 17cqi);
+  line-height: 1.4;
 }
 .admin-stat > span {
   font-size: 9px;

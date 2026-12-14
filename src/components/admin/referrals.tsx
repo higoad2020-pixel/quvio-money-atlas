@@ -219,7 +219,9 @@ function Stat({ label, value, note }: { label: string; value: string; note: stri
       <div>
         <h2>{label}</h2>
       </div>
-      <strong className={value === "Unavailable" ? "unavailable" : ""}>{value}</strong>
+      <strong className={value === "Unavailable" ? "unavailable unavailable-text" : ""}>
+        {value}
+      </strong>
       <span>{note}</span>
     </div>
   );
