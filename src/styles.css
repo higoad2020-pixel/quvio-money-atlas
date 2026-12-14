@@ -5122,8 +5122,15 @@ th {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .main-content.wide-gutters .deposit-entry-layout,
   .main-content.wide-gutters .withdraw-two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* With Payment Detail kept on the right, the form column gets narrow, so the
+   payment options list one per row instead of wrapping their labels. */
+@media (min-width: 737px) and (max-width: 1399.5px) {
+  .main-content.wide-gutters .deposit-method-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
