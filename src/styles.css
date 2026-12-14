@@ -1386,7 +1386,7 @@ td {
   display: none;
 }
 .withdraw-two-column {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 32.2%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, calc(32.2% + 30px));
 }
 .form-hint {
   font-size: 10px;
@@ -5122,9 +5122,6 @@ th {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .main-content.wide-gutters .withdraw-two-column {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* With Payment Detail kept on the right, the form column gets narrow, so the
@@ -5132,5 +5129,11 @@ th {
 @media (min-width: 737px) and (max-width: 1399.5px) {
   .main-content.wide-gutters .deposit-method-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .main-content.wide-gutters .withdraw-balance .balance-panel {
+    padding: 20px;
+  }
+  .main-content.wide-gutters .withdraw-balance .balance-panel > strong {
+    font-size: 20px;
   }
 }
