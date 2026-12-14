@@ -33,6 +33,8 @@ use the editor.
 
 ## Dashboard architecture
 
+- Keep the yield calculator in `src/components/dashboard/yield-calculator.tsx` and use `vaultPreview` with confirmed tiers; scope its styles so the uploaded document never overrides dashboard globals.
+
 - Keep the uploaded positions ledger in `src/components/dashboard/your-positions.tsx`, using shared tier helpers and session state from Investments, so presentation changes never override confirmed rates or create real returns.
 
 - Render the supplied vault tiers in a dedicated dashboard module, with plans and projection helpers in src/data/demo.ts; use the selected tier for both estimates and paper positions so legacy duration formulas never affect vault figures.

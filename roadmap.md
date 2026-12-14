@@ -142,3 +142,8 @@
 
 - [x] Replace the crossed-out positions box with the uploaded vault-ledger presentation, preserving paper calculations.
 - [x] Verify activation, reinvest estimates, status navigation and desktop/phone layouts.
+
+# Yield calculator
+
+- [x] Add the uploaded calculator below the paper-preview note using the confirmed vault plans.
+- [x] Verify estimates, amount controls, compounding, paper-only action and desktop/phone layouts.

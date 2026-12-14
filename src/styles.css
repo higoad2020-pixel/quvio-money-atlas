@@ -5017,6 +5017,57 @@ th {
 .vault-compound-slider:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; }
 .vault-cta { width: 100%; min-height: 44px; height: auto; padding: 10px 6px; font: 600 10px/1.5 var(--font-mono); text-transform: uppercase; white-space: normal; }
 .vault-paper-note { margin-top: 16px; font-size: 10px; line-height: 1.7; color: var(--muted-foreground); }
+.yield-calculator { margin-top: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); overflow: hidden; min-width: 0; }
+.yield-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border-bottom: 1px solid var(--border); background: var(--background); }
+.yield-eyebrow { color: var(--primary-light); font: 10px/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: 1px; }
+.yield-header h2 { font-size: 21px; font-weight: 700; margin-top: 4px; }
+.yield-tier-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 10px/1.6 var(--font-mono); text-transform: uppercase; color: var(--muted-foreground); }
+.yield-tier-label strong { color: var(--primary-light); border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border)); background: var(--accent); padding: 6px 9px; border-radius: 8px; }
+.yield-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 28px; align-items: start; }
+.yield-controls { display: grid; gap: 24px; min-width: 0; }
+.yield-amount-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.yield-amount-heading label, .yield-plans legend, .yield-options legend { font: 10px/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .7px; color: var(--muted-foreground); }
+.yield-amount-input { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--background); font-family: var(--font-mono); }
+.yield-amount-input input { width: 100px; min-width: 0; border: none; background: transparent; color: var(--primary-light); text-align: right; font: 600 14px var(--font-mono); appearance: textfield; }
+.yield-amount-input input:focus { outline: none; }
+.yield-amount-input:focus-within { outline: 2px solid var(--ring); }
+.yield-amount-input span { color: var(--muted-foreground); }
+.yield-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.yield-calculator button:not(.yield-footer button) { cursor: pointer; }
+.yield-presets button, .yield-plans button, .yield-rails button { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--background); color: var(--muted-foreground); font: 10px/1.6 var(--font-mono); }
+.yield-calculator button[aria-pressed="true"] { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); color: var(--primary-light); background: var(--accent); }
+.yield-plans legend { margin-bottom: 10px; }
+.yield-plans > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.yield-plans button { display: grid; gap: 4px; padding: 10px 6px; }
+.yield-plans button span { font-size: 9px; }
+.yield-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.yield-options fieldset, .yield-compound { min-width: 0; background: var(--background); border: 1px solid var(--border); padding: 14px; border-radius: 12px; }
+.yield-options legend { float: left; width: 100%; margin-bottom: 8px; font-size: 9px; }
+.yield-rails { display: flex; clear: both; gap: 5px; }
+.yield-rails button { flex: 1; min-width: 0; padding: 6px; }
+.yield-compound { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.yield-compound strong { display: block; font: 600 11px/1.6 var(--font-mono); }
+.yield-compound div > span { display: block; font: 9px/1.6 var(--font-mono); color: var(--muted-foreground); }
+.yield-compound button { width: 42px; height: 24px; flex-shrink: 0; padding: 3px; border-radius: 99px; border: 1px solid var(--border); background: var(--secondary); }
+.yield-compound button > span { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--muted-foreground); }
+.yield-compound button[aria-checked="true"] { background: var(--accent); border-color: var(--primary); }
+.yield-compound button[aria-checked="true"] > span { transform: translateX(18px); background: var(--primary-light); }
+.yield-output { min-width: 0; border: 1px solid var(--border); border-radius: 16px; padding: 22px; background: var(--background); }
+.yield-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); }
+.yield-kpis dt { color: var(--muted-foreground); font-size: 9px; text-transform: uppercase; line-height: 1.7; }
+.yield-kpis dd { margin-top: 5px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.yield-curve { margin: 20px 0; }
+.yield-curve > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font: 8px/1.6 var(--font-mono); color: var(--muted-foreground); margin-bottom: 8px; }
+.yield-curve strong { color: var(--primary-light); font-weight: 500; }
+.yield-curve svg { width: 100%; height: 144px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; }
+.yield-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.yield-footer > span { color: var(--muted-foreground); font: 9px/1.7 var(--font-mono); }
+.yield-footer strong { color: var(--foreground); }
+.yield-footer button { font-size: 11px; white-space: normal; }
+.yield-note, .yield-feedback { margin-top: 12px; font-size: 10px; line-height: 1.7; color: var(--muted-foreground); }
+.yield-feedback { color: var(--primary-light); }
+@media (max-width: 1100px) { .yield-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 736px) { .yield-header, .yield-body { padding: 18px; } .yield-header h2 { font-size: 18px; } .yield-options { grid-template-columns: minmax(0, 1fr); } .yield-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .yield-kpis > div:last-child { grid-column: 1 / -1; } .yield-output { padding: 16px; } }
 @media (max-width: 977.5px) {
   .quvio-vault-grid { gap: 12px; }
   .quvio-vault-card { padding: 20px 12px; }

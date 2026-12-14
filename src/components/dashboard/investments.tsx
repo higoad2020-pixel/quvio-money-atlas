@@ -5,6 +5,7 @@ import { PageHeading, Button } from "./shared";
 import { money, type VaultPlan } from "@/data/demo";
 import { VaultCards } from "./vault-cards";
 import { YourPositions, type ActivePosition } from "./your-positions";
+import { YieldCalculator } from "./yield-calculator";
 
 const route = getRouteApi("/investments");
 
@@ -24,6 +25,7 @@ export function InvestmentsPage() {
         description="Select investment term, enter the amount and Activate your AI-managed Arbitrage trading bot."
       />
       <VaultCards onActivate={activate} />
+      <YieldCalculator />
       {activeBot && (
         <div className="investment-activation-status" role="status">
           <span><CheckCircle2 size={17} /> Paper bot active</span>
