@@ -6,9 +6,13 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+import { AccountContext } from "@/components/auth/account-context";
 
 import appCss from "../styles.css?url";
 import { DashboardLayout } from "@/components/dashboard/layout";
@@ -130,13 +134,36 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const path = useRouterState({ select: s => s.location.pathname });
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [recovery, setRecovery] = useState(false);
+  useEffect(() => {
+    let active = true;
+    setRecovery(new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery");
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      setUser(session?.user ?? null);
+      setLoading(false);
+      if (event === "PASSWORD_RECOVERY") setRecovery(true);
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+        void router.invalidate();
+        if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+      }
+    });
+    void supabase.auth.getSession().then(({ data }) => {
+      if (active) { setUser(data.session?.user ?? null); setLoading(false); }
+    }).catch(() => { if (active) setLoading(false); });
+    return () => { active = false; subscription.unsubscribe(); };
+  }, [router, queryClient]);
+  const publicPage = path === "/" || path === "/auth" || path === "/reset-password";
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <DashboardLayout><Outlet /></DashboardLayout> breaks all child routes. */}
-      <DashboardLayout>
-        <Outlet />
-      </DashboardLayout>
+      <AccountContext.Provider value={{ user, loading, recovery }}>
+        {publicPage ? <Outlet /> : <DashboardLayout><Outlet /></DashboardLayout>}
+      </AccountContext.Provider>
     </QueryClientProvider>
   );
 }

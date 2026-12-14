@@ -42,7 +42,7 @@ use the editor.
 - Keep the reference-inspired Investments presentation in its own dashboard module; calculate previews only from user-supplied plans in src/data/demo.ts, with profit compounding driven solely by the user's own reinvest setting, leaving actual provider performance unavailable so estimates never imply executed returns.
 
 - Share Deposit and Withdraw payment cards in `src/components/dashboard/payment-methods.tsx`, because both pages must retain identical options, uploaded logos, and selection styling.
-- Keep the existing React/Vite TanStack file router; do not add backend handlers, because Phase 1 is client-side presentation only.
+- Keep the existing TanStack file router and demo-only financial logic; Lovable Cloud handles real accounts only, because sign-in must not imply real financial services.
 - Keep all illustrative financial fixtures in src/data/demo.ts, because demo values must never be confused with production records.
 - Share dashboard layout and presentation in src/components/dashboard; use individual route files for each page, because all navigation must be directly addressable.
 - Store filters and tab state in validated URL search parameters, because shared and refreshed links must preserve views.
@@ -60,3 +60,7 @@ use the editor.
 - Apply narrow-screen Scanner overrides inside both isolated documents, with scale-adjusted breakpoints and a host-requested height measurement, so cards, controls and full-content dialogs fit phone widths without changing market calculations.
 - Keep the uploaded Overview terminal in its own script-only sandbox with local styles and source-checked content sizing, so its polling and globals cannot affect either Scanner; label calculated results as paper estimates.
 - Measure embedded terminal and Scanner hosts' visible widths explicitly and request content sizing after host and viewport resizes, because percentage iframe sizing under zoom varies between mobile browsers.
+
+- Keep the uploaded public homepage in a script-only sandbox with precompiled local styles and source-checked navigation messages; credentials stay in native account forms.
+- Serve the public homepage at / and the preserved demo Overview at /overview, because marketing and dashboard must retain separate layouts.
+- Use one root auth-state subscriber and owner-only profiles for usernames; confirmation must finish before treating a sign-up as signed in.

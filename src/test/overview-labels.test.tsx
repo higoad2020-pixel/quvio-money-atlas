@@ -8,7 +8,7 @@ import { routeTree } from "@/routeTree.gen";
 async function renderOverview() {
   const router = createRouter({
     routeTree,
-    history: createMemoryHistory({ initialEntries: ["/"] }),
+    history: createMemoryHistory({ initialEntries: ["/overview"] }),
     context: { queryClient: new QueryClient() },
   });
 

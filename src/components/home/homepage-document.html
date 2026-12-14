@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quvio — Next-Gen AI Arbitrage &amp; Quantitative Vaults </title>
+
+
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+
+
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM — Pure Black, #262626 Hairline Borders, Emerald Telemetry
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #000000;
+      color: #f0fdf4;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Architectural dot-matrix backdrop for Hero */
+    .dot-backdrop {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+    }
+
+    .ambient-emerald {
+      background:
+        radial-gradient(ellipse 46% 36% at 75% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 72%),
+        radial-gradient(ellipse 38% 30% at 18% 8%, rgba(52, 211, 153, 0.08) 0%, transparent 70%);
+    }
+
+    /* Soft ambient backdrop glows for seamless section transitions */
+    .ambient-section-glow {
+      background: radial-gradient(
+        ellipse 60% 50% at 50% 0%,
+        rgba(16, 185, 129, 0.07) 0%,
+        rgba(16, 185, 129, 0.015) 48%,
+        transparent 76%
+      );
+    }
+
+    /* Mouse-tracking spotlight surface for Bento cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      background-color: #0a0a0a;
+      border: 1px solid #222222;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(52, 211, 153, 0.09),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: #343434;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Seamless marquee ticker */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 34s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Sleek range slider */
+    input[type='range'].modern-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #171717;
+      border: 1px solid #262626;
+      outline: none;
+    }
+    input[type='range'].modern-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #34d399;
+      border: 2px solid #000000;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+      cursor: pointer;
+    }
+    input[type='range'].modern-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #34d399;
+      border: 2px solid #000000;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+      cursor: pointer;
+    }
+
+    /* Hide native number spinners for clean calculator terminal input */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+
+    /* Custom sleek range slider for AI Arbitrage Yield Calculator */
+    input[type='range'].quvio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1a1a1a;
+      border: 1px solid #262626;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type='range'].quvio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #34d399;
+      border: 2px solid #000000;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type='range'].quvio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type='range'].quvio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #34d399;
+      border: 2px solid #000000;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+      cursor: pointer;
+    }
+
+    /* Subtle emerald highlight flash when live matrix prices refresh */
+    @keyframes tickPulse {
+      0% { background-color: rgba(16, 185, 129, 0.11); }
+      100% { background-color: transparent; }
+    }
+    .animate-tick {
+      animation: tickPulse 0.7s ease-out;
+    }
+
+    /* Animated flow pulses for 3-Step Execution Flow */
+    @keyframes dashFlowEmerald {
+      to { stroke-dashoffset: -28; }
+    }
+    .flow-dash-emerald {
+      stroke-dasharray: 6 8;
+      animation: dashFlowEmerald 1.15s linear infinite;
+    }
+
+    @keyframes bagBob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+    .bag-bob {
+      animation: bagBob 2.4s ease-in-out infinite;
+    }
+
+    /* Subtle dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 999px;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-top-3{top:-.75rem}.bottom-4{bottom:1rem}.left-0{left:0}.left-\[326px\]{left:326px}.right-0{right:0}.right-4{right:1rem}.right-5{right:1.25rem}.top-3{top:.75rem}.top-\[24px\]{top:24px}.top-\[94px\]{top:94px}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.col-span-3{grid-column:span 3/span 3}.mx-auto{margin-left:auto;margin-right:auto}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-3\.5{margin-bottom:.875rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-3\.5{height:.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[148px\]{height:148px}.h-auto{height:auto}.h-full{height:100%}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-24{width:6rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[186px\]{width:186px}.w-\[428px\]{width:428px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-\[1080px\]{max-width:1080px}.max-w-\[1280px\]{max-width:1280px}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-x-0{--tw-translate-x:0px}.translate-x-0,.translate-x-5{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-5{--tw-translate-x:1.25rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-\[\#171717\]>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(23 23 23/var(--tw-divide-opacity,1))}.divide-\[\#1a1a1a\]>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(26 26 26/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#181818\]{--tw-border-opacity:1;border-color:rgb(24 24 24/var(--tw-border-opacity,1))}.border-\[\#191919\]{--tw-border-opacity:1;border-color:rgb(25 25 25/var(--tw-border-opacity,1))}.border-\[\#1a1a1a\]{--tw-border-opacity:1;border-color:rgb(26 26 26/var(--tw-border-opacity,1))}.border-\[\#1c1c1c\]{--tw-border-opacity:1;border-color:rgb(28 28 28/var(--tw-border-opacity,1))}.border-\[\#1d1d1d\]{--tw-border-opacity:1;border-color:rgb(29 29 29/var(--tw-border-opacity,1))}.border-\[\#1f1f1f\]{--tw-border-opacity:1;border-color:rgb(31 31 31/var(--tw-border-opacity,1))}.border-\[\#202020\]{--tw-border-opacity:1;border-color:rgb(32 32 32/var(--tw-border-opacity,1))}.border-\[\#222222\]{--tw-border-opacity:1;border-color:rgb(34 34 34/var(--tw-border-opacity,1))}.border-\[\#242424\]{--tw-border-opacity:1;border-color:rgb(36 36 36/var(--tw-border-opacity,1))}.border-\[\#262626\]{--tw-border-opacity:1;border-color:rgb(38 38 38/var(--tw-border-opacity,1))}.border-emerald-400\/40{border-color:rgba(52,211,153,.4)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/35{border-color:rgba(16,185,129,.35)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-emerald-500\/45{border-color:rgba(16,185,129,.45)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-emerald-500\/55{border-color:rgba(16,185,129,.55)}.border-emerald-500\/60{border-color:rgba(16,185,129,.6)}.border-emerald-500\/65{border-color:rgba(16,185,129,.65)}.border-transparent{border-color:transparent}.bg-\[\#070707\]{--tw-bg-opacity:1;background-color:rgb(7 7 7/var(--tw-bg-opacity,1))}.bg-\[\#080808\]{--tw-bg-opacity:1;background-color:rgb(8 8 8/var(--tw-bg-opacity,1))}.bg-\[\#090909\]{--tw-bg-opacity:1;background-color:rgb(9 9 9/var(--tw-bg-opacity,1))}.bg-\[\#0a0a0a\]{--tw-bg-opacity:1;background-color:rgb(10 10 10/var(--tw-bg-opacity,1))}.bg-\[\#0a0a0a\]\/85{background-color:hsla(0,0%,4%,.85)}.bg-\[\#0d0d0d\]{--tw-bg-opacity:1;background-color:rgb(13 13 13/var(--tw-bg-opacity,1))}.bg-\[\#151515\]{--tw-bg-opacity:1;background-color:rgb(21 21 21/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/45{background-color:rgba(0,0,0,.45)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-black\/95{background-color:rgba(0,0,0,.95)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-500\/25{background-color:rgba(16,185,129,.25)}.bg-neutral-500{--tw-bg-opacity:1;background-color:rgb(115 115 115/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-emerald-300{--tw-gradient-from:#6ee7b7 var(--tw-gradient-from-position);--tw-gradient-to:rgba(110,231,183,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-emerald-400{--tw-gradient-to:rgba(52,211,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#34d399 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-green-500{--tw-gradient-to:#22c55e var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-14{padding-bottom:3.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.06\]{line-height:1.06}.leading-\[1\.12\]{line-height:1.12}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-400\/90{color:rgba(52,211,153,.9)}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245/var(--tw-text-opacity,1))}.text-neutral-100{--tw-text-opacity:1;color:rgb(245 245 245/var(--tw-text-opacity,1))}.text-neutral-200{--tw-text-opacity:1;color:rgb(229 229 229/var(--tw-text-opacity,1))}.text-neutral-300{--tw-text-opacity:1;color:rgb(212 212 212/var(--tw-text-opacity,1))}.text-neutral-400{--tw-text-opacity:1;color:rgb(163 163 163/var(--tw-text-opacity,1))}.text-neutral-500{--tw-text-opacity:1;color:rgb(115 115 115/var(--tw-text-opacity,1))}.text-neutral-600{--tw-text-opacity:1;color:rgb(82 82 82/var(--tw-text-opacity,1))}.text-neutral-700{--tw-text-opacity:1;color:rgb(64 64 64/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-85{opacity:.85}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_14px_rgba\(16\2c 185\2c 129\2c 0\.45\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_14px_rgba\(16\2c 185\2c 129\2c 0\.45\)\]{--tw-shadow:0 0 14px rgba(16,185,129,.45);--tw-shadow-colored:0 0 14px var(--tw-shadow-color)}.shadow-\[0_0_20px_rgba\(16\2c 185\2c 129\2c 0\.28\)\]{--tw-shadow:0 0 20px rgba(16,185,129,.28);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(16\2c 185\2c 129\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(16,185,129,.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_22px_rgba\(16\2c 185\2c 129\2c 0\.28\)\]{--tw-shadow:0 0 22px rgba(16,185,129,.28);--tw-shadow-colored:0 0 22px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_24px_rgba\(16\2c 185\2c 129\2c 0\.16\)\]{--tw-shadow:0 0 24px rgba(16,185,129,.16);--tw-shadow-colored:0 0 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_24px_rgba\(16\2c 185\2c 129\2c 0\.2\)\]{--tw-shadow:0 0 24px rgba(16,185,129,.2);--tw-shadow-colored:0 0 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_24px_rgba\(16\2c 185\2c 129\2c 0\.28\)\]{--tw-shadow:0 0 24px rgba(16,185,129,.28);--tw-shadow-colored:0 0 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_28px_rgba\(16\2c 185\2c 129\2c 0\.3\)\]{--tw-shadow:0 0 28px rgba(16,185,129,.3);--tw-shadow-colored:0 0 28px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_32px_rgba\(16\2c 185\2c 129\2c 0\.12\)\]{--tw-shadow:0 0 32px rgba(16,185,129,.12);--tw-shadow-colored:0 0 32px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_54px_rgba\(16\2c 185\2c 129\2c 0\.12\)\]{--tw-shadow:0 0 54px rgba(16,185,129,.12);--tw-shadow-colored:0 0 54px var(--tw-shadow-color)}.shadow-\[0_0_54px_rgba\(16\2c 185\2c 129\2c 0\.12\)\],.shadow-\[0_0_8px_\#34d399\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_\#34d399\]{--tw-shadow:0 0 8px #34d399;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_12px_36px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 12px 36px rgba(0,0,0,.85);--tw-shadow-colored:0 12px 36px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_14px_36px_rgba\(0\2c 0\2c 0\2c 0\.75\)\]{--tw-shadow:0 14px 36px rgba(0,0,0,.75);--tw-shadow-colored:0 14px 36px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_18px_50px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 18px 50px rgba(0,0,0,.85);--tw-shadow-colored:0 18px 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_22px_60px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 22px 60px rgba(0,0,0,.85);--tw-shadow-colored:0 22px 60px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_24px_70px_rgba\(0\2c 0\2c 0\2c 0\.7\)\]{--tw-shadow:0 24px 70px rgba(0,0,0,.7);--tw-shadow-colored:0 24px 70px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_24px_70px_rgba\(0\2c 0\2c 0\2c 0\.75\)\]{--tw-shadow:0 24px 70px rgba(0,0,0,.75);--tw-shadow-colored:0 24px 70px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_24px_70px_rgba\(0\2c 0\2c 0\2c 0\.8\)\]{--tw-shadow:0 24px 70px rgba(0,0,0,.8);--tw-shadow-colored:0 24px 70px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_28px_80px_rgba\(0\2c 0\2c 0\2c 0\.8\)\]{--tw-shadow:0 28px 80px rgba(0,0,0,.8);--tw-shadow-colored:0 28px 80px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_28px_80px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 28px 80px rgba(0,0,0,.85);--tw-shadow-colored:0 28px 80px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_8px_28px_rgba\(0\2c 0\2c 0\2c 0\.5\)\]{--tw-shadow:0 8px 28px rgba(0,0,0,.5);--tw-shadow-colored:0 8px 28px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-emerald-500\/30 ::-moz-selection{background-color:rgba(16,185,129,.3)}.selection\:bg-emerald-500\/30 ::selection{background-color:rgba(16,185,129,.3)}.selection\:text-emerald-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:text-emerald-200 ::selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:bg-emerald-500\/30::-moz-selection{background-color:rgba(16,185,129,.3)}.selection\:bg-emerald-500\/30::selection{background-color:rgba(16,185,129,.3)}.selection\:text-emerald-200::-moz-selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:text-emerald-200::selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.focus-within\:border-emerald-500\/50:focus-within{border-color:rgba(16,185,129,.5)}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#262626\]:hover{--tw-border-opacity:1;border-color:rgb(38 38 38/var(--tw-border-opacity,1))}.hover\:border-\[\#323232\]:hover{--tw-border-opacity:1;border-color:rgb(50 50 50/var(--tw-border-opacity,1))}.hover\:border-\[\#343434\]:hover{--tw-border-opacity:1;border-color:rgb(52 52 52/var(--tw-border-opacity,1))}.hover\:border-\[\#3a3a3a\]:hover{--tw-border-opacity:1;border-color:rgb(58 58 58/var(--tw-border-opacity,1))}.hover\:border-\[\#404040\]:hover{--tw-border-opacity:1;border-color:rgb(64 64 64/var(--tw-border-opacity,1))}.hover\:border-emerald-500\/45:hover{border-color:rgba(16,185,129,.45)}.hover\:bg-\[\#0e0e0e\]:hover{--tw-bg-opacity:1;background-color:rgb(14 14 14/var(--tw-bg-opacity,1))}.hover\:bg-\[\#0f0f0f\]:hover{--tw-bg-opacity:1;background-color:rgb(15 15 15/var(--tw-bg-opacity,1))}.hover\:bg-\[\#141414\]:hover{--tw-bg-opacity:1;background-color:rgb(20 20 20/var(--tw-bg-opacity,1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:text-emerald-300:hover{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:border-emerald-500\/50{border-color:rgba(16,185,129,.5)}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:mb-10{margin-bottom:2.5rem}.sm\:inline-block{display:inline-block}.sm\:inline-flex{display:inline-flex}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:py-12{padding-top:3rem}.sm\:pb-12,.sm\:py-12{padding-bottom:3rem}.sm\:pb-16{padding-bottom:4rem}.sm\:pb-5{padding-bottom:1.25rem}.sm\:pt-14{padding-top:3.5rem}.sm\:pt-16{padding-top:4rem}.sm\:pt-4{padding-top:1rem}.sm\:pt-7{padding-top:1.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-3{grid-column:span 3/span 3}.md\:col-span-5{grid-column:span 5/span 5}.md\:col-span-7{grid-column:span 7/span 7}.md\:block{display:block}.md\:grid{display:grid}.md\:hidden{display:none}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:justify-start{justify-content:flex-start}.md\:gap-3{gap:.75rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-end{align-items:flex-end}.lg\:justify-end{justify-content:flex-end}.lg\:gap-10{gap:2.5rem}.lg\:self-auto{align-self:auto}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-\[42px\]{font-size:42px}}@media (min-width:1280px){.xl\:flex{display:flex}.xl\:text-\[56px\]{font-size:56px}}</style><style>.home-paused *{animation-play-state:paused!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body{min-height:100vh}</style></head>
+
+<body class="bg-black text-emerald-50 selection:bg-emerald-500/30 selection:text-emerald-200">
+<div class="bg-[#0a0a0a] border-b border-[#262626] px-4 py-2 flex flex-wrap justify-center items-center gap-3 text-xs text-neutral-400"><strong class="text-emerald-400">DEMO EXPERIENCE</strong> Accounts are real. Vault rates and strategy features are paper estimates, not verified performance. No funds move.<button id="pauseHomepage" class="border border-[#262626] rounded px-2 py-1" type="button">Pause live updates</button></div>
+  <!-- =========================================================================
+       1. LIVE MULTI-EXCHANGE TICKER RIBBON (TOP EDGE)
+       ========================================================================= -->
+  <div class="w-full bg-black/95 overflow-hidden py-2">
+    <div id="liveTickerTrack" class="ticker-track font-mono text-[11px] tabular-nums text-neutral-400">
+      <!-- Dynamically populated with live Ask -> Bid quotes -->
+      <div class="flex items-center gap-6 px-4">
+        <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> QUVIO LIVE FEED</span>
+        <span>BTC/USDT · Syncing Binance / OKX / Bybit / Coinbase...</span>
+        <span>ETH/USDT · Real-Time Ask→Bid Matrix</span>
+        <span>SOL/USDT · Sub-18ms Pre-Funded Routing</span>
+        <span>SETTLEMENT · USDT (TRC20/BEP20) · BNB · TRX</span>
+      </div>
+      <div class="flex items-center gap-6 px-4" aria-hidden="true">
+        <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> QUVIO LIVE FEED</span>
+        <span>BTC/USDT · Syncing Binance / OKX / Bybit / Coinbase...</span>
+        <span>ETH/USDT · Real-Time Ask→Bid Matrix</span>
+        <span>SOL/USDT · Sub-18ms Pre-Funded Routing</span>
+        <span>SETTLEMENT · USDT (TRC20/BEP20) · BNB · TRX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. FLOATING GLASS NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6 lg:px-8 pt-2">
+    <div class="max-w-[1280px] mx-auto rounded-2xl bg-[#0a0a0a]/85 backdrop-blur-xl border border-[#222222] px-4 sm:px-5 h-14 flex items-center justify-between gap-4 shadow-[0_18px_50px_rgba(0,0,0,0.85)]">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-8 h-8 rounded-xl bg-black border border-[#262626] group-hover:border-emerald-500/50 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2.5 20 7 20 17 12 21.5 4 17 4 7 12 2.5" />
+            <circle cx="12" cy="12" r="2.8" />
+            <path d="M14.3 14.3L18.8 18.8" />
+          </svg>
+        </div>
+        <span class="font-bold text-sm sm:text-base tracking-tight text-white">QUVIO</span>
+        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/35 font-mono text-[9px] font-semibold text-emerald-400 uppercase tracking-wider">
+          v2.4 QUANT
+        </span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-neutral-400" aria-label="Primary navigation">
+        <a href="#strategies" class="hover:text-white transition-colors">Strategies</a>
+        <a href="#architecture" class="hover:text-white transition-colors">How It Works</a>
+        <a href="#vaults" class="hover:text-white transition-colors">AI Vaults</a>
+        <a href="#calculator" class="hover:text-white transition-colors">Calculator</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black border border-[#262626] font-mono text-[10px] text-neutral-400">
+          <span id="headerStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span id="headerStatusText" class="tabular-nums">SYNCING</span>
+        </div>
+
+        <button
+          type="button"
+          data-open-auth="signin"
+          class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl bg-black hover:bg-[#141414] border border-[#262626] text-xs font-semibold text-neutral-300 hover:text-white cursor-pointer transition-colors"
+        >
+          Sign In
+        </button>
+
+        <button
+          type="button"
+          data-open-auth="signup"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold cursor-pointer transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+        >
+          <span>Launch App</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 17L17 7M9 7h8v8" />
+          </svg>
+        </button>
+
+        <button
+          id="mobileToggleBtn"
+          type="button"
+          class="lg:hidden p-1.5 rounded-lg bg-black border border-[#262626] text-neutral-300 cursor-pointer"
+          aria-label="Toggle menu"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden max-w-[1280px] mx-auto mt-2 rounded-2xl bg-[#0a0a0a] border border-[#262626] p-4 space-y-2.5 shadow-2xl">
+      <a href="#strategies" class="mobile-link block py-1.5 text-sm text-neutral-300 hover:text-emerald-300">Strategies</a>
+      <a href="#architecture" class="mobile-link block py-1.5 text-sm text-neutral-300 hover:text-emerald-300">How It Works</a>
+      <a href="#vaults" class="mobile-link block py-1.5 text-sm text-neutral-300 hover:text-emerald-300">AI Vaults</a>
+      <a href="#calculator" class="mobile-link block py-1.5 text-sm text-neutral-300 hover:text-emerald-300">Calculator</a>
+      <a href="#faq" class="mobile-link block py-1.5 text-sm text-neutral-300 hover:text-emerald-300">FAQ</a>
+      <div class="pt-2 border-t border-[#1f1f1f] flex gap-2">
+        <button type="button" data-open-auth="signin" class="flex-1 py-2 rounded-xl bg-black border border-[#262626] text-xs font-semibold text-neutral-200 cursor-pointer">Sign In</button>
+        <button type="button" data-open-auth="signup" class="flex-1 py-2 rounded-xl bg-emerald-500 text-black text-xs font-bold cursor-pointer">Launch App</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="bg-black">
+    <!-- =========================================================================
+         3. ASYMMETRIC SPLIT HERO — EDITORIAL COPY + LIVE 3-TAB COMMAND DECK
+         ========================================================================= -->
+    <section class="relative pt-10 sm:pt-16 pb-14 sm:pb-22 overflow-hidden">
+      <div class="dot-backdrop absolute inset-0 pointer-events-none"></div>
+      <div class="ambient-emerald absolute inset-0 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- LEFT COLUMN (6 cols): Headline, Value Prop & Quick Capital Preview -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#262626]">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+              <span class="font-mono text-[11px] text-neutral-300">
+                INSTITUTIONAL AI ARBITRAGE · <span class="text-emerald-400">DELTA-NEUTRAL EXECUTION</span>
+              </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-extrabold tracking-tight text-white leading-[1.06]">
+              Capture Market
+              <span class="block bg-gradient-to-r from-emerald-300 via-emerald-400 to-green-500 bg-clip-text text-transparent">
+                Inefficiencies
+              </span>
+              While You Sleep.
+            </h1>
+
+            <p class="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-xl">
+              Quvio’s autonomous 4-agent convergence engine scans real-time Ask→Bid dislocations across <strong class="text-neutral-200 font-medium">Binance, OKX, Bybit, Kraken, Coinbase &amp; DEX liquidity</strong>—executing hedged dual-leg arbitrage without betting on market direction.
+            </p>
+
+            <!-- Primary Hero Actions -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                data-open-auth="signup"
+                class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs sm:text-sm tracking-tight cursor-pointer transition-all shadow-[0_0_24px_rgba(16,185,129,0.28)]"
+              >
+                Launch App →
+              </button>
+              <a
+                href="#vaults"
+                class="px-5 py-3 rounded-xl bg-[#0a0a0a] hover:bg-[#141414] border border-[#262626] text-xs sm:text-sm font-semibold text-neutral-200 hover:text-white transition-colors"
+              >
+                Explore AI Vaults
+              </a>
+            </div>
+
+            <!-- Proof Strip -->
+            <div class="grid grid-cols-3 gap-3 pt-1 max-w-xl">
+              <div class="rounded-xl bg-[#080808] border border-[#222222] px-3 py-2.5">
+                <div class="font-mono text-base sm:text-lg font-bold text-white tabular-nums">&lt;18ms</div>
+                <div class="font-mono text-[10px] text-neutral-500 mt-0.5">Dual-Leg Route</div>
+              </div>
+              <div class="rounded-xl bg-[#080808] border border-[#222222] px-3 py-2.5">
+                <div class="font-mono text-base sm:text-lg font-bold text-emerald-400 tabular-nums">Δ 0.0%</div>
+                <div class="font-mono text-[10px] text-neutral-500 mt-0.5">Net Market Bias</div>
+              </div>
+              <div class="rounded-xl bg-[#080808] border border-[#222222] px-3 py-2.5">
+                <div class="font-mono text-base sm:text-lg font-bold text-white tabular-nums">24/7</div>
+                <div class="font-mono text-[10px] text-neutral-500 mt-0.5">USDT / BNB / TRX</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN (6 cols): INTERACTIVE 3-TAB LIVE COMMAND DECK -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-[#0a0a0a] border border-[#262626] shadow-[0_28px_80px_rgba(0,0,0,0.85)] overflow-hidden">
+              <!-- Command Deck Top Bar + Tab Switcher -->
+              <div class="px-4 py-3 border-b border-[#1f1f1f] bg-black/70 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5" role="tablist" aria-label="Command deck views">
+                  <button
+                    type="button"
+                    data-deck-tab="tape"
+                    class="deck-tab-btn px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/45 font-mono text-[11px] font-semibold text-emerald-300 cursor-pointer"
+                  >
+                    Live Arb Tape
+                  </button>
+                  <button
+                    type="button"
+                    data-deck-tab="curve"
+                    class="deck-tab-btn px-2.5 py-1 rounded-lg bg-transparent border border-transparent hover:border-[#262626] font-mono text-[11px] font-semibold text-neutral-400 hover:text-white cursor-pointer"
+                  >
+                    5m Spread Chart
+                  </button>
+                  <button
+                    type="button"
+                    data-deck-tab="consensus"
+                    class="deck-tab-btn px-2.5 py-1 rounded-lg bg-transparent border border-transparent hover:border-[#262626] font-mono text-[11px] font-semibold text-neutral-400 hover:text-white cursor-pointer"
+                  >
+                    AI Consensus
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1.5 font-mono text-[10px] text-neutral-400">
+                  <span id="deckLiveDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span id="deckVenueBadge">CONNECTING</span>
+                </div>
+              </div>
+
+              <!-- DECK TAB 1: LIVE REAL-TIME ASK->BID TAPE -->
+              <div id="deckPanelTape" class="p-4 space-y-3">
+                <div class="grid grid-cols-2 gap-2.5 font-mono">
+                  <div class="rounded-xl bg-black border border-[#262626] p-3">
+                    <div class="text-[10px] text-neutral-500 uppercase">Best Observed Gap</div>
+                    <div id="deckTopSpread" class="text-lg font-bold text-emerald-400 tabular-nums mt-0.5">--</div>
+                    <div id="deckTopRoute" class="text-[10px] text-neutral-500 truncate mt-0.5">Awaiting live quotes...</div>
+                  </div>
+                  <div class="rounded-xl bg-black border border-[#262626] p-3">
+                    <div class="text-[10px] text-neutral-500 uppercase">Active Venues</div>
+                    <div id="deckOnlineCount" class="text-lg font-bold text-white tabular-nums mt-0.5">0 / 4</div>
+                    <div id="deckLastSync" class="text-[10px] text-neutral-500 tabular-nums mt-0.5">Sync: --:--:--</div>
+                  </div>
+                </div>
+
+                <!-- Live Quote Rows -->
+                <div class="rounded-xl bg-black border border-[#262626] divide-y divide-[#1a1a1a] font-mono text-xs" id="deckTapeRows">
+                  <div class="p-5 text-center text-neutral-500 text-[11px]">
+                    Querying public orderbooks on Binance, OKX, Bybit &amp; Coinbase...
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500 pt-1">
+                  <span>100% Real Public Exchange Tickers</span>
+                  <span class="text-emerald-400">Refresh: 4s</span>
+                </div>
+              </div>
+
+              <!-- DECK TAB 2: LIVE 5-MINUTE SPREAD TELEMETRY CANVAS -->
+              <div id="deckPanelCurve" class="hidden p-4 space-y-3">
+                <div class="flex items-center justify-between font-mono text-[11px]">
+                  <span class="text-neutral-400">REAL-TIME BEST SPREAD % TRACE</span>
+                  <span id="deckCanvasReadout" class="text-emerald-400 font-semibold tabular-nums">--</span>
+                </div>
+                <div class="w-full h-56 rounded-xl bg-black border border-[#262626] overflow-hidden p-1">
+                  <canvas id="deckSpreadCanvas" class="w-full h-full"></canvas>
+                </div>
+                <div class="grid grid-cols-3 gap-2 font-mono text-[10px] text-center">
+                  <div class="rounded-lg bg-black border border-[#262626] py-2">
+                    <div class="text-neutral-500">SESSION PEAK</div>
+                    <div id="deckPeakVal" class="text-emerald-400 font-bold mt-0.5 tabular-nums">--</div>
+                  </div>
+                  <div class="rounded-lg bg-black border border-[#262626] py-2">
+                    <div class="text-neutral-500">SAMPLES</div>
+                    <div id="deckSamplesVal" class="text-white font-bold mt-0.5 tabular-nums">0</div>
+                  </div>
+                  <div class="rounded-lg bg-black border border-[#262626] py-2">
+                    <div class="text-neutral-500">MODE</div>
+                    <div class="text-emerald-300 font-bold mt-0.5">LIVE FEED</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DECK TAB 3: 4-AGENT AI CONSENSUS READINESS -->
+              <div id="deckPanelConsensus" class="hidden p-4 space-y-3">
+                <div class="rounded-xl bg-black border border-[#262626] p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-mono text-[10px] text-neutral-500 uppercase">CONVERGENCE QUORUM</div>
+                    <div id="deckQuorumLabel" class="font-mono text-base font-bold text-emerald-400 mt-0.5">4 / 4 AGENTS ONLINE</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 font-mono text-[10px] text-emerald-300 font-bold">
+                    ARMED
+                  </span>
+                </div>
+
+                <div class="space-y-2 font-mono text-xs">
+                  <div class="rounded-xl bg-black border border-[#262626] p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-white font-semibold">01 · Signal Discovery Agent</div>
+                      <div class="text-[10px] text-neutral-500 mt-0.5">Monitors cross-exchange Bid/Ask gaps</div>
+                    </div>
+                    <span class="text-emerald-400 text-[10px] font-bold">● ACTIVE</span>
+                  </div>
+                  <div class="rounded-xl bg-black border border-[#262626] p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-white font-semibold">02 · L2 Depth &amp; Risk Auditor</div>
+                      <div class="text-[10px] text-neutral-500 mt-0.5">Walks 20 book levels for VWAP slippage</div>
+                    </div>
+                    <span class="text-emerald-400 text-[10px] font-bold">● VERIFIED</span>
+                  </div>
+                  <div class="rounded-xl bg-black border border-[#262626] p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-white font-semibold">03 · Dual-Leg Atomic Router</div>
+                      <div class="text-[10px] text-neutral-500 mt-0.5">Simultaneous pre-funded Buy &amp; Sell fills</div>
+                    </div>
+                    <span class="text-emerald-400 text-[10px] font-bold">● READY</span>
+                  </div>
+                  <div class="rounded-xl bg-black border border-[#262626] p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-white font-semibold">04 · Volatility Circuit Breaker</div>
+                      <div class="text-[10px] text-neutral-500 mt-0.5">Halts routing if spread slips below fee floor</div>
+                    </div>
+                    <span class="text-emerald-400 text-[10px] font-bold">● GUARDED</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. INTERACTIVE STRATEGY EXPLORER (SPOT / TRIANGULAR / PERP FUNDING)
+         ========================================================================= -->
+    <section id="strategies" class="relative pt-10 sm:pt-14 pb-4 sm:pb-5 bg-black">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              MULTI-STRATEGY CORE
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-2">
+              Three Automated Arbitrage Engines
+            </h2>
+          </div>
+
+          <!-- Strategy Switcher Pills -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-[#0a0a0a] border border-[#222222] font-mono text-xs self-start lg:self-auto shadow-[0_8px_28px_rgba(0,0,0,0.5)]" role="tablist" aria-label="Arbitrage strategy modes">
+            <button type="button" data-strat="spot" class="strat-btn px-3.5 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-semibold cursor-pointer">
+              CEX ↔ DEX Spot
+            </button>
+            <button type="button" data-strat="tri" class="strat-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white cursor-pointer">
+              Triangular Loop
+            </button>
+            <button type="button" data-strat="funding" class="strat-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white cursor-pointer">
+              Perp Funding
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Strategy Blueprint Card -->
+        <div class="spotlight-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-[0_24px_70px_rgba(0,0,0,0.7)]">
+          <div class="lg:col-span-6 space-y-4">
+            <span id="stratTag" class="inline-block px-2.5 py-1 rounded-md bg-black border border-[#222222] font-mono text-[10px] uppercase tracking-widest text-emerald-400">
+              ENGINE 01 · SPATIAL ARBITRAGE
+            </span>
+            <h3 id="stratTitle" class="text-xl sm:text-2xl font-bold text-white">
+              Cross-Exchange Spot Dislocation Capture
+            </h3>
+            <p id="stratDesc" class="text-sm text-neutral-400 leading-relaxed">
+              Simultaneously buys the lowest Ask on one liquid venue (e.g., OKX or Binance) and sells the highest Bid on another (e.g., Bybit, Coinbase, or DEX pools) using pre-positioned balances—illustrating lower transfer latency, while execution and market risks remain.
+            </p>
+
+            <div class="grid grid-cols-3 gap-2.5 pt-2 font-mono">
+              <div class="rounded-xl bg-black border border-[#202020] p-3.5">
+                <div class="text-[10px] text-neutral-500">EXECUTION</div>
+                <div id="stratMetric1" class="text-sm font-bold text-emerald-400 mt-0.5">&lt; 18ms</div>
+              </div>
+              <div class="rounded-xl bg-black border border-[#202020] p-3.5">
+                <div class="text-[10px] text-neutral-500">EXPOSURE</div>
+                <div id="stratMetric2" class="text-sm font-bold text-white mt-0.5">Delta-Neutral</div>
+              </div>
+              <div class="rounded-xl bg-black border border-[#202020] p-3.5">
+                <div class="text-[10px] text-neutral-500">DEPTH CHECK</div>
+                <div id="stratMetric3" class="text-sm font-bold text-emerald-300 mt-0.5">20-Lvl L2</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Execution Route Diagram -->
+          <div class="lg:col-span-6 rounded-2xl bg-black border border-[#202020] p-5 space-y-3 font-mono">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-neutral-500 pb-2.5 border-b border-[#181818]">
+              <span>EXECUTION BLUEPRINT</span>
+              <span id="stratFlowBadge" class="text-emerald-400 font-semibold">ATOMIC DUAL-LEG</span>
+            </div>
+            <div id="stratDiagram" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4B. LIVE MULTI-EXCHANGE ASK -> BID MATRIX (100% REAL PUBLIC TICKERS)
+         ========================================================================= -->
+    <section id="live-scanner" class="pt-3 sm:pt-4 pb-12 sm:pb-16 bg-black" aria-label="Live Multi-Exchange Ask to Bid Matrix">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-100">
+              LIVE MULTI-EXCHANGE ASK → BID MATRIX
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#0d0d0d] border border-[#242424] font-mono text-[10px] sm:text-[11px] text-emerald-400/90">
+              Real Public Tickers
+            </span>
+          </div>
+          <span id="liveMatrixTimestamp" class="font-mono text-[11px] text-neutral-500 tabular-nums">
+            Last sync: --:--:--
+          </span>
+        </div>
+
+        <!-- Responsive Live Arbitrage Matrix Card -->
+        <div class="rounded-2xl bg-[#0a0a0a] border border-[#222222] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.8)]">
+          <!-- Desktop Table Header -->
+          <div class="hidden md:grid grid-cols-12 gap-3 px-4 sm:px-6 py-3.5 border-b border-[#1a1a1a] bg-black/50 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-neutral-500">
+            <div class="col-span-2">Pair</div>
+            <div class="col-span-3">Lowest Ask (Buy Leg)</div>
+            <div class="col-span-3">Highest Bid (Sell Leg)</div>
+            <div class="col-span-2">Real Spread</div>
+            <div class="col-span-2 text-right">Status</div>
+          </div>
+
+          <!-- Dynamic Live Rows -->
+          <div id="heroLiveRows" class="divide-y divide-[#171717] font-mono text-xs sm:text-[13px]">
+            <div class="px-4 py-7 text-center text-neutral-500 text-xs">
+              Streaming real-time Best Ask &amp; Best Bid quotes from Binance, OKX, Bybit &amp; Coinbase...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4C. LIQUIDITY & SETTLEMENT INFRASTRUCTURE BAR (FLOATING CARD — NO FULL-WIDTH BORDERS)
+         ========================================================================= -->
+    <section class="pt-10 sm:pt-14 pb-4 sm:pb-5 bg-black" aria-label="Liquidity and Settlement Infrastructure">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-[#090909] border border-[#1f1f1f] px-5 sm:px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-500 shrink-0">
+            LIQUIDITY &amp; SETTLEMENT INFRASTRUCTURE
+          </span>
+          <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2 font-mono text-xs text-neutral-300">
+            <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">BINANCE</span>
+            <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">OKX</span>
+            <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">BYBIT</span>
+            <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">KRAKEN</span>
+            <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">COINBASE</span>
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/35 text-emerald-300">USDT · TRC20/BEP20</span>
+            <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-amber-300">BNB</span>
+            <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-rose-300">TRX</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4D. AUTONOMOUS ARCHITECTURE — HOW QUVIO CAPTURES RISK-MANAGED SPREADS
+         ========================================================================= -->
+    <section id="engine" class="pt-5 sm:pt-7 pb-10 sm:pb-12 bg-black" aria-label="Autonomous Architecture">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              AUTONOMOUS ARCHITECTURE
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-2">
+              How Quvio Captures Risk-Managed Spreads
+            </h2>
+          </div>
+          <p class="text-sm text-neutral-400 max-w-md leading-relaxed">
+            Instead of predicting whether Bitcoin goes up or down, Quvio exploits real-time price gaps across fragmented global orderbooks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Step 1 -->
+          <article class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-10 h-10 rounded-xl bg-black border border-[#222222] flex items-center justify-center text-emerald-400">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="4.5" />
+                    <path d="M12 12l5.5-5.5" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-neutral-600">01</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Multi-Venue Price Discovery</h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mt-2">
+                Streams sub-second Best Ask &amp; Best Bid feeds across tier-1 CEXs and deep on-chain DEX liquidity pools simultaneously.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#181818] font-mono text-[11px] text-emerald-400">
+              Spot · Triangular · Perp Funding
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-10 h-10 rounded-xl bg-black border border-[#222222] flex items-center justify-center text-emerald-400">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-neutral-600">02</span>
+              </div>
+              <h3 class="text-base font-bold text-white">L2 Depth &amp; Fee Verification</h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mt-2">
+                Walks 20-level live orderbooks to compute exact VWAP slippage, taker fees, and gas costs—rejecting phantom spreads automatically.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#181818] font-mono text-[11px] text-emerald-400">
+              Strict Net-Positive Filter
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-10 h-10 rounded-xl bg-black border border-[#222222] flex items-center justify-center text-emerald-400">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-neutral-600">03</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Pre-Funded Dual-Leg Execution</h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mt-2">
+                Buys on the lowest-ask venue and sells simultaneously on the highest-bid venue without waiting for slow blockchain transfers.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#181818] font-mono text-[11px] text-emerald-400">
+              Delta-Neutral Hedging
+            </div>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-10 h-10 rounded-xl bg-black border border-[#222222] flex items-center justify-center text-emerald-400">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M3 17l6-6 4 4 8-8" />
+                    <path d="M17 7h4v4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-neutral-600">04</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Automated Daily Settlement</h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mt-2">
+                Realized arbitrage profits settle directly into your Quvio dashboard balance—withdraw anytime or auto-compound into your active vault.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#181818] font-mono text-[11px] text-emerald-400">
+              Full Audit &amp; Tx History
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. QUANTITATIVE VAULT TIERS
+         ========================================================================= -->
+    <section id="vaults" class="relative py-8 sm:py-12 bg-black">
+      <div class="ambient-section-glow absolute inset-0 pointer-events-none"></div>
+      <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              QUANTITATIVE VAULT TIERS
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-2">
+              Compare Projected Vault Tiers
+            </h2>
+          </div>
+          <p class="text-sm text-neutral-400 max-w-md leading-relaxed">
+            Choose an automated arbitrage strategy tier matched to your capital size and cycle duration.
+          </p>
+        </div>
+
+        <!-- 3 Vault Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Vault 1: Starter -->
+          <div id="vaultCardStarter" class="spotlight-card rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-neutral-400">01 · STARTER SPOT</span>
+                <span class="px-2 py-0.5 rounded bg-black border border-[#222222] font-mono text-[10px] text-neutral-400">8 DAYS</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="font-mono text-3xl font-bold text-white tabular-nums">2.50%</span>
+                <span class="font-mono text-xs text-neutral-500">/ est. daily</span>
+              </div>
+              <div class="font-mono text-[11px] text-neutral-500 mt-1">Min $20 · CEX Spot Engine</div>
+
+              <!-- Baseline Projection Box -->
+              <div class="mt-5 rounded-xl bg-black border border-[#202020] p-3.5 space-y-2 font-mono text-xs tabular-nums">
+                <div class="flex justify-between">
+                  <span class="text-neutral-500">Est. Daily Profit</span>
+                  <span class="text-white font-semibold">+$0.50</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-500">8-Day Est. Profit</span>
+                  <span class="text-emerald-400 font-bold">+$4.00</span>
+                </div>
+                <div class="flex justify-between pt-1.5 border-t border-[#181818]">
+                  <span class="text-neutral-400">Maturity Total</span>
+                  <span class="text-emerald-300 font-bold">$24.00</span>
+                </div>
+              </div>
+
+              <ul class="mt-5 space-y-2.5 text-xs text-neutral-400">
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> 4-Venue CEX Ask→Bid Routing</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> Live Scanner &amp; 5m Terminal</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> Full Principal Returned at Day 8</li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-auth="signup"
+              class="mt-6 w-full py-3 rounded-xl bg-black hover:bg-[#141414] border border-[#262626] hover:border-emerald-500/45 font-mono text-xs font-semibold text-neutral-200 hover:text-emerald-300 uppercase cursor-pointer transition-all"
+            >
+              Activate Starter Vault →
+            </button>
+          </div>
+
+          <!-- Vault 2: Pro Convergence -->
+          <div id="vaultCardPro" class="rounded-2xl bg-[#0a0a0a] border border-emerald-500/55 p-6 flex flex-col justify-between relative shadow-[0_0_54px_rgba(16,185,129,0.12)] transition-all hover:-translate-y-0.5">
+            <div class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-emerald-500 text-black font-mono text-[10px] font-bold uppercase tracking-wider shadow-[0_0_14px_rgba(16,185,129,0.45)]">
+              RECOMMENDED
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-emerald-400 font-semibold">02 · PRO CONVERGENCE</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/35 font-mono text-[10px] text-emerald-300">16 DAYS</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="font-mono text-3xl font-bold text-emerald-400 tabular-nums">3.00%</span>
+                <span class="font-mono text-xs text-neutral-500">/ est. daily</span>
+              </div>
+              <div class="font-mono text-[11px] text-neutral-400 mt-1">Min $20 · CEX↔DEX + Triangular</div>
+
+              <div class="mt-5 rounded-xl bg-black border border-emerald-500/30 p-3.5 space-y-2 font-mono text-xs tabular-nums">
+                <div class="flex justify-between">
+                  <span class="text-neutral-500">Est. Daily Profit</span>
+                  <span class="text-white font-semibold">+$0.60</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-500">16-Day Est. Profit</span>
+                  <span class="text-emerald-400 font-bold">+$9.60</span>
+                </div>
+                <div class="flex justify-between pt-1.5 border-t border-[#181818]">
+                  <span class="text-neutral-300">Maturity Total</span>
+                  <span class="text-emerald-300 font-bold">$29.60</span>
+                </div>
+              </div>
+
+              <ul class="mt-5 space-y-2.5 text-xs text-neutral-300">
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> All 6 Venues + 3-Leg Triangular Loops</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> Priority Sub-18ms L2 Depth Routing</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> Full Principal Returned at Day 16</li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-auth="signup"
+              class="mt-6 w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase cursor-pointer transition-all shadow-[0_0_24px_rgba(16,185,129,0.28)]"
+            >
+              Activate Pro Vault →
+            </button>
+          </div>
+
+          <!-- Vault 3: Institutional Quant -->
+          <div id="vaultCardInst" class="spotlight-card rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-neutral-400">03 · INSTITUTIONAL QUANT</span>
+                <span class="px-2 py-0.5 rounded bg-black border border-[#222222] font-mono text-[10px] text-neutral-400">24 DAYS</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="font-mono text-3xl font-bold text-white tabular-nums">3.50%</span>
+                <span class="font-mono text-xs text-neutral-500">/ est. daily</span>
+              </div>
+              <div class="font-mono text-[11px] text-neutral-500 mt-1">Min $20 · Full Multi-Strategy</div>
+
+              <div class="mt-5 rounded-xl bg-black border border-[#202020] p-3.5 space-y-2 font-mono text-xs tabular-nums">
+                <div class="flex justify-between">
+                  <span class="text-neutral-500">Est. Daily Profit</span>
+                  <span class="text-white font-semibold">+$0.70</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-500">24-Day Est. Profit</span>
+                  <span class="text-emerald-400 font-bold">+$16.80</span>
+                </div>
+                <div class="flex justify-between pt-1.5 border-t border-[#181818]">
+                  <span class="text-neutral-400">Maturity Total</span>
+                  <span class="text-emerald-300 font-bold">$36.80</span>
+                </div>
+              </div>
+
+              <ul class="mt-5 space-y-2.5 text-xs text-neutral-400">
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> Spot + Triangular + Perp Funding Arb</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> Dedicated Edge Proxy &amp; VIP Fee Rebates</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-mono">✓</span> Full Principal Returned at Day 24</li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-auth="signup"
+              class="mt-6 w-full py-3 rounded-xl bg-black hover:bg-[#141414] border border-[#262626] hover:border-emerald-500/45 font-mono text-xs font-semibold text-neutral-200 hover:text-emerald-300 uppercase cursor-pointer transition-all"
+            >
+              Activate Institutional →
+            </button>
+          </div>
+        </div>
+        <p class="mt-5 text-center font-mono text-[11px] text-neutral-500">
+          Note: Vault figures shown above represent illustrative base targets at each tier's minimum allocation.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6B. AI ARBITRAGE YIELD CALCULATOR
+         ========================================================================= -->
+    <section id="calculator" class="py-6 sm:py-10 bg-black" aria-label="AI Arbitrage Yield Calculator">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-[#0a0a0a] border border-[#222222] overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
+          <!-- Top Header Bar -->
+          <div class="px-5 sm:px-8 py-5 border-b border-[#1c1c1c] bg-black/45 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-400">INTERACTIVE PROJECTION</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">AI Arbitrage Yield Calculator</h2>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <span class="text-neutral-500">ACTIVE TIER:</span>
+              <span
+                id="calcTierBadge"
+                class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-semibold"
+              >
+                INSTITUTIONAL POOL (3.50%/day)
+              </span>
+            </div>
+          </div>
+
+          <!-- Calculator Body: Left Controls + Right Projection Card -->
+          <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Controls Column -->
+            <div class="lg:col-span-6 space-y-6">
+              <!-- Capital Allocation Input + Slider + Presets -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <label for="calcAmountInput" class="font-mono text-xs uppercase tracking-wider text-neutral-400">
+                    Capital Allocation (USD)
+                  </label>
+                  <div class="flex items-center gap-1.5 bg-black border border-[#262626] focus-within:border-emerald-500/50 rounded-lg px-2.5 py-1 transition-colors">
+                    <span class="font-mono text-xs text-neutral-500">$</span>
+                    <input
+                      id="calcAmountInput"
+                      type="number"
+                      min="20"
+                      max="250000"
+                      step="1"
+                      value="20"
+                      class="w-24 bg-transparent font-mono text-sm font-bold text-emerald-300 focus:outline-none tabular-nums text-right"
+                    />
+                  </div>
+                </div>
+
+                <input
+                  id="calcAmountSlider"
+                  type="range"
+                  min="20"
+                  max="100000"
+                  step="1"
+                  value="20"
+                  class="quvio-slider"
+                  aria-label="Capital allocation slider"
+                />
+
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                  <button type="button" data-amt="500" class="calc-preset-btn px-2.5 py-1 rounded-lg bg-black border border-[#262626] hover:border-[#404040] font-mono text-[11px] text-neutral-400 cursor-pointer transition-colors">$500</button>
+                  <button type="button" data-amt="2500" class="calc-preset-btn px-2.5 py-1 rounded-lg bg-black border border-[#262626] hover:border-[#404040] font-mono text-[11px] text-neutral-400 cursor-pointer transition-colors">$2,500</button>
+                  <button type="button" data-amt="5000" class="calc-preset-btn px-2.5 py-1 rounded-lg bg-black border border-[#262626] hover:border-[#404040] font-mono text-[11px] text-neutral-400 cursor-pointer transition-colors">$5,000</button>
+                  <button type="button" data-amt="25000" class="calc-preset-btn px-2.5 py-1 rounded-lg bg-black border border-[#262626] hover:border-[#404040] font-mono text-[11px] text-neutral-400 cursor-pointer transition-colors">$25,000</button>
+                  <button type="button" data-amt="50000" class="calc-preset-btn px-2.5 py-1 rounded-lg bg-black border border-[#262626] hover:border-[#404040] font-mono text-[11px] text-neutral-400 cursor-pointer transition-colors">$50,000</button>
+                </div>
+              </div>
+
+              <!-- Strategy Cycle Duration -->
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2.5">Strategy Cycle Duration</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" data-days="8" class="calc-day-btn py-2.5 rounded-xl bg-black border border-[#262626] hover:border-[#3a3a3a] font-mono text-xs font-semibold text-neutral-400 cursor-pointer transition-all">Starter · 8 Days</button>
+                  <button type="button" data-days="16" class="calc-day-btn py-2.5 rounded-xl bg-black border border-[#262626] hover:border-[#3a3a3a] font-mono text-xs font-semibold text-neutral-400 cursor-pointer transition-all">Pro · 16 Days</button>
+                  <button type="button" data-days="24" class="calc-day-btn py-2.5 rounded-xl bg-black border border-[#262626] hover:border-[#3a3a3a] font-mono text-xs font-semibold text-neutral-400 cursor-pointer transition-all">Institutional · 24 Days</button>
+                  
+                </div>
+              </div>
+
+              <!-- Settlement Asset + Auto-Compound Switch -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-xl bg-black border border-[#262626] p-3.5">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-neutral-500 mb-2">Settlement Asset</div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-rail="USDT" class="rail-btn flex-1 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/45 font-mono text-[11px] font-semibold text-emerald-300 cursor-pointer transition-all">USDT</button>
+                    <button type="button" data-rail="BNB" class="rail-btn flex-1 py-1.5 rounded-lg bg-[#0a0a0a] border border-[#262626] hover:border-[#3a3a3a] font-mono text-[11px] font-semibold text-neutral-400 cursor-pointer transition-all">BNB</button>
+                    <button type="button" data-rail="TRX" class="rail-btn flex-1 py-1.5 rounded-lg bg-[#0a0a0a] border border-[#262626] hover:border-[#3a3a3a] font-mono text-[11px] font-semibold text-neutral-400 cursor-pointer transition-all">TRX</button>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-black border border-[#262626] p-3.5 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono text-xs font-semibold text-white">Auto-Compound</div>
+                    <div class="font-mono text-[10px] text-neutral-500 mt-0.5">Reinvest daily spreads</div>
+                  </div>
+                  <button
+                    id="compoundToggleBtn"
+                    type="button"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="Toggle auto-compounding"
+                    class="w-11 h-6 rounded-full bg-[#151515] border border-[#262626] p-0.5 cursor-pointer transition-colors relative shrink-0"
+                  >
+                    <span
+                      id="compoundKnob"
+                      class="block w-4 h-4 rounded-full bg-emerald-400 translate-x-5 transition-transform shadow-[0_0_8px_#34d399]"
+                    ></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Projection Output + Dynamic SVG Equity Curve -->
+            <div class="lg:col-span-6 rounded-2xl bg-black border border-[#262626] p-5 sm:p-6 flex flex-col justify-between">
+              <!-- 3 Projected KPIs -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pb-5 border-b border-[#1f1f1f]">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-neutral-500">EST. DAILY YIELD</div>
+                  <div id="calcDailyOut" class="font-mono text-lg sm:text-xl font-bold text-white tabular-nums mt-1">+$1,650.00</div>
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-neutral-500">PROJECTED PROFIT</div>
+                  <div id="calcProfitOut" class="font-mono text-lg sm:text-xl font-bold text-emerald-400 tabular-nums mt-1">+$336,178.71</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-neutral-500">MATURITY VALUE</div>
+                  <div id="calcTotalOut" class="font-mono text-lg sm:text-xl font-bold text-emerald-300 tabular-nums mt-1">$436,178.71</div>
+                </div>
+              </div>
+
+              <!-- Dynamic SVG Compounding / Linear Curve -->
+              <div class="my-5">
+                <div class="flex items-center justify-between font-mono text-[10px] text-neutral-500 mb-2">
+                  <span>DAY 1</span>
+                  <span id="calcCurveMeta" class="text-emerald-400">COMPOUNDING CURVE · 90 DAYS</span>
+                  <span id="calcEndDayLabel">DAY 90</span>
+                </div>
+                <div class="w-full h-36 rounded-xl bg-[#070707] border border-[#1f1f1f] p-2">
+                  <svg id="calcCurveSvg" viewBox="0 0 420 120" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="curveFillGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#34d399" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <path id="calcCurveArea" fill="url(#curveFillGrad)" d="" />
+                    <path id="calcCurveLine" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Footer Row + Deploy CTA -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <span id="calcRailNote" class="font-mono text-[11px] text-neutral-500">
+                  Selected asset <strong class="text-neutral-200">USDT</strong>
+                </span>
+                <button
+                  id="deployAllocationBtn"
+                  type="button"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs tracking-tight cursor-pointer transition-all shadow-[0_0_22px_rgba(16,185,129,0.28)]"
+                >
+                  Deploy This Allocation →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6C. 60-SECOND ONBOARDING FLOW
+         ========================================================================= -->
+    <section id="architecture" class="py-6 sm:py-10 bg-black">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="spotlight-card rounded-2xl p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              60-SECOND ONBOARDING FLOW
+            </span>
+            <span class="font-mono text-[11px] text-neutral-500">No complex bot API setup required</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-black border border-[#202020] p-5">
+              <div class="font-mono text-xs text-emerald-400 font-bold mb-2">STEP 01</div>
+              <div class="text-sm sm:text-base font-bold text-white">Create Your Quvio Account</div>
+              <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Unlock instant access to the live multi-exchange arbitrage scanner, 5m execution terminal, and portfolio dashboard.</p>
+            </div>
+            <div class="rounded-xl bg-black border border-[#202020] p-5">
+              <div class="font-mono text-xs text-emerald-400 font-bold mb-2">STEP 02</div>
+              <div class="text-sm sm:text-base font-bold text-white">Fund with USDT, BNB, or TRX</div>
+              <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Deposit starting from $100 via TRC20 or BEP20 rails and optionally swap assets inside your account with zero friction.</p>
+            </div>
+            <div class="rounded-xl bg-black border border-[#202020] p-5">
+              <div class="font-mono text-xs text-emerald-400 font-bold mb-2">STEP 03</div>
+              <div class="text-sm sm:text-base font-bold text-white">Activate Vault &amp; Track Live</div>
+              <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Select Starter, Pro Convergence, or Institutional Pool. Watch daily settlements accrue and withdraw or compound anytime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6B2. 3-STEP AUTOMATED EXECUTION FLOW ANIMATION ("LET OUR ENGINE TRADE")
+         ========================================================================= -->
+    <section id="execution-flow" class="py-8 sm:py-12 bg-black" aria-label="3-Step Automated Execution Flow">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="spotlight-card rounded-2xl p-6 sm:p-10 shadow-[0_24px_70px_rgba(0,0,0,0.8)]">
+          <!-- Header -->
+          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-emerald-300 mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+              3 STEP PROCESS
+            </div>
+            <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.12]">
+              Let our <span class="bg-gradient-to-r from-emerald-300 via-emerald-400 to-green-500 bg-clip-text text-transparent">engine</span> trade for you
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-400 mt-2.5">
+              Allocate capital once—Quvio matches optimal arbitrage legs, executes hedged fills, and streams net yield back to your vault.
+            </p>
+          </div>
+
+          <!-- Desktop Interactive Pipeline Diagram (lg+) -->
+          <div class="hidden lg:block relative w-full max-w-[1080px] mx-auto select-none">
+            <!-- Animated SVG Connectors + Traveling Signal Dots -->
+            <svg viewBox="0 0 1080 390" class="w-full h-auto overflow-visible" fill="none" aria-hidden="true">
+              <defs>
+                <filter id="quvioGlowEmerald" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- 1. Left ("You") -> Center Engine Bus -->
+              <line x1="186" y1="168" x2="326" y2="168" stroke="#222222" stroke-width="2" />
+              <line x1="186" y1="168" x2="326" y2="168" stroke="#34d399" stroke-width="2" class="flow-dash-emerald" filter="url(#quvioGlowEmerald)" />
+
+              <!-- 2. Center Engine -> Right ("Return") Bus -->
+              <line x1="754" y1="168" x2="894" y2="168" stroke="#222222" stroke-width="2" />
+              <line x1="754" y1="168" x2="894" y2="168" stroke="#34d399" stroke-width="2" class="flow-dash-emerald" filter="url(#quvioGlowEmerald)" />
+
+              <!-- 3. Bottom Yield Settlement Loop: Bottom of "You" -> Bottom of "Return" -->
+              <path
+                d="M 103 242 L 103 332 Q 103 346 117 346 L 963 346 Q 977 346 977 332 L 977 242"
+                stroke="#222222"
+                stroke-width="2"
+              />
+              <path
+                id="settlementLoopPath"
+                d="M 103 242 L 103 332 Q 103 346 117 346 L 963 346 Q 977 346 977 332 L 977 242"
+                stroke="#34d399"
+                stroke-width="2"
+                class="flow-dash-emerald"
+                filter="url(#quvioGlowEmerald)"
+              />
+
+              <!-- Dynamic Canvas-Driven Signal Pulses Rendered Below via JS -->
+              <g id="flowPulsesGroup"></g>
+            </svg>
+
+            <!-- LEFT NODE: STEP 01 · YOU -->
+            <div class="absolute left-0 top-[94px] w-[186px] h-[148px] rounded-2xl bg-black border border-[#242424] hover:border-emerald-500/45 p-4 flex flex-col items-center justify-center text-center transition-colors shadow-[0_14px_36px_rgba(0,0,0,0.75)]">
+              <span class="font-mono text-[9px] uppercase tracking-widest text-neutral-500 mb-2">STEP 01 · CAPITAL</span>
+              <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-500/50 flex items-center justify-center text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.28)]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+              </div>
+              <div class="text-sm font-bold text-white mt-2">You</div>
+              <div class="font-mono text-[10px] text-emerald-400/90 tabular-nums mt-0.5">$5,000 USDT</div>
+            </div>
+
+            <!-- CENTER NODE: STEP 02 · QUVIO CONVERGENCE ROUTER -->
+            <div class="absolute left-[326px] top-[24px] w-[428px] rounded-2xl bg-black border border-[#262626] p-4 shadow-[0_22px_60px_rgba(0,0,0,0.85)]">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#191919]">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="12 2.5 20 7 20 17 12 21.5 4 17 4 7 12 2.5" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                  <span class="font-bold text-sm tracking-tight text-white">Quvio <span class="font-mono text-[10px] font-semibold text-emerald-400 uppercase ml-1">MATCHING ENGINE</span></span>
+                </div>
+                <span class="font-mono text-[10px] text-neutral-500">STEP 02 · AUTO-ROUTE</span>
+              </div>
+
+              <!-- 3 Interactive Strategy Candidate Rows (Click or Auto-Cycle) -->
+              <div id="flowRouteList" class="space-y-2 font-mono">
+                <button
+                  type="button"
+                  data-flow-idx="0"
+                  class="flow-route-item w-full text-left rounded-xl bg-emerald-500/10 border border-emerald-500/65 px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all shadow-[0_0_24px_rgba(16,185,129,0.16)]"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-xs font-bold shrink-0">01</span>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-bold text-white truncate">Binance → OKX</span>
+                        <span class="flow-best-tag px-1.5 py-0.5 rounded bg-emerald-500 text-black text-[9px] font-bold uppercase">Best match</span>
+                      </div>
+                      <div class="text-[10px] text-neutral-400 mt-0.5">Spatial Ask→Bid · +0.14% net</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-1 rounded-lg bg-black border border-emerald-500/35 text-[10px] font-bold text-emerald-300 shrink-0">
+                    BTC ⇄ ETH
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-flow-idx="1"
+                  class="flow-route-item w-full text-left rounded-xl bg-[#090909] border border-[#202020] hover:border-[#343434] px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-black border border-[#262626] flex items-center justify-center text-neutral-400 text-xs font-bold shrink-0">02</span>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-semibold text-neutral-200 truncate">OKX 3-Leg Loop</span>
+                        <span class="flow-best-tag hidden px-1.5 py-0.5 rounded bg-emerald-500 text-black text-[9px] font-bold uppercase">Best match</span>
+                      </div>
+                      <div class="text-[10px] text-neutral-500 mt-0.5">Triangular Path · +0.11% net</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-1 rounded-lg bg-black border border-[#262626] text-[10px] text-neutral-400 shrink-0">
+                    LTC ⇄ TON
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-flow-idx="2"
+                  class="flow-route-item w-full text-left rounded-xl bg-[#090909] border border-[#202020] hover:border-[#343434] px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-black border border-[#262626] flex items-center justify-center text-neutral-400 text-xs font-bold shrink-0">03</span>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-semibold text-neutral-200 truncate">Bybit Perp Basis</span>
+                        <span class="flow-best-tag hidden px-1.5 py-0.5 rounded bg-emerald-500 text-black text-[9px] font-bold uppercase">Best match</span>
+                      </div>
+                      <div class="text-[10px] text-neutral-500 mt-0.5">Funding Carry · +0.16% / 8h</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-1 rounded-lg bg-black border border-[#262626] text-[10px] text-neutral-400 shrink-0">
+                    BNB ⇄ ETH
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT NODE: STEP 03 · RETURN -->
+            <div class="absolute right-0 top-[94px] w-[186px] h-[148px] rounded-2xl bg-black border border-emerald-500/45 p-4 flex flex-col items-center justify-center text-center shadow-[0_0_32px_rgba(16,185,129,0.12)]">
+              <span class="font-mono text-[9px] uppercase tracking-widest text-emerald-400 mb-1.5">STEP 03 · YIELD</span>
+              <div class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-neutral-200">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="6" rx="7" ry="3" />
+                  <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
+                  <path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
+                </svg>
+                <span>Return</span>
+              </div>
+
+              <!-- Animated Money Bag SVG Icon -->
+              <div class="bag-bob mt-2" aria-hidden="true">
+                <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                  <path d="M18 12h12l3-5H15l3 5z" fill="#10b981" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M16 12h16c4.5 3.5 7 8.5 7 14.5 0 8.5-6 13.5-15 13.5S9 35 9 26.5C9 20.5 11.5 15.5 16 12z" fill="#064e3b" stroke="#34d399" stroke-width="1.8" />
+                  <text x="24" y="31" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">$</text>
+                </svg>
+              </div>
+              <div id="flowReturnVal" class="font-mono text-[10px] font-bold text-emerald-400 tabular-nums mt-1">+$57.50 / day</div>
+            </div>
+
+            <!-- BOTTOM SETTLEMENT STREAM BADGE -->
+            <div class="mt-2 flex items-center justify-center">
+              <div class="bag-bob inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black border border-emerald-500/40 shadow-[0_0_24px_rgba(16,185,129,0.2)] font-mono text-[11px]">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 5h6l2-3H7l2 3z" fill="#10b981" />
+                  <path d="M8 5h8c3 2.3 4.5 5.6 4.5 9.5 0 5.5-4 8.5-8.5 8.5s-8.5-3-8.5-8.5C3.5 10.6 5 7.3 8 5z" fill="#064e3b" stroke="#34d399" stroke-width="1.6" />
+                  <text x="12" y="17.5" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">$</text>
+                </svg>
+                <span class="text-emerald-300 font-semibold">Auto-Settled Spread Yield</span>
+                <span class="text-neutral-500">·</span>
+                <span id="flowStreamRoute" class="text-neutral-300">Binance → OKX</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile & Tablet Stacked Interactive View (< lg) -->
+          <div class="lg:hidden space-y-3 font-mono">
+            <div class="rounded-xl bg-black border border-[#242424] p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/45 flex items-center justify-center text-emerald-300 text-xs font-bold">01</div>
+                <div>
+                  <div class="text-xs font-bold text-white">You · Capital Allocation</div>
+                  <div class="text-[10px] text-neutral-500">Deposit USDT, BNB, or TRX</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-emerald-400">$5,000</span>
+            </div>
+
+            <div class="text-center text-emerald-400 text-xs">↓ Matched by Quvio Engine ↓</div>
+
+            <div class="rounded-xl bg-black border border-emerald-500/45 p-4 space-y-2">
+              <div class="flex items-center justify-between text-[10px] text-emerald-400 uppercase font-semibold">
+                <span>Step 02 · Live Route Match</span>
+                <span>Best Match</span>
+              </div>
+              <div id="flowMobileRouteTitle" class="text-sm font-bold text-white">Binance → OKX (BTC ⇄ ETH)</div>
+              <div id="flowMobileRouteMeta" class="text-[11px] text-neutral-400">Spatial Ask→Bid · +0.14% net spread</div>
+            </div>
+
+            <div class="text-center text-emerald-400 text-xs">↓ Hedged Spread Credited ↓</div>
+
+            <div class="rounded-xl bg-black border border-emerald-500/45 p-4 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] text-neutral-500 uppercase">Step 03 · Return</div>
+                <div id="flowMobileReturn" class="text-sm font-bold text-emerald-300 tabular-nums mt-0.5">+$57.50 / est. day</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold text-emerald-300">
+                ● SETTLED
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6D. ALL-IN-ONE DASHBOARD SUITE (BENTO ECOSYSTEM SHOWCASE)
+         ========================================================================= -->
+    <section id="ecosystem" class="py-8 sm:py-12 bg-black" aria-label="All-in-One Dashboard Suite">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            ALL-IN-ONE DASHBOARD SUITE
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-2">
+            Everything You Need Inside One Terminal
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- Bento 1: Live Arbitrage Scanner & 5m Terminal -->
+          <div class="spotlight-card md:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-black border border-[#222222] font-mono text-[10px] text-emerald-400 mb-4">
+                /scanner · /terminal
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Real-Time L2 Arbitrage Scanner &amp; 5m Terminal</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed mt-2">
+                Inspect live Ask→Bid gaps across 6 venues, walk 20-level orderbooks for exact VWAP slippage, track 5-minute historical exchange dislocations, and monitor your active vault execution in real time.
+              </p>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-2.5 font-mono text-[11px]">
+              <div class="rounded-xl bg-black border border-[#202020] p-3">
+                <div class="text-neutral-500 text-[10px]">L2 DEPTH</div>
+                <div class="text-emerald-400 font-bold mt-0.5">20 Levels</div>
+              </div>
+              <div class="rounded-xl bg-black border border-[#202020] p-3">
+                <div class="text-neutral-500 text-[10px]">STRATEGIES</div>
+                <div class="text-white font-bold mt-0.5">Spot &amp; Tri</div>
+              </div>
+              <div class="rounded-xl bg-black border border-[#202020] p-3">
+                <div class="text-neutral-500 text-[10px]">EDGE PROXY</div>
+                <div class="text-emerald-400 font-bold mt-0.5">Zero CORS</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 2: Multi-Chain Funding & Instant Swap -->
+          <div class="spotlight-card md:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-black border border-[#222222] font-mono text-[10px] text-emerald-400 mb-4">
+                /deposit · /swap · /withdraw
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Multi-Chain Funding &amp; Instant Swap</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed mt-2">
+                Fund your account in seconds with USDT (TRC20 / BEP20), BNB, or TRX. Convert balances internally with zero friction and request fast on-chain withdrawals anytime.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/35 text-emerald-300">USDT</span>
+              <span class="text-neutral-600">⇄</span>
+              <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-amber-300">BNB</span>
+              <span class="text-neutral-600">⇄</span>
+              <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-rose-300">TRX</span>
+            </div>
+          </div>
+
+          <!-- Bento 3: 3-Tier Partner & Team Rewards -->
+          <div class="spotlight-card md:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-black border border-[#222222] font-mono text-[10px] text-emerald-400 mb-4">
+                /referrals · team-members
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">3-Tier Partner &amp; Team Rewards</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed mt-2">
+                Share your personal invite link and earn transparent overrides across three network levels, tracked live inside your Team Members ledger.
+              </p>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-2 font-mono text-center">
+              <div class="rounded-xl bg-black border border-emerald-500/35 p-2.5">
+                <div class="text-[10px] text-neutral-500">LEVEL 1</div>
+                <div class="text-base font-bold text-emerald-400 mt-0.5">6%</div>
+              </div>
+              <div class="rounded-xl bg-black border border-[#202020] p-2.5">
+                <div class="text-[10px] text-neutral-500">LEVEL 2</div>
+                <div class="text-base font-bold text-neutral-200 mt-0.5">3%</div>
+              </div>
+              <div class="rounded-xl bg-black border border-[#202020] p-2.5">
+                <div class="text-[10px] text-neutral-500">LEVEL 3</div>
+                <div class="text-base font-bold text-neutral-400 mt-0.5">1%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 4: Defense-in-Depth Custody & Risk Isolation -->
+          <div class="spotlight-card md:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-black border border-[#222222] font-mono text-[10px] text-emerald-400 mb-4">
+                SECURITY &amp; GOVERNANCE
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Defense-in-Depth Custody &amp; Risk Isolation</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed mt-2">
+                Execution APIs operate with trade-only permissions and zero withdrawal rights. Capital is segmented across isolated exchange sub-accounts with automated circuit breakers if spread volatility spikes.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2 font-mono text-[11px] text-neutral-300">
+              <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">✓ Trade-Only API Keys</span>
+              <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">✓ Slippage Circuit Breakers</span>
+              <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222]">✓ Full Transaction Receipts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. COMPACT FAQ + FINAL CTA
+         ========================================================================= -->
+    <section id="faq" class="py-8 sm:py-12 bg-black">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: FAQ Heading & Support CTA -->
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              FREQUENTLY ASKED
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+              Clear Answers on Execution &amp; Custody
+            </h2>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Every arbitrage route, L2 depth check, and on-chain transfer is logged transparently inside your Quvio dashboard.
+            </p>
+            <div class="pt-2">
+              <button
+                type="button"
+                data-open-auth="signup"
+                class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs tracking-tight cursor-pointer transition-all shadow-[0_0_20px_rgba(16,185,129,0.28)]"
+              >
+                Open Free Dashboard →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Accordion Items -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="faq-box rounded-2xl bg-[#0a0a0a] border border-[#222222] hover:border-[#323232] transition-colors overflow-hidden">
+              <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                <span class="text-sm font-semibold text-white">How does Quvio stay delta-neutral during volatile crypto swings?</span>
+                <span class="faq-sym font-mono text-emerald-400 text-lg shrink-0">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 pt-3 border-t border-[#181818] text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                Quvio executes both the Buy (lowest Ask) and Sell (highest Bid) legs simultaneously across pre-funded exchange sub-accounts—so net directional exposure stays at Δ 0.0% regardless of whether BTC or ETH moves up or down.
+              </div>
+            </div>
+
+            <div class="faq-box rounded-2xl bg-[#0a0a0a] border border-[#222222] hover:border-[#323232] transition-colors overflow-hidden">
+              <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                <span class="text-sm font-semibold text-white">Are the live Ask → Bid prices on this page real exchange data?</span>
+                <span class="faq-sym font-mono text-emerald-400 text-lg shrink-0">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 pt-3 border-t border-[#181818] text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                Yes. The top ticker ribbon, Hero Command Deck, and Live Multi-Exchange Matrix stream real public Best Ask and Best Bid quotes directly from Binance, OKX, Bybit, and Coinbase every 4 seconds.
+              </div>
+            </div>
+
+            <div class="faq-box rounded-2xl bg-[#0a0a0a] border border-[#222222] hover:border-[#323232] transition-colors overflow-hidden">
+              <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                <span class="text-sm font-semibold text-white">Which deposit and withdrawal networks are supported?</span>
+                <span class="faq-sym font-mono text-emerald-400 text-lg shrink-0">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 pt-3 border-t border-[#181818] text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                You can fund and withdraw seamlessly using <strong class="text-neutral-200">USDT (TRC20 &amp; BEP20), BNB, and TRX</strong>, and convert balances internally at any time inside the Quvio Swap desk.
+              </div>
+            </div>
+
+            <div class="faq-box rounded-2xl bg-[#0a0a0a] border border-[#222222] hover:border-[#323232] transition-colors overflow-hidden">
+              <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                <span class="text-sm font-semibold text-white">What is the minimum allocation to activate an AI Vault?</span>
+                <span class="faq-sym font-mono text-emerald-400 text-lg shrink-0">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 pt-3 border-t border-[#181818] text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                Starter Spot Vaults begin at <strong class="text-neutral-200">$100 USDT</strong> for a 15-day cycle, Pro Convergence begins at $2,500, and Institutional Quant Pools begin at $25,000.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Conversion CTA Banner -->
+        <div class="mt-16 rounded-2xl bg-[#0a0a0a] border border-[#222222] p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.8)]">
+          <div class="ambient-emerald absolute inset-0 pointer-events-none opacity-85"></div>
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black border border-[#242424] font-mono text-[11px] text-emerald-400 mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+              AUTONOMOUS ARBITRAGE READY
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Deploy Institutional AI Arbitrage in 60 Seconds
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-400 mt-3">
+              Inspect live multi-exchange spreads, verify L2 depth, and activate your quantitative vault from one unified dashboard.
+            </p>
+            <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                type="button"
+                data-open-auth="signup"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm cursor-pointer transition-all shadow-[0_0_28px_rgba(16,185,129,0.3)]"
+              >
+                Create Free Account →
+              </button>
+              <button
+                type="button"
+                data-open-auth="signin"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-black hover:bg-[#141414] border border-[#262626] text-neutral-200 font-semibold text-sm cursor-pointer transition-colors"
+              >
+                Sign In to Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       8. MINIMALIST INSTITUTIONAL FOOTER (SEAMLESS — NO FULL-WIDTH BORDER LINE)
+       ========================================================================= -->
+  <footer class="bg-black pt-4 pb-10">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-[#080808] border border-[#1d1d1d] px-5 sm:px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-lg bg-black border border-[#222222] flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <polygon points="12 2.5 20 7 20 17 12 21.5 4 17 4 7 12 2.5" />
+              <circle cx="12" cy="12" r="2.8" />
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-tight text-white">QUVIO</span>
+          <span class="font-mono text-[11px] text-neutral-600">· Quantitative AI Arbitrage</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] text-neutral-500">
+          <a href="#strategies" class="hover:text-emerald-300 transition-colors">Strategies</a>
+          <a href="#live-scanner" class="hover:text-emerald-300 transition-colors">Live Matrix</a>
+          <a href="#vaults" class="hover:text-emerald-300 transition-colors">AI Vaults</a>
+          <a href="#calculator" class="hover:text-emerald-300 transition-colors">Calculator</a>
+          <a href="#ecosystem" class="hover:text-emerald-300 transition-colors">Ecosystem</a>
+          <a href="#faq" class="hover:text-emerald-300 transition-colors">FAQ</a>
+        </div>
+
+        <span class="font-mono text-[11px] text-neutral-600">© 2026 Quvio. Digital asset trading carries risk.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       9. INVESTOR ACCESS MODAL (SIGN UP / SIGN IN — ZERO BROWSER ALERTS)
+       ========================================================================= -->
+  <!-- Toast Container -->
+  <div id="v2ToastBox" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- =========================================================================
+       11. LIVE DATA ENGINE, CANVAS CHART, STRATEGY EXPLORER & INTERACTIVITY
+       ========================================================================= -->
+  <script>
+    const HOMEPAGE_PLANS = __QUVIO_PLANS__;
+    (function () {
+      try {
+        const PROXY_BASE_URL = (
+          typeof window.ARB_PROXY_URL === 'string' && window.ARB_PROXY_URL.trim()
+            ? window.ARB_PROXY_URL.trim()
+            : ''
+        ).replace(/\/+$/, '');
+
+        // =====================================================================
+        // A. SPOTLIGHT MOUSE-TRACKING GLOW ON BENTO CARDS
+        // =====================================================================
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          });
+        });
+
+        // =====================================================================
+        // B. STRATEGY EXPLORER TABS (SPOT / TRIANGULAR / PERP FUNDING)
+        // =====================================================================
+        const STRATEGIES = {
+          spot: {
+            tag: 'ENGINE 01 · SPATIAL ARBITRAGE',
+            title: 'Cross-Exchange Spot Dislocation Capture',
+            desc: 'Simultaneously buys the lowest Ask on one liquid venue (e.g., OKX or Binance) and sells the highest Bid on another (e.g., Bybit, Coinbase, or DEX pools) using pre-positioned balances—illustrating lower transfer latency, while execution and market risks remain.',
+            m1: '< 18ms',
+            m2: 'Delta-Neutral',
+            m3: '20-Lvl L2',
+            badge: 'ATOMIC DUAL-LEG',
+            steps: [
+              { k: 'LEG 01 · BUY LOWEST ASK', v: 'OKX Spot Orderbook · Verified L2 Depth', tone: 'text-emerald-400' },
+              { k: 'LEG 02 · SELL HIGHEST BID', v: 'Binance / Bybit Spot · Simultaneous Hedge', tone: 'text-emerald-300' },
+              { k: 'SETTLEMENT · NET SPREAD', v: 'Ask→Bid Gap Minus Taker Fees Credited in USDT', tone: 'text-white' },
+            ],
+          },
+          tri: {
+            tag: 'ENGINE 02 · INTRA-EXCHANGE LOOP',
+            title: '3-Leg Atomic Triangular Arbitrage',
+            desc: 'Exploits momentary pricing inconsistencies across three pairs on the exact same exchange (e.g., USDT → BTC → ETH → USDT). Zero cross-venue rebalancing is required because all three legs settle inside one matching engine.',
+            m1: 'Single Venue',
+            m2: 'Zero Bridge',
+            m3: '3-Leg Loop',
+            badge: 'ZERO TRANSFER DELAY',
+            steps: [
+              { k: 'LEG 01 · USDT → BTC', v: 'Execute Base Quote at Verified Best Ask', tone: 'text-emerald-400' },
+              { k: 'LEG 02 · BTC → ETH', v: 'Cross-Pair Conversion on Same Matching Engine', tone: 'text-emerald-300' },
+              { k: 'LEG 03 · ETH → USDT', v: 'Close Loop Back to Stablecoin Above Cost Basis', tone: 'text-white' },
+            ],
+          },
+          funding: {
+            tag: 'ENGINE 03 · BASIS & CARRY',
+            title: 'Delta-Neutral Perpetual Funding Capture',
+            desc: 'Pairs a long Spot position with an equal-notional Short Perpetual Futures contract when funding rates turn positive—collecting 8-hour funding payments while remaining completely hedged against price swings.',
+            m1: 'Every 8h',
+            m2: 'Spot + Short',
+            m3: 'Basis Guard',
+            badge: 'FUNDING RATE CARRY',
+            steps: [
+              { k: 'SPOT LEG · LONG 1.0x', v: 'Hold Underlying Spot Asset (Zero Liquidation)', tone: 'text-emerald-400' },
+              { k: 'PERP LEG · SHORT 1.0x', v: 'Equal Notional Perpetual Hedge on Futures Venue', tone: 'text-emerald-300' },
+              { k: 'YIELD · 8H SETTLEMENT', v: 'Collect Positive Funding Rate Every 8 Hours', tone: 'text-white' },
+            ],
+          },
+        };
+
+        function renderStrategy(key) {
+          const s = STRATEGIES[key] || STRATEGIES.spot;
+          const stratTagEl = document.getElementById('stratTag');
+          const stratTitleEl = document.getElementById('stratTitle');
+          const stratDescEl = document.getElementById('stratDesc');
+          const stratMetric1El = document.getElementById('stratMetric1');
+          const stratMetric2El = document.getElementById('stratMetric2');
+          const stratMetric3El = document.getElementById('stratMetric3');
+          const stratFlowBadgeEl = document.getElementById('stratFlowBadge');
+          const stratDiagramEl = document.getElementById('stratDiagram');
+
+          if (!stratTagEl || !stratDiagramEl) return;
+
+          stratTagEl.textContent = s.tag;
+          if (stratTitleEl) stratTitleEl.textContent = s.title;
+          if (stratDescEl) stratDescEl.textContent = s.desc;
+          if (stratMetric1El) stratMetric1El.textContent = s.m1;
+          if (stratMetric2El) stratMetric2El.textContent = s.m2;
+          if (stratMetric3El) stratMetric3El.textContent = s.m3;
+          if (stratFlowBadgeEl) stratFlowBadgeEl.textContent = s.badge;
+
+          stratDiagramEl.innerHTML = s.steps.map((st, idx) => `
+            <div class="rounded-xl bg-[#0a0a0a] border border-[#262626] p-3.5">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="${st.tone} font-bold">${st.k}</span>
+                <span class="text-neutral-600">0${idx + 1}</span>
+              </div>
+              <div class="text-xs text-neutral-300 mt-1">${st.v}</div>
+            </div>
+          `).join('');
+        }
+
+        document.querySelectorAll('.strat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.strat-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'strat-btn px-3.5 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-semibold cursor-pointer'
+                : 'strat-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white cursor-pointer';
+            });
+            renderStrategy(btn.dataset.strat);
+          });
+        });
+
+        // =====================================================================
+        // E. HERO COMMAND DECK TABS + 100% REAL LIVE MULTI-EXCHANGE FEED
+        // =====================================================================
+        const deckPanels = {
+          tape: document.getElementById('deckPanelTape'),
+          curve: document.getElementById('deckPanelCurve'),
+          consensus: document.getElementById('deckPanelConsensus'),
+        };
+        let activeDeckTab = 'tape';
+
+        document.querySelectorAll('.deck-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeDeckTab = btn.dataset.deckTab;
+            document.querySelectorAll('.deck-tab-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'deck-tab-btn px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/45 font-mono text-[11px] font-semibold text-emerald-300 cursor-pointer'
+                : 'deck-tab-btn px-2.5 py-1 rounded-lg bg-transparent border border-transparent hover:border-[#262626] font-mono text-[11px] font-semibold text-neutral-400 hover:text-white cursor-pointer';
+            });
+            Object.entries(deckPanels).forEach(([k, el]) => {
+              el.classList.toggle('hidden', k !== activeDeckTab);
+            });
+            if (activeDeckTab === 'curve') drawSpreadCanvas();
+          });
+        });
+
+        const TRACKED = [
+          { symbol: 'BTC', dec: 2, binance: 'BTCUSDT', okx: 'BTC-USDT', bybit: 'BTCUSDT', coinbase: 'BTC-USDT' },
+          { symbol: 'ETH', dec: 2, binance: 'ETHUSDT', okx: 'ETH-USDT', bybit: 'ETHUSDT', coinbase: 'ETH-USDT' },
+          { symbol: 'SOL', dec: 2, binance: 'SOLUSDT', okx: 'SOL-USDT', bybit: 'SOLUSDT', coinbase: 'SOL-USDT' },
+          { symbol: 'BNB', dec: 2, binance: 'BNBUSDT', okx: 'BNB-USDT', bybit: 'BNBUSDT', coinbase: null },
+        ];
+
+        const spreadTrace = [];
+        let sessionPeakSpread = null;
+        let liveSyncBusy = false;
+
+        function escapeHtml(str) {
+          return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function fmtPrice(val, dec = 2) {
+          if (!Number.isFinite(val)) return '--';
+          return '$' + val.toLocaleString('en-US', {
+            minimumFractionDigits: dec,
+            maximumFractionDigits: dec,
+          });
+        }
+
+        async function fetchJSON(url, timeoutMs = 4500) {
+          const go = async (u) => {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+              const r = await fetch(u, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
+              if (!r.ok) throw new Error(`HTTP ${r.status}`);
+              return await r.json();
+            } finally {
+              clearTimeout(t);
+            }
+          };
+          if (PROXY_BASE_URL) {
+            try { return await go(`${PROXY_BASE_URL}?url=${encodeURIComponent(url)}`); } catch (_) {}
+          }
+          return await go(url);
+        }
+
+        async function getBinanceMap() {
+          for (const u of ['https://data-api.binance.vision/api/v3/ticker/bookTicker', 'https://api.binance.com/api/v3/ticker/bookTicker']) {
+            try {
+              const arr = await fetchJSON(u);
+              if (Array.isArray(arr)) {
+                const m = {};
+                arr.forEach((x) => { if (x && x.symbol) m[x.symbol] = { bid: +x.bidPrice, ask: +x.askPrice }; });
+                return m;
+              }
+            } catch (_) {}
+          }
+          throw new Error('Binance offline');
+        }
+
+        async function getOkxMap() {
+          const j = await fetchJSON('https://www.okx.com/api/v5/market/tickers?instType=SPOT');
+          const m = {};
+          (j?.data || []).forEach((x) => { if (x && x.instId) m[x.instId] = { bid: +x.bidPx, ask: +x.askPx }; });
+          if (!Object.keys(m).length) throw new Error('OKX offline');
+          return m;
+        }
+
+        async function getBybitMap() {
+          const j = await fetchJSON('https://api.bybit.com/v5/market/tickers?category=spot');
+          const m = {};
+          (j?.result?.list || []).forEach((x) => { if (x && x.symbol) m[x.symbol] = { bid: +x.bid1Price, ask: +x.ask1Price }; });
+          if (!Object.keys(m).length) throw new Error('Bybit offline');
+          return m;
+        }
+
+        async function getCoinbaseMap() {
+          const m = {};
+          await Promise.allSettled(
+            TRACKED.filter((p) => p.coinbase).map(async (p) => {
+              const d = await fetchJSON(`https://api.exchange.coinbase.com/products/${p.coinbase}/ticker`);
+              if (+d?.bid > 0 && +d?.ask > 0) m[p.coinbase] = { bid: +d.bid, ask: +d.ask };
+            })
+          );
+          if (!Object.keys(m).length) throw new Error('Coinbase offline');
+          return m;
+        }
+
+        function drawSpreadCanvas() {
+          const canvas = document.getElementById('deckSpreadCanvas');
+          if (!canvas) return;
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width < 20 || rect.height < 20) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const w = rect.width;
+          const h = rect.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Grid lines
+          ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+          ctx.lineWidth = 1;
+          for (let i = 1; i < 4; i++) {
+            const y = (h / 4) * i;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+          }
+
+          if (spreadTrace.length < 2) {
+            ctx.fillStyle = '#737373';
+            ctx.font = '11px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('Collecting live Ask→Bid samples...', w / 2, h / 2);
+            return;
+          }
+
+          const minV = Math.min(0, ...spreadTrace);
+          const maxV = Math.max(0.05, ...spreadTrace) * 1.15;
+          const span = Math.max(0.001, maxV - minV);
+          const pad = 14;
+
+          const pts = spreadTrace.map((v, idx) => ({
+            x: pad + (idx / Math.max(1, spreadTrace.length - 1)) * (w - pad * 2),
+            y: h - pad - ((v - minV) / span) * (h - pad * 2),
+          }));
+
+          // Gradient area
+          const grad = ctx.createLinearGradient(0, 0, 0, h);
+          grad.addColorStop(0, 'rgba(52, 211, 153, 0.28)');
+          grad.addColorStop(1, 'rgba(52, 211, 153, 0.0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, h - pad);
+          pts.forEach((p) => ctx.lineTo(p.x, p.y));
+          ctx.lineTo(pts[pts.length - 1].x, h - pad);
+          ctx.closePath();
+          ctx.fill();
+
+          // Emerald stroke
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.stroke();
+
+          // End glowing dot
+          const last = pts[pts.length - 1];
+          ctx.save();
+          ctx.fillStyle = '#34d399';
+          ctx.shadowColor = '#34d399';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(last.x, last.y, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        async function syncLiveFeeds() {
+          if (liveSyncBusy || document.hidden) return;
+          liveSyncBusy = true;
+          try {
+            const [b, o, y, c] = await Promise.allSettled([
+              getBinanceMap(),
+              getOkxMap(),
+              getBybitMap(),
+              getCoinbaseMap(),
+            ]);
+
+            const feeds = [];
+            if (b.status === 'fulfilled') feeds.push({ name: 'Binance', key: 'binance', map: b.value });
+            if (o.status === 'fulfilled') feeds.push({ name: 'OKX', key: 'okx', map: o.value });
+            if (y.status === 'fulfilled') feeds.push({ name: 'Bybit', key: 'bybit', map: y.value });
+            if (c.status === 'fulfilled') feeds.push({ name: 'Coinbase', key: 'coinbase', map: c.value });
+
+            const ok = feeds.length >= 2;
+            const syncTimeStr = new Date().toLocaleTimeString();
+            const liveMatrixTimestampEl = document.getElementById('liveMatrixTimestamp');
+            const heroLiveRowsEl = document.getElementById('heroLiveRows');
+
+            document.getElementById('headerStatusDot').className = ok ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'w-1.5 h-1.5 rounded-full bg-amber-400';
+            document.getElementById('headerStatusText').textContent = ok ? `${feeds.length}/4 LIVE` : 'LIMITED';
+            document.getElementById('deckLiveDot').className = ok ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'w-1.5 h-1.5 rounded-full bg-amber-400';
+            document.getElementById('deckVenueBadge').textContent = ok ? `${feeds.length}/4 VENUES` : 'OFFLINE';
+            document.getElementById('deckOnlineCount').textContent = `${feeds.length} / 4`;
+            document.getElementById('deckLastSync').textContent = `Sync: ${syncTimeStr}`;
+            if (liveMatrixTimestampEl) {
+              liveMatrixTimestampEl.textContent = `Last sync: ${syncTimeStr}`;
+            }
+
+            if (!ok) {
+              document.getElementById('deckTapeRows').innerHTML = `
+                <div class="p-5 text-center text-neutral-500 text-[11px]">
+                  Public exchange APIs restricted in this sandbox (${feeds.length}/4 reachable). Connect <span class="text-emerald-400">arbitrage_edge_proxy.js</span> for worldwide zero-CORS streaming.
+                </div>
+              `;
+              if (heroLiveRowsEl) {
+                heroLiveRowsEl.innerHTML = `
+                  <div class="px-4 py-6 text-center text-neutral-500 text-xs">
+                    Public exchange APIs restricted in this browser (${feeds.length}/4 reachable). Connect <span class="text-emerald-400">arbitrage_edge_proxy.js</span> for 100% global live tickers.
+                  </div>
+                `;
+              }
+              return;
+            }
+
+            const computed = [];
+            let bestOverall = null;
+
+            TRACKED.forEach((p) => {
+              const qs = [];
+              feeds.forEach((f) => {
+                const sym = p[f.key];
+                const q = sym ? f.map[sym] : null;
+                if (q && q.bid > 0 && q.ask > 0) qs.push({ venue: f.name, bid: q.bid, ask: q.ask });
+              });
+              if (qs.length < 2) return;
+
+              let best = null;
+              for (let i = 0; i < qs.length; i++) {
+                for (let j = 0; j < qs.length; j++) {
+                  if (i === j) continue;
+                  const sp = ((qs[j].bid - qs[i].ask) / qs[i].ask) * 100;
+                  if (!best || sp > best.spreadPct) {
+                    best = {
+                      symbol: p.symbol,
+                      dec: p.dec,
+                      buyVenue: qs[i].venue,
+                      buyAsk: qs[i].ask,
+                      sellVenue: qs[j].venue,
+                      sellBid: qs[j].bid,
+                      spreadPct: sp,
+                    };
+                  }
+                }
+              }
+              if (best) {
+                computed.push(best);
+                if (!bestOverall || best.spreadPct > bestOverall.spreadPct) bestOverall = best;
+              }
+            });
+
+            if (bestOverall) {
+              const sign = bestOverall.spreadPct >= 0 ? '+' : '';
+              document.getElementById('deckTopSpread').textContent = `${sign}${bestOverall.spreadPct.toFixed(3)}%`;
+              document.getElementById('deckTopRoute').textContent = `${bestOverall.symbol}: ${bestOverall.buyVenue} → ${bestOverall.sellVenue}`;
+              document.getElementById('deckCanvasReadout').textContent = `${bestOverall.symbol} ${sign}${bestOverall.spreadPct.toFixed(3)}%`;
+
+              spreadTrace.push(bestOverall.spreadPct);
+              if (spreadTrace.length > 40) spreadTrace.shift();
+              if (sessionPeakSpread === null || bestOverall.spreadPct > sessionPeakSpread) {
+                sessionPeakSpread = bestOverall.spreadPct;
+              }
+              document.getElementById('deckPeakVal').textContent = `${sessionPeakSpread >= 0 ? '+' : ''}${sessionPeakSpread.toFixed(3)}%`;
+              document.getElementById('deckSamplesVal').textContent = String(spreadTrace.length);
+            }
+
+            // Update Command Deck Tape Rows
+            document.getElementById('deckTapeRows').innerHTML = computed.map((r) => {
+              const pos = r.spreadPct > 0;
+              return `
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-[#0f0f0f] transition-colors">
+                  <div>
+                    <div class="font-bold text-white">${r.symbol}<span class="text-neutral-500 font-normal">/USDT</span></div>
+                    <div class="text-[10px] text-neutral-500 mt-0.5">${r.buyVenue} → ${r.sellVenue}</div>
+                  </div>
+                  <div class="text-right tabular-nums">
+                    <div class="text-[11px] text-neutral-300">$${r.buyAsk.toLocaleString('en-US', { minimumFractionDigits: r.dec, maximumFractionDigits: r.dec })}</div>
+                    <div class="text-[10px] text-neutral-500">Bid $${r.sellBid.toLocaleString('en-US', { minimumFractionDigits: r.dec, maximumFractionDigits: r.dec })}</div>
+                  </div>
+                  <span class="px-2 py-1 rounded-lg text-[11px] font-bold tabular-nums border ${pos ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-[#0a0a0a] text-neutral-400 border-[#262626]'}">
+                    ${pos ? '+' : ''}${r.spreadPct.toFixed(3)}%
+                  </span>
+                </div>
+              `;
+            }).join('');
+
+            // Update Live Multi-Exchange Ask -> Bid Matrix section
+            if (heroLiveRowsEl) {
+              if (!computed.length) {
+                heroLiveRowsEl.innerHTML = `
+                  <div class="px-4 py-6 text-center text-neutral-500 text-xs">
+                    Waiting for matching multi-exchange pairs...
+                  </div>
+                `;
+              } else {
+                heroLiveRowsEl.innerHTML = computed
+                  .map((r) => {
+                    const pos = r.spreadPct > 0;
+                    const formattedSpread = `${pos ? '+' : ''}${r.spreadPct.toFixed(3)}%`;
+                    return `
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 px-4 sm:px-5 py-3.5 items-center hover:bg-[#0e0e0e] transition-colors animate-tick">
+                        <!-- Pair -->
+                        <div class="md:col-span-2 flex items-center justify-between md:justify-start gap-2">
+                          <span class="font-bold text-white">${escapeHtml(r.symbol)}<span class="text-neutral-500 font-normal">/USDT</span></span>
+                          <span class="md:hidden px-2 py-0.5 rounded text-[11px] font-bold tabular-nums border ${
+                            pos
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                              : 'bg-black text-neutral-400 border-[#262626]'
+                          }">
+                            ${formattedSpread}
+                          </span>
+                        </div>
+
+                        <!-- Buy Leg (Lowest Ask) -->
+                        <div class="md:col-span-3 flex items-center justify-between md:justify-start gap-2 tabular-nums">
+                          <span class="text-emerald-400 font-semibold">${escapeHtml(r.buyVenue)}</span>
+                          <span class="text-neutral-100">${fmtPrice(r.buyAsk, r.dec)}</span>
+                        </div>
+
+                        <!-- Sell Leg (Highest Bid) -->
+                        <div class="md:col-span-3 flex items-center justify-between md:justify-start gap-2 tabular-nums">
+                          <span class="text-neutral-400 font-semibold">${escapeHtml(r.sellVenue)}</span>
+                          <span class="text-neutral-100">${fmtPrice(r.sellBid, r.dec)}</span>
+                        </div>
+
+                        <!-- Real Spread Badge (Desktop) -->
+                        <div class="hidden md:block md:col-span-2 tabular-nums">
+                          <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${
+                            pos
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                              : 'bg-black text-neutral-400 border-[#262626]'
+                          }">
+                            ${formattedSpread}
+                          </span>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="md:col-span-2 flex items-center justify-end">
+                          <span class="text-[11px] ${pos ? 'text-emerald-400' : 'text-neutral-500'}">
+                            ${pos ? '● Executable Gap' : '● Monitoring'}
+                          </span>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('');
+              }
+            }
+
+            // Update Top Marquee Ribbon with real live quotes
+            const ribbonItems = computed.map((r) => {
+              const s = r.spreadPct >= 0 ? '+' : '';
+              const c = r.spreadPct > 0 ? 'text-emerald-400' : 'text-neutral-400';
+              return `
+                <span class="inline-flex items-center gap-1.5">
+                  <strong class="text-neutral-200">${r.symbol}/USDT</strong>
+                  <span class="text-neutral-500">${r.buyVenue}→${r.sellVenue}</span>
+                  <span class="${c} font-semibold">${s}${r.spreadPct.toFixed(3)}%</span>
+                </span>
+              `;
+            }).join('<span class="text-neutral-700">•</span>');
+
+            const block = `<div class="flex items-center gap-6 px-4"><span class="text-emerald-400 font-semibold">● LIVE TICKERS</span>${ribbonItems}</div>`;
+            document.getElementById('liveTickerTrack').innerHTML = block + block;
+
+            if (activeDeckTab === 'curve') drawSpreadCanvas();
+          } finally {
+            liveSyncBusy = false;
+          }
+        }
+
+        // =====================================================================
+        // F. FAQ, MOBILE DRAWER & AUTH MODAL
+        // =====================================================================
+        document.querySelectorAll('.faq-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const box = btn.closest('.faq-box');
+            const body = box.querySelector('.faq-body');
+            const sym = box.querySelector('.faq-sym');
+            const open = !body.classList.contains('hidden');
+            document.querySelectorAll('.faq-body').forEach((b) => b.classList.add('hidden'));
+            document.querySelectorAll('.faq-sym').forEach((s) => { s.textContent = '+'; });
+            if (!open) {
+              body.classList.remove('hidden');
+              sym.textContent = '−';
+            }
+          });
+        });
+
+        const mobileDrawer = document.getElementById('mobileNavDrawer');
+        document.getElementById('mobileToggleBtn').addEventListener('click', () => {
+          mobileDrawer.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach((a) => {
+          a.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+        });
+
+        function openAuth(mode) {
+          parent.postMessage({type: 'quvio-home-auth', mode: mode === 'signin' ? 'signin' : 'signup'}, '*');
+        }
+        document.querySelectorAll('[data-open-auth]').forEach((b) => {
+          b.addEventListener('click', () => openAuth(b.dataset.openAuth));
+        });
+        // =====================================================================
+        // F2. AI ARBITRAGE YIELD CALCULATOR ENGINE
+        // =====================================================================
+        const calcAmountInput = document.getElementById('calcAmountInput');
+        const calcAmountSlider = document.getElementById('calcAmountSlider');
+        const calcTierBadge = document.getElementById('calcTierBadge');
+        const calcDailyOut = document.getElementById('calcDailyOut');
+        const calcProfitOut = document.getElementById('calcProfitOut');
+        const calcTotalOut = document.getElementById('calcTotalOut');
+        const calcCurveMeta = document.getElementById('calcCurveMeta');
+        const calcEndDayLabel = document.getElementById('calcEndDayLabel');
+        const calcCurveLine = document.getElementById('calcCurveLine');
+        const calcCurveArea = document.getElementById('calcCurveArea');
+        const calcRailNote = document.getElementById('calcRailNote');
+        const compoundToggleBtn = document.getElementById('compoundToggleBtn');
+        const compoundKnob = document.getElementById('compoundKnob');
+        const deployAllocationBtn = document.getElementById('deployAllocationBtn');
+        const v2ToastBox = document.getElementById('v2ToastBox');
+
+        let calcAmount = 20;
+        let calcDays = 8;
+        let calcCompound = false;
+        let calcRail = 'USDT';
+
+        function resolveVaultTier() { return HOMEPAGE_PLANS.find(p => p.days === calcDays) || HOMEPAGE_PLANS[0]; }
+
+        function fmtCalcUsd(val) {
+          return '$' + val.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+        }
+
+        function showV2Toast(msg) {
+          if (!v2ToastBox) return;
+          const toast = document.createElement('div');
+          toast.className = 'pointer-events-auto rounded-xl bg-[#0a0a0a] border border-emerald-500/45 px-4 py-2.5 font-mono text-xs text-emerald-300 shadow-[0_12px_36px_rgba(0,0,0,0.85)]';
+          toast.textContent = msg;
+          v2ToastBox.appendChild(toast);
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.25s ease';
+            setTimeout(() => toast.remove(), 260);
+          }, 3200);
+        }
+
+        function updateCalculator() {
+          if (!calcTierBadge || !calcCurveLine || !calcCurveArea) return;
+          const tier = resolveVaultTier(calcAmount);
+          const r = tier.dailyRate;
+
+          calcTierBadge.textContent = `${tier.name} (${(r * 100).toFixed(2)}%/day)`;
+
+          const points = [];
+          for (let d = 0; d <= calcDays; d++) {
+            if (d === 0) {
+              points.push(calcAmount);
+            } else {
+              const val = calcCompound
+                ? calcAmount * Math.pow(1 + r, d)
+                : calcAmount * (1 + r * d);
+              points.push(val);
+            }
+          }
+
+          const finalVal = points[points.length - 1];
+          const totalProfit = finalVal - calcAmount;
+          const dayOneYield = calcAmount * r;
+
+          calcDailyOut.textContent = `+${fmtCalcUsd(dayOneYield)}`;
+          calcProfitOut.textContent = `+${fmtCalcUsd(totalProfit)}`;
+          calcTotalOut.textContent = fmtCalcUsd(finalVal);
+
+          calcCurveMeta.textContent = `${calcCompound ? 'COMPOUNDING' : 'LINEAR'} CURVE · ${calcDays} DAYS`;
+          calcEndDayLabel.textContent = `DAY ${calcDays}`;
+          calcRailNote.innerHTML = `Selected asset <strong class="text-neutral-200">${escapeHtml(calcRail)}</strong>`;
+
+          const svgW = 420;
+          const svgH = 120;
+          const padY = 12;
+          const minV = points[0];
+          const maxV = Math.max(minV + 1, points[points.length - 1]);
+
+          const coords = points.map((v, i) => {
+            const x = (i / calcDays) * svgW;
+            const y = svgH - padY - ((v - minV) / (maxV - minV)) * (svgH - padY * 2);
+            return [x, y];
+          });
+
+          const lineD = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
+          const areaD = `${lineD} L${svgW},${svgH} L0,${svgH} Z`;
+          calcCurveLine.setAttribute('d', lineD);
+          calcCurveArea.setAttribute('d', areaD);
+        }
+
+        function setCalcAmount(val) {
+          const clamped = Math.max(20, Math.min(250000, Math.round(val)));
+          calcAmount = clamped;
+          if (calcAmountInput) calcAmountInput.value = String(clamped);
+          if (calcAmountSlider) calcAmountSlider.value = String(Math.min(100000, clamped));
+
+          document.querySelectorAll('.calc-preset-btn').forEach((b) => {
+            const active = Number(b.dataset.amt) === clamped;
+            b.className = active
+              ? 'calc-preset-btn px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/45 font-mono text-[11px] text-emerald-300 cursor-pointer transition-colors'
+              : 'calc-preset-btn px-2.5 py-1 rounded-lg bg-black border border-[#262626] hover:border-[#404040] font-mono text-[11px] text-neutral-400 cursor-pointer transition-colors';
+          });
+          updateCalculator();
+        }
+
+        if (calcAmountSlider) {
+          calcAmountSlider.addEventListener('input', (e) => setCalcAmount(Number(e.target.value)));
+        }
+        if (calcAmountInput) {
+          calcAmountInput.addEventListener('input', (e) => {
+            const n = Number(e.target.value);
+            if (Number.isFinite(n) && n >= 20) setCalcAmount(n);
+          });
+        }
+
+        document.querySelectorAll('.calc-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setCalcAmount(Number(btn.dataset.amt)));
+        });
+
+        document.querySelectorAll('.calc-day-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            calcDays = Number(btn.dataset.days) || 8;
+            document.querySelectorAll('.calc-day-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'calc-day-btn py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/45 font-mono text-xs font-semibold text-emerald-300 cursor-pointer transition-all'
+                : 'calc-day-btn py-2.5 rounded-xl bg-black border border-[#262626] hover:border-[#3a3a3a] font-mono text-xs font-semibold text-neutral-400 cursor-pointer transition-all';
+            });
+            updateCalculator();
+          });
+        });
+
+        document.querySelectorAll('.rail-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            calcRail = btn.dataset.rail || 'USDT';
+            document.querySelectorAll('.rail-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'rail-btn flex-1 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/45 font-mono text-[11px] font-semibold text-emerald-300 cursor-pointer transition-all'
+                : 'rail-btn flex-1 py-1.5 rounded-lg bg-[#0a0a0a] border border-[#262626] hover:border-[#3a3a3a] font-mono text-[11px] font-semibold text-neutral-400 cursor-pointer transition-all';
+            });
+            updateCalculator();
+          });
+        });
+
+        if (compoundToggleBtn && compoundKnob) {
+          compoundToggleBtn.addEventListener('click', () => {
+            calcCompound = !calcCompound;
+            compoundToggleBtn.setAttribute('aria-checked', String(calcCompound));
+            compoundToggleBtn.className = calcCompound
+              ? 'w-11 h-6 rounded-full bg-emerald-500/25 border border-emerald-500/60 p-0.5 cursor-pointer transition-colors relative shrink-0'
+              : 'w-11 h-6 rounded-full bg-[#151515] border border-[#262626] p-0.5 cursor-pointer transition-colors relative shrink-0';
+            compoundKnob.className = calcCompound
+              ? 'block w-4 h-4 rounded-full bg-emerald-400 translate-x-5 transition-transform shadow-[0_0_8px_#34d399]'
+              : 'block w-4 h-4 rounded-full bg-neutral-500 translate-x-0 transition-transform';
+            updateCalculator();
+          });
+        }
+
+        if (deployAllocationBtn) {
+          deployAllocationBtn.addEventListener('click', () => {
+            const tier = resolveVaultTier(calcAmount);
+            showV2Toast(`Paper estimate for ${fmtCalcUsd(calcAmount)} (${calcRail}) · ${tier.name} · ${calcDays} Days`);
+            openAuth('signup');
+          });
+        }
+
+        // =====================================================================
+        // G. BOOTSTRAP ON WINDOW LOAD
+        // =====================================================================
+        // 3-Step Execution Flow Interactive Cycling & Signal Pulses
+        const FLOW_ROUTES = [
+          { route: 'Binance → OKX', pair: 'BTC ⇄ ETH', desc: 'Spatial Ask→Bid · +0.14% net', ret: '+$57.50 / day' },
+          { route: 'OKX 3-Leg Loop', pair: 'LTC ⇄ TON', desc: 'Triangular Path · +0.11% net', ret: '+$48.20 / day' },
+          { route: 'Bybit Perp Basis', pair: 'BNB ⇄ ETH', desc: 'Funding Carry · +0.16% / 8h', ret: '+$64.00 / day' },
+        ];
+        let activeFlowIdx = 0;
+
+        function setActiveFlowRoute(idx) {
+          activeFlowIdx = ((idx % FLOW_ROUTES.length) + FLOW_ROUTES.length) % FLOW_ROUTES.length;
+          const item = FLOW_ROUTES[activeFlowIdx];
+
+          document.querySelectorAll('.flow-route-item').forEach((btn, i) => {
+            const isSel = i === activeFlowIdx;
+            const badgeNum = btn.querySelector('span.w-7');
+            const titleEl = btn.querySelector('span.text-xs');
+            const bestTag = btn.querySelector('.flow-best-tag');
+            const pairPill = btn.querySelector('span.shrink-0:last-child');
+
+            btn.className = isSel
+              ? 'flow-route-item w-full text-left rounded-xl bg-emerald-500/10 border border-emerald-500/65 px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all shadow-[0_0_24px_rgba(16,185,129,0.16)]'
+              : 'flow-route-item w-full text-left rounded-xl bg-[#090909] border border-[#202020] hover:border-[#343434] px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-all';
+
+            if (badgeNum) {
+              badgeNum.className = isSel
+                ? 'w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-xs font-bold shrink-0'
+                : 'w-7 h-7 rounded-lg bg-black border border-[#262626] flex items-center justify-center text-neutral-400 text-xs font-bold shrink-0';
+            }
+            if (titleEl) {
+              titleEl.className = isSel
+                ? 'text-xs font-bold text-white truncate'
+                : 'text-xs font-semibold text-neutral-200 truncate';
+            }
+            if (bestTag) {
+              bestTag.classList.toggle('hidden', !isSel);
+            }
+            if (pairPill) {
+              pairPill.className = isSel
+                ? 'px-2 py-1 rounded-lg bg-black border border-emerald-500/35 text-[10px] font-bold text-emerald-300 shrink-0'
+                : 'px-2 py-1 rounded-lg bg-black border border-[#262626] text-[10px] text-neutral-400 shrink-0';
+            }
+          });
+
+          const flowReturnVal = document.getElementById('flowReturnVal');
+          const flowStreamRoute = document.getElementById('flowStreamRoute');
+          const flowMobileRouteTitle = document.getElementById('flowMobileRouteTitle');
+          const flowMobileRouteMeta = document.getElementById('flowMobileRouteMeta');
+          const flowMobileReturn = document.getElementById('flowMobileReturn');
+
+          if (flowReturnVal) flowReturnVal.textContent = item.ret;
+          if (flowStreamRoute) flowStreamRoute.textContent = item.route;
+          if (flowMobileRouteTitle) flowMobileRouteTitle.textContent = `${item.route} (${item.pair})`;
+          if (flowMobileRouteMeta) flowMobileRouteMeta.textContent = item.desc;
+          if (flowMobileReturn) flowMobileReturn.textContent = `${item.ret} est.`;
+        }
+
+        document.querySelectorAll('.flow-route-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setActiveFlowRoute(Number(btn.dataset.flowIdx) || 0);
+          });
+        });
+
+        let homePaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("pauseHomepage").addEventListener("click", (e) => { homePaused = !homePaused; e.target.textContent = homePaused ? "Resume live updates" : "Pause live updates"; document.body.classList.toggle("home-paused", homePaused); if (!homePaused) { syncLiveFeeds(); requestAnimationFrame(tickFlowPulses); } });
+        // Animate traveling signal dots along top & bottom paths
+        const flowPulsesGroup = document.getElementById('flowPulsesGroup');
+        const settlementLoopPath = document.getElementById('settlementLoopPath');
+        let pulseAnimStart = null;
+
+        function tickFlowPulses(ts) {
+          if (!pulseAnimStart) pulseAnimStart = ts;
+          const t = ((ts - pulseAnimStart) % 2600) / 2600;
+
+          if (flowPulsesGroup) {
+            const leftX = 186 + (326 - 186) * ((t * 1.4) % 1);
+            const rightX = 754 + (894 - 754) * ((t * 1.4 + 0.35) % 1);
+            let loopPt = { x: 103, y: 242 };
+            if (settlementLoopPath && typeof settlementLoopPath.getPointAtLength === 'function') {
+              const totalLen = settlementLoopPath.getTotalLength();
+              if (totalLen > 0) {
+                loopPt = settlementLoopPath.getPointAtLength(totalLen * t);
+              }
+            }
+
+            flowPulsesGroup.innerHTML = `
+              <circle cx="${leftX.toFixed(1)}" cy="168" r="4" fill="#6ee7b7" filter="url(#quvioGlowEmerald)" />
+              <circle cx="${rightX.toFixed(1)}" cy="168" r="4" fill="#6ee7b7" filter="url(#quvioGlowEmerald)" />
+              <circle cx="${loopPt.x.toFixed(1)}" cy="${loopPt.y.toFixed(1)}" r="4.5" fill="#34d399" filter="url(#quvioGlowEmerald)" />
+            `;
+          }
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden && !homePaused) requestAnimationFrame(tickFlowPulses);
+        }
+
+        // Route selection is manual; no automatic cycling.
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden && !homePaused) requestAnimationFrame(tickFlowPulses);
+
+        let booted = false;
+        function startApp() {
+          if (booted) return;
+          booted = true;
+
+          renderStrategy('spot');
+          updateCalculator();
+          if (!homePaused) syncLiveFeeds();
+
+          window.addEventListener('resize', () => {
+            if (activeDeckTab === 'curve') drawSpreadCanvas();
+          });
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !homePaused) syncLiveFeeds();
+          });
+          setInterval(() => { if (!document.hidden && !homePaused) syncLiveFeeds(); }, 4000);
+        }
+
+        window.onload = startApp;
+        if (document.readyState === 'complete') startApp();
+      } catch (err) {
+        console.error('Quvio V2 Homepage error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -147,3 +147,9 @@
 
 - [x] Add the uploaded calculator below the paper-preview note using the confirmed vault plans.
 - [x] Verify estimates, amount controls, compounding, paper-only action and desktop/phone layouts.
+
+# Homepage and accounts
+
+- [ ] Make the uploaded page the public homepage and preserve the dashboard at Overview.
+- [ ] Enable real sign-up, login, sign-out and email password recovery with stored usernames.
+- [ ] Verify homepage desktop/phone layouts, account handling and profile access rules.

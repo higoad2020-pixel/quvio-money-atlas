@@ -24,8 +24,9 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "./shared";
+import { AccountControl } from "@/components/auth/account-control";
 const navigation = [
-  { label: "Overview", to: "/", icon: LayoutDashboard },
+  { label: "Overview", to: "/overview", icon: LayoutDashboard },
   { label: "Deposit", to: "/deposit", icon: ArrowDownToLine },
   { label: "Withdraw", to: "/withdraw", icon: ArrowUpFromLine },
   { label: "Activate Bot", to: "/investments", icon: Layers },
@@ -185,14 +186,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             <span />
           </button>
           <span className="topbar-divider" />
-          <Link to="/settings" className="profile">
-            <span className="avatar">JD</span>
-            <span className="profile-text">
-              <strong>Jamie Davis</strong>
-              <small>Demo account</small>
-            </span>
-            <ChevronDown size={15} />
-          </Link>
+          <AccountControl />
         </div>
       </header>
       <Dialog open={notifications} onOpenChange={setNotifications}>

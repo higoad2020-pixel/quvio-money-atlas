@@ -21,7 +21,7 @@ export function ScannerPage() {
   );
 }
 
-const overviewRoute = getRouteApi("/");
+const overviewRoute = getRouteApi("/overview");
 
 export function OverviewScanner() {
   const search = overviewRoute.useSearch();
