@@ -5,6 +5,19 @@
   color: var(--foreground);
   font-size: 13px;
 }
+.admin-ai-summary {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  background: var(--card);
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.admin-ai-summary small { color: var(--muted-foreground); font-size: 10px; }
 .admin-shell button,
 .admin-login button {
   cursor: pointer;

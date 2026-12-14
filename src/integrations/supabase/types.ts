@@ -242,6 +242,39 @@ export type Database = {
           },
         ]
       }
+      support_ticket_summaries: {
+        Row: {
+          generated_at: string | null
+          model: string
+          status: string
+          summary: string | null
+          ticket_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          generated_at?: string | null
+          model?: string
+          status?: string
+          summary?: string | null
+          ticket_id: string
+        }
+        Update: {
+          generated_at?: string | null
+          model?: string
+          status?: string
+          summary?: string | null
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_ticket_summaries_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: true
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       support_tickets: {
         Row: {
           assigned_to: string | null

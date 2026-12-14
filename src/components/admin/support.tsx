@@ -15,6 +15,7 @@ import {
   assignAdminSupportTicket,
   replyAdminSupportTicket,
   setAdminSupportStatus,
+  getAdminSupportSummary,
 } from "@/lib/admin-support.functions";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Pagination } from "./users";
@@ -55,6 +56,14 @@ function SupportRecords({ canAssign }: { canAssign: boolean }) {
   const replyFn = useServerFn(replyAdminSupportTicket);
   const statusFn = useServerFn(setAdminSupportStatus);
   const assignFn = useServerFn(assignAdminSupportTicket);
+  const summaryFn = useServerFn(getAdminSupportSummary);
+  const summary = useQuery({
+    queryKey: ["admin", "support-summary", selectedId],
+    queryFn: () => summaryFn({ data: { ticketId: selectedId! } }),
+    enabled: Boolean(selectedId && conversation.data),
+    retry: false,
+    staleTime: 0,
+  });
   const refresh = async () => {
     await queryClient.invalidateQueries({ queryKey: ["admin"] });
     await queryClient.invalidateQueries({ queryKey: ["support"] });
@@ -199,6 +208,15 @@ function SupportRecords({ canAssign }: { canAssign: boolean }) {
           {conversation.isError && <p className="admin-error">{conversation.error.message}</p>}
           {ticket && (
             <div className="admin-support-detail">
+              <section className="admin-ai-summary" aria-label="AI-generated ticket summary">
+                <h3>AI-generated summary</h3>
+                {summary.isPending ? <p role="status">Preparing the ticket summary…</p>
+                  : summary.isError || summary.data?.status === "unavailable" ? <p>Summary unavailable. Use the original customer message below; the ticket is saved.</p>
+                  : !summary.data ? <p>AI summaries apply to new tickets only.</p>
+                  : summary.data.status !== "ready" ? <p role="status">Summary generation is in progress. Reopen the ticket later to check.</p>
+                  : <p>{summary.data.summary}</p>}
+                <small>AI-generated from the initial ticket. Check against the original message; replies, status, and financial records are unchanged.</small>
+              </section>
               <div className="admin-ticket-meta">
                 <span>
                   Status{" "}

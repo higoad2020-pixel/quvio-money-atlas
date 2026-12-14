@@ -173,3 +173,8 @@
 - [x] Complete Support Tickets with persistent admin/customer conversations.
 - [x] Verify permissions, duplicate-action protection, persistence, CSV export and desktop/mobile layouts.
 - [ ] Real payment-provider submissions and confirmations. Blocked: no provider is connected; modules remain empty until genuine records arrive and never infer payment.
+
+# AI support ticket summaries
+- [x] Add private summary storage for new tickets and AI Gateway generation with duplicate-call protection.
+- [x] Show AI-labelled summaries and safe unavailable states in the admin conversation.
+- [x] Verify real generation, persistence, staff-only access and phone/desktop presentation.

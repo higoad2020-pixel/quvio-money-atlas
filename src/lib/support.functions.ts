@@ -57,7 +57,15 @@ export const createMySupportTicket = createServerFn({ method: "POST" })
       )
       .single();
     if (error) throw new Error("Your ticket could not be created. Your account may be suspended.");
-    return mySupportTicketSchema.parse(ticket);
+    const saved = mySupportTicketSchema.parse(ticket);
+    try {
+      const { ensureSupportSummary } = await import("./support-summary.server");
+      await ensureSupportSummary(saved);
+    } catch {
+      // The customer's ticket remains saved even if summary storage is unavailable.
+      console.warn("Support ticket saved; AI summary unavailable");
+    }
+    return saved;
   });
 export const replyMySupportTicket = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
