@@ -14,6 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_balances: {
+        Row: {
+          available: number
+          currency: string
+          locked: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          available?: number
+          currency: string
+          locked?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          available?: number
+          currency?: string
+          locked?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       admin_audit_logs: {
         Row: {
           action: string
@@ -39,22 +64,218 @@ export type Database = {
         }
         Relationships: []
       }
+      deposits: {
+        Row: {
+          admin_reason: string | null
+          amount: number
+          currency: string
+          id: string
+          payment_method: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["deposit_status"]
+          submitted_at: string
+          transaction_hash: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_reason?: string | null
+          amount: number
+          currency: string
+          id?: string
+          payment_method: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["deposit_status"]
+          submitted_at?: string
+          transaction_hash: string
+          user_id: string
+        }
+        Update: {
+          admin_reason?: string | null
+          amount?: number
+          currency?: string
+          id?: string
+          payment_method?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["deposit_status"]
+          submitted_at?: string
+          transaction_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      financial_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          direction: Database["public"]["Enums"]["transaction_direction"]
+          id: string
+          kind: Database["public"]["Enums"]["financial_transaction_kind"]
+          reference_id: string
+          reference_label: string
+          status: Database["public"]["Enums"]["financial_transaction_status"]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          currency: string
+          direction: Database["public"]["Enums"]["transaction_direction"]
+          id?: string
+          kind: Database["public"]["Enums"]["financial_transaction_kind"]
+          reference_id: string
+          reference_label?: string
+          status?: Database["public"]["Enums"]["financial_transaction_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          direction?: Database["public"]["Enums"]["transaction_direction"]
+          id?: string
+          kind?: Database["public"]["Enums"]["financial_transaction_kind"]
+          reference_id?: string
+          reference_label?: string
+          status?: Database["public"]["Enums"]["financial_transaction_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
           id: string
+          referral_code: string | null
+          status: Database["public"]["Enums"]["account_status"]
           username: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           id: string
+          referral_code?: string | null
+          status?: Database["public"]["Enums"]["account_status"]
           username?: string
         }
         Update: {
           created_at?: string
           id?: string
+          referral_code?: string | null
+          status?: Database["public"]["Enums"]["account_status"]
           username?: string
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          commission_amount: number
+          commission_status: Database["public"]["Enums"]["referral_commission_status"]
+          id: string
+          referred_user_id: string
+          referrer_id: string
+          registered_at: string
+          status: Database["public"]["Enums"]["referral_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          commission_amount?: number
+          commission_status?: Database["public"]["Enums"]["referral_commission_status"]
+          id?: string
+          referred_user_id: string
+          referrer_id: string
+          registered_at?: string
+          status?: Database["public"]["Enums"]["referral_status"]
+        }
+        Update: {
+          commission_amount?: number
+          commission_status?: Database["public"]["Enums"]["referral_commission_status"]
+          id?: string
+          referred_user_id?: string
+          referrer_id?: string
+          registered_at?: string
+          status?: Database["public"]["Enums"]["referral_status"]
+        }
+        Relationships: []
+      }
+      support_messages: {
+        Row: {
+          author_id: string
+          author_role: Database["public"]["Enums"]["support_message_author"]
+          body: string
+          created_at: string
+          id: string
+          ticket_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          author_role: Database["public"]["Enums"]["support_message_author"]
+          body: string
+          created_at?: string
+          id?: string
+          ticket_id: string
+        }
+        Update: {
+          author_id?: string
+          author_role?: Database["public"]["Enums"]["support_message_author"]
+          body?: string
+          created_at?: string
+          id?: string
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_tickets: {
+        Row: {
+          assigned_to: string | null
+          closed_at: string | null
+          created_at: string
+          description: string
+          id: string
+          last_reply_at: string | null
+          status: Database["public"]["Enums"]["support_ticket_status"]
+          subject: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          closed_at?: string | null
+          created_at?: string
+          description: string
+          id?: string
+          last_reply_at?: string | null
+          status?: Database["public"]["Enums"]["support_ticket_status"]
+          subject: string
+          user_id: string
+        }
+        Update: {
+          assigned_to?: string | null
+          closed_at?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          last_reply_at?: string | null
+          status?: Database["public"]["Enums"]["support_ticket_status"]
+          subject?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -80,13 +301,78 @@ export type Database = {
         }
         Relationships: []
       }
+      withdrawals: {
+        Row: {
+          admin_reason: string | null
+          amount: number
+          completed_at: string | null
+          currency: string
+          id: string
+          payment_method: string
+          payment_reference: string | null
+          processed_at: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["withdrawal_status"]
+          submitted_at: string
+          user_id: string
+          wallet_address: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_reason?: string | null
+          amount: number
+          completed_at?: string | null
+          currency: string
+          id?: string
+          payment_method: string
+          payment_reference?: string | null
+          processed_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["withdrawal_status"]
+          submitted_at?: string
+          user_id: string
+          wallet_address: string
+        }
+        Update: {
+          admin_reason?: string | null
+          amount?: number
+          completed_at?: string | null
+          currency?: string
+          id?: string
+          payment_method?: string
+          payment_reference?: string | null
+          processed_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["withdrawal_status"]
+          submitted_at?: string
+          user_id?: string
+          wallet_address?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       admin_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_assert_account_action: { Args: { _user_id: string }; Returns: Json }
+      admin_assign_ticket: {
+        Args: { _assignee: string; _ticket_id: string }
+        Returns: undefined
+      }
+      admin_complete_withdrawal: {
+        Args: { _payment_reference: string; _withdrawal_id: string }
+        Returns: undefined
+      }
       admin_dashboard: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_deposits: {
+        Args: { _page?: number; _query?: string; _status?: string }
+        Returns: Json
+      }
       admin_directory: {
         Args: {
           _page?: number
@@ -96,9 +382,101 @@ export type Database = {
         }
         Returns: Json
       }
+      admin_process_withdrawal: {
+        Args: { _withdrawal_id: string }
+        Returns: undefined
+      }
       admin_record_access: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      admin_referral_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_referrals: {
+        Args: {
+          _commission?: string
+          _page?: number
+          _query?: string
+          _status?: string
+        }
+        Returns: Json
+      }
+      admin_reply_ticket: {
+        Args: { _body: string; _ticket_id: string }
+        Returns: undefined
+      }
+      admin_review_deposit: {
+        Args: {
+          _decision: Database["public"]["Enums"]["deposit_status"]
+          _deposit_id: string
+          _reason?: string
+        }
+        Returns: undefined
+      }
+      admin_review_withdrawal: {
+        Args: {
+          _decision: Database["public"]["Enums"]["withdrawal_status"]
+          _reason?: string
+          _withdrawal_id: string
+        }
+        Returns: undefined
+      }
+      admin_set_account_status: {
+        Args: {
+          _status: Database["public"]["Enums"]["account_status"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      admin_set_ticket_status: {
+        Args: {
+          _status: Database["public"]["Enums"]["support_ticket_status"]
+          _ticket_id: string
+        }
+        Returns: undefined
+      }
+      admin_support_assignees: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      admin_support_conversation: {
+        Args: { _ticket_id: string }
+        Returns: Json
+      }
+      admin_support_tickets: {
+        Args: { _page?: number; _query?: string; _status?: string }
+        Returns: Json
+      }
+      admin_transactions: {
+        Args: {
+          _from?: string
+          _kind?: string
+          _limit?: number
+          _maximum?: number
+          _minimum?: number
+          _page?: number
+          _query?: string
+          _status?: string
+          _to?: string
+        }
+        Returns: Json
+      }
+      admin_update_profile: {
+        Args: { _user_id: string; _username: string }
+        Returns: undefined
+      }
+      admin_user_details: { Args: { _user_id: string }; Returns: Json }
+      admin_user_directory: {
+        Args: {
+          _page?: number
+          _query?: string
+          _sort?: string
+          _status?: string
+        }
+        Returns: Json
+      }
+      admin_withdrawals: {
+        Args: { _page?: number; _query?: string; _status?: string }
+        Returns: Json
       }
       has_role: {
         Args: {
@@ -107,15 +485,33 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_account_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_admin_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_finance_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_support_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
+      account_status: "active" | "suspended"
       app_role:
         | "super_admin"
         | "admin"
         | "finance_manager"
         | "support_manager"
         | "viewer"
+      deposit_status: "pending" | "approved" | "rejected"
+      financial_transaction_kind: "deposit" | "withdrawal"
+      financial_transaction_status: "pending" | "completed" | "rejected"
+      referral_commission_status: "none" | "pending" | "paid"
+      referral_status: "active" | "inactive"
+      support_message_author: "customer" | "admin"
+      support_ticket_status: "open" | "pending" | "answered" | "closed"
+      transaction_direction: "credit" | "debit"
+      withdrawal_status:
+        | "pending"
+        | "approved"
+        | "processing"
+        | "completed"
+        | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -243,12 +639,28 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      account_status: ["active", "suspended"],
       app_role: [
         "super_admin",
         "admin",
         "finance_manager",
         "support_manager",
         "viewer",
+      ],
+      deposit_status: ["pending", "approved", "rejected"],
+      financial_transaction_kind: ["deposit", "withdrawal"],
+      financial_transaction_status: ["pending", "completed", "rejected"],
+      referral_commission_status: ["none", "pending", "paid"],
+      referral_status: ["active", "inactive"],
+      support_message_author: ["customer", "admin"],
+      support_ticket_status: ["open", "pending", "answered", "closed"],
+      transaction_direction: ["credit", "debit"],
+      withdrawal_status: [
+        "pending",
+        "approved",
+        "processing",
+        "completed",
+        "rejected",
       ],
     },
   },

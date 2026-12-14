@@ -15,6 +15,34 @@
       "when": 1797219279118,
       "tag": "0001_admin_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797221283095,
+      "tag": "0002_admin_user_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797221400831,
+      "tag": "0003_admin_financial_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797221520158,
+      "tag": "0004_admin_referral_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797221576485,
+      "tag": "0005_admin_support_tickets",
+      "breakpoints": true
     }
   ]
 }
