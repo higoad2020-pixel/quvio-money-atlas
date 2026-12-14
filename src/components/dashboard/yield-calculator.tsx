@@ -4,8 +4,8 @@ import { Button } from "./shared";
 
 export function YieldCalculator() {
   const [planId, setPlanId] = useState("institutional");
-  const [amount, setAmount] = useState("100000");
-  const [compound, setCompound] = useState(true);
+  const [amount, setAmount] = useState("20");
+  const [compound, setCompound] = useState(false);
   const [rail, setRail] = useState("USDT");
   const [feedback, setFeedback] = useState("");
   const gradientId = useId();

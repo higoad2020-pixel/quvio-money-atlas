@@ -4,12 +4,22 @@ import { YieldCalculator } from "@/components/dashboard/yield-calculator";
 
 afterEach(cleanup);
 describe("Paper yield calculator", () => {
+  it("starts with auto-compounding off and the $20 minimum allocation", () => {
+    render(<YieldCalculator />);
+    expect(screen.getByLabelText("Capital Allocation (USD)")).toHaveValue(20);
+    expect(screen.getByRole("switch", { name: "Toggle auto-compounding" })).toHaveAttribute(
+      "aria-checked",
+      "false",
+    );
+  });
   it("uses the confirmed tier and updates only for the selected compounding setting", () => {
     render(<YieldCalculator />);
     fireEvent.change(screen.getByLabelText("Capital Allocation (USD)"), { target: { value: "20" } });
     fireEvent.click(screen.getByRole("button", { name: "8 Days Starter Spot" }));
     expect(screen.getByText("Starter Spot (2.50%/day)")).toBeInTheDocument();
-    expect(screen.getByText("+$0.50")).toBeInTheDocument();
+    expect(screen.getByText("+$4.00")).toBeInTheDocument();
+    expect(screen.getByText("$24.00")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("switch", { name: "Toggle auto-compounding" }));
     expect(screen.getByText("+$4.37")).toBeInTheDocument();
     expect(screen.getByText("$24.37")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("switch", { name: "Toggle auto-compounding" }));
