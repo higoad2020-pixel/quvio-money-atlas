@@ -2,6 +2,10 @@ import { z } from "zod";
 import { adminRoles } from "./admin";
 
 export const accountStatusSchema = z.enum(["active", "suspended"]);
+// HTML patterns use Unicode sets, where a literal hyphen must be escaped.
+export const adminUsernamePattern = String.raw`[A-Za-z0-9_\-]{3,30}`;
+export const adminUsernameMessage = "Use 3–30 letters, numbers, underscores or hyphens.";
+export const adminUsernameSchema = z.string().regex(/^[A-Za-z0-9_-]{3,30}$/, adminUsernameMessage);
 export const balanceSchema = z.object({
   currency: z.string(),
   available: z.number(),

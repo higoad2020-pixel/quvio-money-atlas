@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { adminUserDetailsSchema, formatBalance, userDirectoryInput } from "@/lib/admin-users";
+import { adminUserDetailsSchema, adminUsernamePattern, adminUsernameSchema, formatBalance, userDirectoryInput } from "@/lib/admin-users";
 
 describe("All Users administration", () => {
+  it.each(["abc", "Quvio_User-2026", "a".repeat(30), "___", "---"])("accepts valid username %s in browser and server validation", (username) => {
+    expect(new RegExp(`^(?:${adminUsernamePattern})$`, "v").test(username)).toBe(true);
+    expect(adminUsernameSchema.safeParse(username).success).toBe(true);
+  });
+  it.each(["", "ab", "a".repeat(31), "two words", " user", "user ", "user.name", "user@email", "<script>", "José", "user/one", "user\\one", "user\n"])("rejects invalid username %j in browser and server validation", (username) => {
+    expect(new RegExp(`^(?:${adminUsernamePattern})$`, "v").test(username)).toBe(false);
+    expect(adminUsernameSchema.safeParse(username).success).toBe(false);
+  });
   it("supports only real account statuses and bounded directory inputs", () => {
     expect(
       userDirectoryInput({ page: -1, q: "x".repeat(101), status: "deleted", sort: "unsafe" }),

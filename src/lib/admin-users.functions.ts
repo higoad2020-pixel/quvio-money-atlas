@@ -6,6 +6,7 @@ import {
   accountStatusSchema,
   adminUserDetailsSchema,
   adminUserDirectorySchema,
+  adminUsernameSchema,
 } from "./admin-users";
 
 const directoryInputSchema = z.object({
@@ -47,9 +48,7 @@ export const updateAdminUsername = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
     userIdSchema.extend({
-      username: z
-        .string()
-        .regex(/^[A-Za-z0-9_-]{3,30}$/, "Use 3–30 letters, numbers, underscores or hyphens."),
+      username: adminUsernameSchema,
     }),
   )
   .handler(async ({ context, data }) => {

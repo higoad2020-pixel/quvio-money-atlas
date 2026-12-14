@@ -11,7 +11,14 @@ import {
   deleteAdminAccount,
   updateAdminUsername,
 } from "@/lib/admin-users.functions";
-import { formatBalance, userDirectoryInput, type adminUserDetailsSchema } from "@/lib/admin-users";
+import {
+  adminUsernameMessage,
+  adminUsernamePattern,
+  adminUsernameSchema,
+  formatBalance,
+  userDirectoryInput,
+  type adminUserDetailsSchema,
+} from "@/lib/admin-users";
 import type { z } from "zod";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
@@ -41,7 +48,7 @@ function UserRecords({ canManage }: { canManage: boolean }) {
   const { data } = useSuspenseQuery(adminUsersOptions(search));
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const detailsQuery = useQuery({
     ...adminUserDetailsOptions(selectedId ?? "00000000-0000-0000-0000-000000000000"),
@@ -84,7 +91,7 @@ function UserRecords({ canManage }: { canManage: boolean }) {
     onError: (error) => toast.error(error.message),
   });
   const openDetails = (id: string) => {
-    setUsername("");
+    setUsername(null);
     setSelectedId(id);
   };
   const busy = statusMutation.isPending || deleteMutation.isPending;
@@ -235,7 +242,12 @@ function UserRecords({ canManage }: { canManage: boolean }) {
               username={username}
               setUsername={setUsername}
               saving={usernameMutation.isPending}
-              onSave={() => usernameMutation.mutate({ userId: selected.id, username })}
+              onSave={() =>
+                usernameMutation.mutate({
+                  userId: selected.id,
+                  username: username ?? selected.username,
+                })
+              }
               onAction={setPendingAction}
             />
           )}
@@ -305,12 +317,13 @@ function AccountDetails({
 }: {
   account: UserDetails;
   canManage: boolean;
-  username: string;
+  username: string | null;
   setUsername: (value: string) => void;
   saving: boolean;
   onSave: () => void;
   onAction: (action: PendingAction) => void;
 }) {
+  const [usernameError, setUsernameError] = useState("");
   return (
     <div className="admin-account-details">
       <div className="admin-account-summary">
@@ -349,8 +362,15 @@ function AccountDetails({
         <section className="admin-detail-section">
           <h3>Permitted profile information</h3>
           <form
+            noValidate
             onSubmit={(event) => {
               event.preventDefault();
+              const result = adminUsernameSchema.safeParse(username ?? account.username);
+              if (!result.success) {
+                setUsernameError(adminUsernameMessage);
+                return;
+              }
+              setUsernameError("");
               onSave();
             }}
             className="admin-inline-form"
@@ -361,13 +381,27 @@ function AccountDetails({
               required
               minLength={3}
               maxLength={30}
-              pattern="[A-Za-z0-9_-]+"
-              value={username || account.username}
-              onChange={(event) => setUsername(event.target.value)}
+              pattern={adminUsernamePattern}
+              title={adminUsernameMessage}
+              aria-describedby="admin-username-hint"
+              aria-invalid={usernameError ? true : undefined}
+              value={username ?? account.username}
+              onChange={(event) => {
+                setUsername(event.target.value);
+                setUsernameError("");
+              }}
             />
             <button className="admin-primary" disabled={saving}>
               {saving ? "Saving…" : "Save username"}
             </button>
+            <p
+              id="admin-username-hint"
+              className={usernameError ? "admin-error" : "admin-muted"}
+              role={usernameError ? "alert" : undefined}
+              style={{ gridColumn: "1 / -1" }}
+            >
+              {usernameError || adminUsernameMessage}
+            </p>
           </form>
           <div className="admin-account-actions">
             <button
