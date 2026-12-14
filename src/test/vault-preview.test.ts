@@ -3,9 +3,9 @@ import { canActivateVault, vaultPlans, vaultPosition, vaultPreview } from "@/dat
 
 describe("User-supplied vault rules", () => {
   it.each([
-    ["starter", 100, 0.65, 9.75, 109.75],
-    ["pro", 2500, 28.75, 862.5, 3362.5],
-    ["institutional", 25000, 412.5, 24750, 49750],
+    ["starter", 20, 0.5, 4, 24],
+    ["pro", 20, 0.6, 9.6, 29.6],
+    ["institutional", 20, 0.6, 14.4, 34.4],
   ])("quotes the supplied %s plan at zero compounding", (id, amount, daily, profit, total) => {
     const plan = vaultPlans.find((item) => item.id === id)!;
     const preview = vaultPreview(plan, amount, 0);
@@ -29,8 +29,8 @@ describe("User-supplied vault rules", () => {
     const plan = vaultPlans[2];
     const start = new Date("2026-12-14T00:00:00Z");
     const position = vaultPosition(plan, 25000, start, 0, new Date("2027-03-01T00:00:00Z"));
-    expect(position.earned).toBeCloseTo(24750, 8);
-    expect(position.projected).toBeCloseTo(49750, 8);
+    expect(position.earned).toBeCloseTo(18000, 8);
+    expect(position.projected).toBeCloseTo(43000, 8);
     expect(position.progress).toBe(100);
     expect(position.nextAccrual).toBe(0);
   });

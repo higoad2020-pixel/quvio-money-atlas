@@ -25,32 +25,32 @@ describe("Vault activation flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Activate Starter Vault" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Paper bot active");
-    expect(screen.getByRole("status")).toHaveTextContent("15-day plan");
+    expect(screen.getByRole("status")).toHaveTextContent("8-day plan");
     expect(screen.getByRole("status")).toHaveTextContent("moves no funds");
   });
   it("updates only the selected vault's projection when its compound share changes", async () => {
     await renderInvestments();
     const starter = within(screen.getByRole("article", { name: "Starter Spot vault" }));
     const pro = within(screen.getByRole("article", { name: "Pro Convergence vault" }));
-    expect(starter.getByText("+$9.75")).toBeInTheDocument();
+    expect(starter.getByText("+$4.00")).toBeInTheDocument();
     fireEvent.change(starter.getByRole("slider"), { target: { value: "100" } });
-    expect(starter.getByText("+$10.21")).toBeInTheDocument();
-    expect(pro.getByText("+$862.50")).toBeInTheDocument();
+    expect(starter.getByText("+$4.37")).toBeInTheDocument();
+    expect(pro.getByText("+$9.60")).toBeInTheDocument();
   });
   it("rejects an amount below the selected tier's minimum", async () => {
     await renderInvestments();
-    fireEvent.change(screen.getByLabelText("Starter Spot deposit amount"), { target: { value: "99" } });
+    fireEvent.change(screen.getByLabelText("Starter Spot deposit amount"), { target: { value: "19" } });
     fireEvent.click(screen.getByRole("button", { name: "Activate Starter Vault" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Minimum deposit for Starter Spot is $100.00 USDT");
+    expect(screen.getByRole("alert")).toHaveTextContent("Minimum deposit for Starter Spot is $20.00 USDT");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
   it("uses the new tier for the position and supports stopping it", async () => {
     await renderInvestments();
     fireEvent.click(screen.getByRole("button", { name: "Activate Pro Vault" }));
     const card = within(screen.getByText("Your positions").closest("section")!);
-    expect(card.getByText("Day 1 of 30")).toBeInTheDocument();
-    expect(card.getByText("1.15%")).toBeInTheDocument();
-    expect(card.getByText("$3,362.50")).toBeInTheDocument();
+    expect(card.getByText("Day 1 of 16")).toBeInTheDocument();
+    expect(card.getByText("3.00%")).toBeInTheDocument();
+    expect(card.getByText("$29.60")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Stop demo bot" }));
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
     expect(card.getByText("No active investments")).toBeInTheDocument();

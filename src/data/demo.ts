@@ -348,13 +348,13 @@ export const referralLevels: ReferralLevel[] = [
 
 // User-supplied illustrative vault plans; not connected products or verified returns.
 export const vaultPlans = [
-  { id: "starter", name: "Starter Spot", number: "01", days: 15, rate: 0.65, minimum: 100, step: 10,
+  { id: "starter", name: "Starter Spot", number: "01", days: 8, rate: 2.5, minimum: 20, step: 1,
     engine: "CEX Spot Engine", action: "Activate Starter Vault",
-    features: ["4-Venue CEX Ask→Bid Routing", "Live Scanner & 5m Terminal", "Full Principal Returned at Day 15"] },
-  { id: "pro", name: "Pro Convergence", number: "02", days: 30, rate: 1.15, minimum: 2500, step: 100,
+    features: ["4-Venue CEX Ask→Bid Routing", "Live Scanner & 5m Terminal", "Full Principal Returned at Day 8"] },
+  { id: "pro", name: "Pro Convergence", number: "02", days: 16, rate: 3, minimum: 20, step: 1,
     engine: "CEX↔DEX + Triangular", action: "Activate Pro Vault",
     features: ["All 6 Venues + 3-Leg Triangular Loops", "Priority Sub-18ms L2 Depth Routing", "Auto-Compounding & Zero-Fee Swap"] },
-  { id: "institutional", name: "Institutional Quant", number: "03", days: 60, rate: 1.65, minimum: 25000, step: 500,
+  { id: "institutional", name: "Institutional Quant", number: "03", days: 24, rate: 3, minimum: 20, step: 1,
     engine: "Full Multi-Strategy", action: "Activate Institutional",
     features: ["Spot + Triangular + Perp Funding Arb", "Dedicated Edge Proxy & VIP Fee Rebates", "Priority Instant Withdrawals & Concierge"] },
 ] as const;
