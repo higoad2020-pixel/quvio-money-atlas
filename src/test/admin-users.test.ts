@@ -3,7 +3,9 @@ import { adminUserDetailsSchema, formatBalance, userDirectoryInput } from "@/lib
 
 describe("All Users administration", () => {
   it("supports only real account statuses and bounded directory inputs", () => {
-    expect(userDirectoryInput({ page: -1, q: "x".repeat(101), status: "deleted", sort: "unsafe" })).toEqual({
+    expect(
+      userDirectoryInput({ page: -1, q: "x".repeat(101), status: "deleted", sort: "unsafe" }),
+    ).toEqual({
       page: 1,
       q: "x".repeat(100),
       status: "all",

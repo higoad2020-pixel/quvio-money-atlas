@@ -11,7 +11,12 @@ describe("Support administration", () => {
     expect(canManageSupport([])).toBe(false);
   });
   it("accepts only open, pending, answered and closed filters", () => {
-    expect(supportInput({ status: "deleted", page: -1 })).toEqual({ q: "", page: 1, status: "all" });
-    for (const status of ["open", "pending", "answered", "closed"]) expect(supportInput({ status }).status).toBe(status);
+    expect(supportInput({ status: "deleted", page: -1 })).toEqual({
+      q: "",
+      page: 1,
+      status: "all",
+    });
+    for (const status of ["open", "pending", "answered", "closed"])
+      expect(supportInput({ status }).status).toBe(status);
   });
 });

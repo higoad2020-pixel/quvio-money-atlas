@@ -2,7 +2,13 @@ import { z } from "zod";
 import { adminRoles, type AdminRole } from "./admin";
 
 export const depositStatusSchema = z.enum(["pending", "approved", "rejected"]);
-export const withdrawalStatusSchema = z.enum(["pending", "approved", "processing", "completed", "rejected"]);
+export const withdrawalStatusSchema = z.enum([
+  "pending",
+  "approved",
+  "processing",
+  "completed",
+  "rejected",
+]);
 export const transactionStatusSchema = z.enum(["pending", "completed", "rejected"]);
 export const transactionKindSchema = z.enum(["deposit", "withdrawal"]);
 const userFields = {
@@ -45,8 +51,14 @@ export const transactionRowSchema = z.object({
   created_at: z.string(),
 });
 export const depositListSchema = z.object({ total: z.number(), rows: z.array(depositRowSchema) });
-export const withdrawalListSchema = z.object({ total: z.number(), rows: z.array(withdrawalRowSchema) });
-export const transactionListSchema = z.object({ total: z.number(), rows: z.array(transactionRowSchema) });
+export const withdrawalListSchema = z.object({
+  total: z.number(),
+  rows: z.array(withdrawalRowSchema),
+});
+export const transactionListSchema = z.object({
+  total: z.number(),
+  rows: z.array(transactionRowSchema),
+});
 export type FinancialRow = z.infer<typeof depositRowSchema> | z.infer<typeof withdrawalRowSchema>;
 export type FinancialList = { total: number; rows: FinancialRow[] };
 export const financialSearchSchema = z.object({
@@ -61,7 +73,11 @@ export const transactionSearchSchema = financialSearchSchema.extend({
   min: z.string().optional(),
   max: z.string().optional(),
 });
-export function financialInput(search: { q?: string | undefined; page?: number | undefined; status?: string | undefined }) {
+export function financialInput(search: {
+  q?: string | undefined;
+  page?: number | undefined;
+  status?: string | undefined;
+}) {
   return {
     q: (search.q ?? "").slice(0, 100),
     page: Math.max(1, Math.min(100000, Math.trunc(search.page ?? 1) || 1)),
@@ -88,8 +104,12 @@ export function transactionInput(search: {
 }) {
   const minimum = validAmount(search.min);
   const maximum = validAmount(search.max);
-  const kind: "all" | "deposit" | "withdrawal" = search.kind === "deposit" || search.kind === "withdrawal" ? search.kind : "all";
-  const status: "all" | "pending" | "completed" | "rejected" = search.status === "pending" || search.status === "completed" || search.status === "rejected" ? search.status : "all";
+  const kind: "all" | "deposit" | "withdrawal" =
+    search.kind === "deposit" || search.kind === "withdrawal" ? search.kind : "all";
+  const status: "all" | "pending" | "completed" | "rejected" =
+    search.status === "pending" || search.status === "completed" || search.status === "rejected"
+      ? search.status
+      : "all";
   return {
     ...financialInput(search),
     kind,
@@ -101,12 +121,45 @@ export function transactionInput(search: {
   };
 }
 export function canManageFinance(roles: readonly AdminRole[]) {
-  return roles.some((role) => role === "super_admin" || role === "admin" || role === "finance_manager");
+  return roles.some(
+    (role) => role === "super_admin" || role === "admin" || role === "finance_manager",
+  );
 }
 export function transactionCsv(rows: z.infer<typeof transactionRowSchema>[]) {
-  const escape = (value: string | number | null) => `"${String(value ?? "").replaceAll('"', '""')}"`;
-  const header = ["Transaction ID", "User ID", "Username", "Email", "Type", "Direction", "Amount", "Currency", "Status", "Reference ID", "Reference", "Created at"];
-  const lines = rows.map((row) => [row.id, row.user_id, row.username, row.email, row.kind, row.direction, row.amount, row.currency, row.status, row.reference_id, row.reference_label, row.created_at].map(escape).join(","));
+  const escape = (value: string | number | null) =>
+    `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const header = [
+    "Transaction ID",
+    "User ID",
+    "Username",
+    "Email",
+    "Type",
+    "Direction",
+    "Amount",
+    "Currency",
+    "Status",
+    "Reference ID",
+    "Reference",
+    "Created at",
+  ];
+  const lines = rows.map((row) =>
+    [
+      row.id,
+      row.user_id,
+      row.username,
+      row.email,
+      row.kind,
+      row.direction,
+      row.amount,
+      row.currency,
+      row.status,
+      row.reference_id,
+      row.reference_label,
+      row.created_at,
+    ]
+      .map(escape)
+      .join(","),
+  );
   return [header.map(escape).join(","), ...lines].join("\r\n");
 }
 export { adminRoles };

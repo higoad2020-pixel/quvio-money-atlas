@@ -43,6 +43,13 @@
       "when": 1797221576485,
       "tag": "0005_admin_support_tickets",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797222088564,
+      "tag": "0006_preserve_deleted_account_admin_history",
+      "breakpoints": true
     }
   ]
 }

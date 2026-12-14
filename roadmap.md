@@ -161,15 +161,15 @@
 - [x] Add server-verified roles, access rules, audit log and manual first-admin setup.
 - [x] Add separate admin navigation, dashboard, users/staff lists and clearly empty future modules.
 - [x] Verify routes, access denial, desktop/mobile, tests, lint and production build. New admin lint passes; full-project lint retains older formatting/hook issues outside this scope.
-- [ ] First administrator assignment. Blocked: requires the owner's chosen account and manual privileged setup.
+- [x] Grant the owner's approved first super-administrator role to higoad2020@gmail.com.
 - [x] Prepare manual bootstrap instructions specifically for higoad2020@gmail.com, without automatic promotion.
 
-- [ ] Verify actual owner password login after signup and manual assignment. Blocked: owner account does not exist; temporary account password preparation was refused.
+- [ ] Verify actual owner password login. Blocked: the owner's password is unavailable and was not tested.
 
 # Administration four functional modules
-- [ ] Complete All Users with real status, profile, balance and history records plus secure account actions.
-- [ ] Complete Deposits, Withdrawals and Transactions with atomic review workflows and CSV export.
-- [ ] Complete Referrals using only actual referral relationships and commission records.
-- [ ] Complete Support Tickets with persistent admin/customer conversations.
-- [ ] Verify permissions, duplicate-action protection, persistence, CSV export and desktop/mobile layouts.
-- [ ] Real payment-provider submissions and confirmations. Blocked: no provider is connected; modules must start empty and never infer payment.
+- [x] Complete All Users with real status, profile, balance and history records plus secure account actions.
+- [x] Complete Deposits, Withdrawals and Transactions with atomic review workflows and CSV export.
+- [x] Complete Referrals using only actual referral relationships and commission records.
+- [x] Complete Support Tickets with persistent admin/customer conversations.
+- [x] Verify permissions, duplicate-action protection, persistence, CSV export and desktop/mobile layouts.
+- [ ] Real payment-provider submissions and confirmations. Blocked: no provider is connected; modules remain empty until genuine records arrive and never infer payment.

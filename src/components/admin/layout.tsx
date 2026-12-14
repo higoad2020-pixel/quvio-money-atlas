@@ -134,7 +134,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         <main className="admin-main">{children}</main>
         <footer className="admin-footer">
           <span>Quvio administration</span>
-          <span>Phase 1 · Read-only foundation</span>
+          <span>Live record administration</span>
         </footer>
       </div>
       <Dialog open={logout} onOpenChange={setLogout}>

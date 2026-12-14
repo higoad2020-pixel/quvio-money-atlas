@@ -3,11 +3,19 @@ import { getAdminAudit, getAdminDashboard, getAdminDirectory } from "./admin.fun
 import { directoryInput } from "./admin";
 import { getAdminUserDetails, getAdminUsers } from "./admin-users.functions";
 import { userDirectoryInput } from "./admin-users";
-import { getAdminDeposits, getAdminTransactions, getAdminWithdrawals } from "./admin-finance.functions";
+import {
+  getAdminDeposits,
+  getAdminTransactions,
+  getAdminWithdrawals,
+} from "./admin-finance.functions";
 import { financialInput, transactionInput, type FinancialList } from "./admin-finance";
 import { getAdminReferrals, getAdminReferralStats } from "./admin-referrals.functions";
 import { referralInput } from "./admin-referrals";
-import { getAdminSupportAssignees, getAdminSupportConversation, getAdminSupportTickets } from "./admin-support.functions";
+import {
+  getAdminSupportAssignees,
+  getAdminSupportConversation,
+  getAdminSupportTickets,
+} from "./admin-support.functions";
 import { supportInput } from "./support";
 export const adminDashboardOptions = () =>
   queryOptions({
@@ -45,25 +53,71 @@ export const adminUserDetailsOptions = (userId: string) =>
     staleTime: 0,
   });
 export const adminDepositsOptions = (search: ReturnType<typeof financialInput>) =>
-  queryOptions({ queryKey: ["admin", "deposits", search], queryFn: () => getAdminDeposits({ data: search }), retry: false, staleTime: 0 });
+  queryOptions({
+    queryKey: ["admin", "deposits", search],
+    queryFn: () => getAdminDeposits({ data: search }),
+    retry: false,
+    staleTime: 0,
+  });
 export const adminWithdrawalsOptions = (search: ReturnType<typeof financialInput>) =>
-  queryOptions({ queryKey: ["admin", "withdrawals", search], queryFn: () => getAdminWithdrawals({ data: search }), retry: false, staleTime: 0 });
+  queryOptions({
+    queryKey: ["admin", "withdrawals", search],
+    queryFn: () => getAdminWithdrawals({ data: search }),
+    retry: false,
+    staleTime: 0,
+  });
 export const adminTransactionsOptions = (search: ReturnType<typeof transactionInput>) =>
-  queryOptions({ queryKey: ["admin", "transactions", search], queryFn: () => getAdminTransactions({ data: search }), retry: false, staleTime: 0 });
-export const adminFinancialOptions = (kind: "deposits" | "withdrawals", search: ReturnType<typeof financialInput>) =>
+  queryOptions({
+    queryKey: ["admin", "transactions", search],
+    queryFn: () => getAdminTransactions({ data: search }),
+    retry: false,
+    staleTime: 0,
+  });
+export const adminFinancialOptions = (
+  kind: "deposits" | "withdrawals",
+  search: ReturnType<typeof financialInput>,
+) =>
   queryOptions<FinancialList>({
     queryKey: ["admin", kind, search],
-    queryFn: async () => kind === "deposits" ? getAdminDeposits({ data: search }) : getAdminWithdrawals({ data: search }),
+    queryFn: async () =>
+      kind === "deposits"
+        ? getAdminDeposits({ data: search })
+        : getAdminWithdrawals({ data: search }),
     retry: false,
     staleTime: 0,
   });
 export const adminReferralsOptions = (search: ReturnType<typeof referralInput>) =>
-  queryOptions({ queryKey: ["admin", "referrals", search], queryFn: () => getAdminReferrals({ data: search }), retry: false, staleTime: 0 });
+  queryOptions({
+    queryKey: ["admin", "referrals", search],
+    queryFn: () => getAdminReferrals({ data: search }),
+    retry: false,
+    staleTime: 0,
+  });
 export const adminReferralStatsOptions = () =>
-  queryOptions({ queryKey: ["admin", "referral-stats"], queryFn: () => getAdminReferralStats(), retry: false, staleTime: 0 });
+  queryOptions({
+    queryKey: ["admin", "referral-stats"],
+    queryFn: () => getAdminReferralStats(),
+    retry: false,
+    staleTime: 0,
+  });
 export const adminSupportTicketsOptions = (search: ReturnType<typeof supportInput>) =>
-  queryOptions({ queryKey: ["admin", "support", search], queryFn: () => getAdminSupportTickets({ data: search }), retry: false, staleTime: 0 });
+  queryOptions({
+    queryKey: ["admin", "support", search],
+    queryFn: () => getAdminSupportTickets({ data: search }),
+    retry: false,
+    staleTime: 0,
+  });
 export const adminSupportConversationOptions = (ticketId: string) =>
-  queryOptions({ queryKey: ["admin", "support-conversation", ticketId], queryFn: () => getAdminSupportConversation({ data: { ticketId } }), retry: false, staleTime: 0 });
+  queryOptions({
+    queryKey: ["admin", "support-conversation", ticketId],
+    queryFn: () => getAdminSupportConversation({ data: { ticketId } }),
+    retry: false,
+    staleTime: 0,
+  });
 export const adminSupportAssigneesOptions = () =>
-  queryOptions({ queryKey: ["admin", "support-assignees"], queryFn: () => getAdminSupportAssignees(), retry: false, staleTime: 0 });
+  queryOptions({
+    queryKey: ["admin", "support-assignees"],
+    queryFn: () => getAdminSupportAssignees(),
+    retry: false,
+    staleTime: 0,
+  });

@@ -71,3 +71,4 @@ use the editor.
 - Read live admin data through bearer-authenticated server functions and role-checked RPCs, never investor fixtures.
 - Keep roles in protected user_roles and bootstrap manually, preventing self-promotion.
 - Keep admin Query options in src/lib/admin.queries.ts and filters in URL state, preserving loader caching and refreshed views.
+- Keep the four functional admin modules on role-checked live records and atomic ledger functions; investor fixtures never create them, and customer support uses persistent owner-only conversations.

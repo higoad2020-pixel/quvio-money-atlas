@@ -8,7 +8,10 @@ export const Route = createFileRoute("/_admin/admin_/support")({
   validateSearch: supportSearchSchema,
   loaderDeps: ({ search }) => supportInput(search),
   head: () => adminHead("Support Tickets"),
-  loader: ({ context, deps }) => canManageSupport(context.adminAccess.roles) ? context.queryClient.ensureQueryData(adminSupportTicketsOptions(deps)) : undefined,
+  loader: ({ context, deps }) =>
+    canManageSupport(context.adminAccess.roles)
+      ? context.queryClient.ensureQueryData(adminSupportTicketsOptions(deps))
+      : undefined,
   pendingComponent: AdminPending,
   errorComponent: AdminError,
   notFoundComponent: AdminNotFound,

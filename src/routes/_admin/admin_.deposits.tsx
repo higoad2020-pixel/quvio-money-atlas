@@ -8,7 +8,10 @@ export const Route = createFileRoute("/_admin/admin_/deposits")({
   validateSearch: financialSearchSchema,
   loaderDeps: ({ search }) => financialInput(search),
   head: () => adminHead("Deposits"),
-  loader: ({ context, deps }) => canManageFinance(context.adminAccess.roles) ? context.queryClient.ensureQueryData(adminDepositsOptions(deps)) : undefined,
+  loader: ({ context, deps }) =>
+    canManageFinance(context.adminAccess.roles)
+      ? context.queryClient.ensureQueryData(adminDepositsOptions(deps))
+      : undefined,
   pendingComponent: AdminPending,
   errorComponent: AdminError,
   notFoundComponent: AdminNotFound,

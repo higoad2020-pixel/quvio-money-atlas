@@ -454,7 +454,9 @@
 }
 .admin-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
+  white-space: normal;
   text-align: left;
 }
 .admin-table th {
