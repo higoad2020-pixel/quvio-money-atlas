@@ -33,7 +33,7 @@ use the editor.
 
 ## Dashboard architecture
 
-- Synchronize investment days input, slider, and preset cards through the term search parameter; derive preset labels, previews and review dialogs from the same user-confirmed linear daily-rate function, preserving full precision and never extrapolating beyond its range.
+- Render the supplied vault tiers in a dedicated dashboard module, with plans and projection helpers in src/data/demo.ts; use the selected tier for both estimates and paper positions so legacy duration formulas never affect vault figures.
 
 - Keep the reference-inspired Investments presentation in its own dashboard module; calculate previews only from user-supplied plans in src/data/demo.ts, with profit compounding driven solely by the user's own reinvest setting, leaving actual provider performance unavailable so estimates never imply executed returns.
 

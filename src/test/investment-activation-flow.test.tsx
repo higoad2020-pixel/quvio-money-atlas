@@ -19,78 +19,40 @@ async function renderInvestments() {
 
 afterEach(cleanup);
 
-describe("Activate Bot flow", () => {
-  it("activates the demo bot directly, without a review popup", async () => {
+describe("Vault activation flow", () => {
+  it("activates a paper vault directly without a review popup", async () => {
     await renderInvestments();
-
-    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
-    fireEvent.click(screen.getByRole("button", { name: "Activate Bot" }));
-
+    fireEvent.click(screen.getByRole("button", { name: "Activate Starter Vault" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Paper bot active");
-    expect(screen.getByRole("status")).toHaveTextContent("8-day plan");
+    expect(screen.getByRole("status")).toHaveTextContent("15-day plan");
+    expect(screen.getByRole("status")).toHaveTextContent("moves no funds");
   });
-
-  it("lists the investment amount first and labels profit as estimated", async () => {
+  it("updates only the selected vault's projection when its compound share changes", async () => {
     await renderInvestments();
-
-    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
-
-    const list = screen.getByText("Investment preview").closest("div")?.querySelector("dl");
-    expect(list).not.toBeNull();
-
-    const labels = [...(list?.querySelectorAll("dt") ?? [])].map((dt) => dt.textContent);
-    const values = [...(list?.querySelectorAll("dd") ?? [])].map((dd) => dd.textContent);
-
-    expect(labels.slice(0, 2)).toEqual(["Investment amount", "Deposit term"]);
-    expect(labels).toContain("Estimated total profit");
-    expect(labels).not.toContain("Total profit");
-    expect(values[0]).toBe("$100.00");
+    const starter = within(screen.getByRole("article", { name: "Starter Spot vault" }));
+    const pro = within(screen.getByRole("article", { name: "Pro Convergence vault" }));
+    expect(starter.getByText("+$9.75")).toBeInTheDocument();
+    fireEvent.change(starter.getByRole("slider"), { target: { value: "100" } });
+    expect(starter.getByText("+$10.21")).toBeInTheDocument();
+    expect(pro.getByText("+$862.50")).toBeInTheDocument();
   });
-
-  it("reinvests the chosen share of daily profit into the preview", async () => {
+  it("rejects an amount below the selected tier's minimum", async () => {
     await renderInvestments();
-
-    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
-
-    const slider = screen.getByRole("slider", { name: "Compound reinvest" });
-    expect((slider as HTMLInputElement).value).toBe("0");
-
-    const values = () => {
-      const list = screen.getByText("Investment preview").closest("div")?.querySelector("dl");
-      return [...(list?.querySelectorAll("dd") ?? [])].map((dd) => dd.textContent);
-    };
-
-    expect(values()[4]).toBe("$20.00");
-
-    fireEvent.change(slider, { target: { value: "100" } });
-
-    expect((slider as HTMLInputElement).value).toBe("100");
-    expect(values()[0]).toBe("$100.00");
-    expect(values()[4]).toBe("$21.84");
-  });
-
-  it("asks for a valid amount instead of activating", async () => {
-    await renderInvestments();
-
-    fireEvent.click(screen.getByRole("button", { name: "Activate Bot" }));
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.getByRole("alert")).toHaveTextContent("Enter an amount greater than $0");
+    fireEvent.change(screen.getByLabelText("Starter Spot deposit amount"), { target: { value: "99" } });
+    fireEvent.click(screen.getByRole("button", { name: "Activate Starter Vault" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Minimum deposit for Starter Spot is $100.00 USDT");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
-
-  it("shows the position card in Your positions after activation", async () => {
+  it("uses the new tier for the position and supports stopping it", async () => {
     await renderInvestments();
-
-    fireEvent.change(screen.getByLabelText("Amount (USD)"), { target: { value: "100" } });
-    fireEvent.click(screen.getByRole("button", { name: "Activate Bot" }));
-
+    fireEvent.click(screen.getByRole("button", { name: "Activate Pro Vault" }));
     const card = within(screen.getByText("Your positions").closest("section")!);
-    expect(card.getByText("Day 1 of 8")).toBeInTheDocument();
-    expect(card.getByText("7 days left · 13%")).toBeInTheDocument();
-    expect(card.getByText("$120.00")).toBeInTheDocument();
-    expect(card.queryByText("No active investments")).not.toBeInTheDocument();
+    expect(card.getByText("Day 1 of 30")).toBeInTheDocument();
+    expect(card.getByText("1.15%")).toBeInTheDocument();
+    expect(card.getByText("$3,362.50")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Stop demo bot" }));
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(card.getByText("No active investments")).toBeInTheDocument();
   });
-
 });

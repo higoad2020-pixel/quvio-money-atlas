@@ -345,3 +345,45 @@ export const referralLevels: ReferralLevel[] = [
   { level: 4, rate: "2%", source: "Team bonus", members: 0, earned: 0 },
   { level: 5, rate: "1%", source: "Team bonus", members: 0, earned: 0 },
 ];
+
+// User-supplied illustrative vault plans; not connected products or verified returns.
+export const vaultPlans = [
+  { id: "starter", name: "Starter Spot", number: "01", days: 15, rate: 0.65, minimum: 100, step: 10,
+    engine: "CEX Spot Engine", action: "Activate Starter Vault",
+    features: ["4-Venue CEX Ask→Bid Routing", "Live Scanner & 5m Terminal", "Full Principal Returned at Day 15"] },
+  { id: "pro", name: "Pro Convergence", number: "02", days: 30, rate: 1.15, minimum: 2500, step: 100,
+    engine: "CEX↔DEX + Triangular", action: "Activate Pro Vault",
+    features: ["All 6 Venues + 3-Leg Triangular Loops", "Priority Sub-18ms L2 Depth Routing", "Auto-Compounding & Zero-Fee Swap"] },
+  { id: "institutional", name: "Institutional Quant", number: "03", days: 60, rate: 1.65, minimum: 25000, step: 500,
+    engine: "Full Multi-Strategy", action: "Activate Institutional",
+    features: ["Spot + Triangular + Perp Funding Arb", "Dedicated Edge Proxy & VIP Fee Rebates", "Priority Instant Withdrawals & Concierge"] },
+] as const;
+export type VaultPlan = (typeof vaultPlans)[number];
+export function vaultPreview(plan: VaultPlan, amount: number, compound = 0, days: number = plan.days) {
+  const valid = Number.isFinite(amount) && amount > 0;
+  const principal = valid ? amount : 0;
+  const share = Number.isFinite(compound) ? Math.min(100, Math.max(0, compound)) / 100 : 0;
+  let balance = principal;
+  let profit = 0;
+  for (let day = 0; day < Math.min(plan.days, Math.max(0, Math.floor(days))); day += 1) {
+    const daily = balance * plan.rate / 100;
+    profit += daily;
+    balance += daily * share;
+  }
+  return { valid, profit, total: principal + profit, daily: profit / plan.days, balance };
+}
+export function canActivateVault(plan: VaultPlan, amount: number) {
+  return Number.isFinite(amount) && amount >= plan.minimum;
+}
+export function vaultPosition(plan: VaultPlan, amount: number, startedAt: Date, compound: number, now: Date) {
+  const completed = Math.min(plan.days, Math.max(0, Math.floor((now.getTime() - startedAt.getTime()) / DAY_MS)));
+  const day = Math.min(plan.days, completed + 1);
+  const accrued = vaultPreview(plan, amount, compound, completed);
+  return {
+    day, days: plan.days, daysLeft: plan.days - day, earned: accrued.profit,
+    projected: vaultPreview(plan, amount, compound).total,
+    nextAccrualAt: new Date(startedAt.getTime() + Math.min(plan.days, completed + 1) * DAY_MS),
+    nextAccrual: completed < plan.days ? accrued.balance * plan.rate / 100 : 0,
+    progress: day / plan.days * 100,
+  };
+}

@@ -132,3 +132,8 @@
 - [x] Remove DEMO BALANCE, the not-a-real-balance line, the four stat-card disclaimers, and the "Demo workspace · No real funds" footer line from every page.
 - [x] Rename "Illustrative portfolio" to "Current portfolio" and "Completed investments" to "Total profit".
 - [x] Verify the Overview page and footer in the browser and run the tests.
+
+# Three-tier vault replacement
+
+ [x] Replace the crossed-out investment workspace with the supplied three vault cards.
+ [x] Check tier estimates, minimum validation, paper activation, positions and desktop/phone layouts.
