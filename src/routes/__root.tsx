@@ -12,6 +12,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { Toaster } from "@/components/ui/sonner";
 import { AccountContext } from "@/components/auth/account-context";
 
 import appCss from "../styles.css?url";
@@ -157,12 +158,24 @@ function RootComponent() {
     }).catch(() => { if (active) setLoading(false); });
     return () => { active = false; subscription.unsubscribe(); };
   }, [router, queryClient]);
-  const publicPage = path === "/" || path === "/auth" || path === "/reset-password";
+  const publicPage =
+    path === "/" ||
+    path === "/auth" ||
+    path === "/reset-password" ||
+    path === "/admin" ||
+    path.startsWith("/admin/");
 
   return (
     <QueryClientProvider client={queryClient}>
       <AccountContext.Provider value={{ user, loading, recovery }}>
-        {publicPage ? <Outlet /> : <DashboardLayout><Outlet /></DashboardLayout>}
+        {publicPage ? (
+          <Outlet />
+        ) : (
+          <DashboardLayout>
+            <Outlet />
+          </DashboardLayout>
+        )}
+        <Toaster />
       </AccountContext.Provider>
     </QueryClientProvider>
   );

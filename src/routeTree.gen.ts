@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DepositRouteImport } from './routes/deposit'
 import { Route as EarningsRouteImport } from './routes/earnings'
@@ -23,10 +24,28 @@ import { Route as SupportRouteImport } from './routes/support'
 import { Route as SwapRouteImport } from './routes/swap'
 import { Route as TransactionsRouteImport } from './routes/transactions'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
+import { Route as AdminAdminRouteImport } from './routes/_admin/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminAdminAuditLogsRouteImport } from './routes/_admin/admin_.audit-logs'
+import { Route as AdminAdminDepositsRouteImport } from './routes/_admin/admin_.deposits'
+import { Route as AdminAdminInvestmentsRouteImport } from './routes/_admin/admin_.investments'
+import { Route as AdminAdminNotificationsRouteImport } from './routes/_admin/admin_.notifications'
+import { Route as AdminAdminPlansRouteImport } from './routes/_admin/admin_.plans'
+import { Route as AdminAdminReferralsRouteImport } from './routes/_admin/admin_.referrals'
+import { Route as AdminAdminSettingsRouteImport } from './routes/_admin/admin_.settings'
+import { Route as AdminAdminStaffRouteImport } from './routes/_admin/admin_.staff'
+import { Route as AdminAdminSupportRouteImport } from './routes/_admin/admin_.support'
+import { Route as AdminAdminTransactionsRouteImport } from './routes/_admin/admin_.transactions'
+import { Route as AdminAdminUsersRouteImport } from './routes/_admin/admin_.users'
+import { Route as AdminAdminWithdrawalsRouteImport } from './routes/_admin/admin_.withdrawals'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -94,6 +113,76 @@ const WithdrawRoute = WithdrawRouteImport.update({
   path: '/withdraw',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAdminRoute = AdminAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAdminAuditLogsRoute = AdminAdminAuditLogsRouteImport.update({
+  id: '/admin_/audit-logs',
+  path: '/admin/audit-logs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminDepositsRoute = AdminAdminDepositsRouteImport.update({
+  id: '/admin_/deposits',
+  path: '/admin/deposits',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminInvestmentsRoute = AdminAdminInvestmentsRouteImport.update({
+  id: '/admin_/investments',
+  path: '/admin/investments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminNotificationsRoute = AdminAdminNotificationsRouteImport.update({
+  id: '/admin_/notifications',
+  path: '/admin/notifications',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminPlansRoute = AdminAdminPlansRouteImport.update({
+  id: '/admin_/plans',
+  path: '/admin/plans',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminReferralsRoute = AdminAdminReferralsRouteImport.update({
+  id: '/admin_/referrals',
+  path: '/admin/referrals',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminSettingsRoute = AdminAdminSettingsRouteImport.update({
+  id: '/admin_/settings',
+  path: '/admin/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminStaffRoute = AdminAdminStaffRouteImport.update({
+  id: '/admin_/staff',
+  path: '/admin/staff',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminSupportRoute = AdminAdminSupportRouteImport.update({
+  id: '/admin_/support',
+  path: '/admin/support',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminTransactionsRoute = AdminAdminTransactionsRouteImport.update({
+  id: '/admin_/transactions',
+  path: '/admin/transactions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminUsersRoute = AdminAdminUsersRouteImport.update({
+  id: '/admin_/users',
+  path: '/admin/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminWithdrawalsRoute = AdminAdminWithdrawalsRouteImport.update({
+  id: '/admin_/withdrawals',
+  path: '/admin/withdrawals',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +199,20 @@ export interface FileRoutesByFullPath {
   '/swap': typeof SwapRoute
   '/transactions': typeof TransactionsRoute
   '/withdraw': typeof WithdrawRoute
+  '/admin': typeof AdminAdminRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/audit-logs': typeof AdminAdminAuditLogsRoute
+  '/admin/deposits': typeof AdminAdminDepositsRoute
+  '/admin/investments': typeof AdminAdminInvestmentsRoute
+  '/admin/notifications': typeof AdminAdminNotificationsRoute
+  '/admin/plans': typeof AdminAdminPlansRoute
+  '/admin/referrals': typeof AdminAdminReferralsRoute
+  '/admin/settings': typeof AdminAdminSettingsRoute
+  '/admin/staff': typeof AdminAdminStaffRoute
+  '/admin/support': typeof AdminAdminSupportRoute
+  '/admin/transactions': typeof AdminAdminTransactionsRoute
+  '/admin/users': typeof AdminAdminUsersRoute
+  '/admin/withdrawals': typeof AdminAdminWithdrawalsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,10 +229,25 @@ export interface FileRoutesByTo {
   '/swap': typeof SwapRoute
   '/transactions': typeof TransactionsRoute
   '/withdraw': typeof WithdrawRoute
+  '/admin': typeof AdminAdminRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/audit-logs': typeof AdminAdminAuditLogsRoute
+  '/admin/deposits': typeof AdminAdminDepositsRoute
+  '/admin/investments': typeof AdminAdminInvestmentsRoute
+  '/admin/notifications': typeof AdminAdminNotificationsRoute
+  '/admin/plans': typeof AdminAdminPlansRoute
+  '/admin/referrals': typeof AdminAdminReferralsRoute
+  '/admin/settings': typeof AdminAdminSettingsRoute
+  '/admin/staff': typeof AdminAdminStaffRoute
+  '/admin/support': typeof AdminAdminSupportRoute
+  '/admin/transactions': typeof AdminAdminTransactionsRoute
+  '/admin/users': typeof AdminAdminUsersRoute
+  '/admin/withdrawals': typeof AdminAdminWithdrawalsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/deposit': typeof DepositRoute
   '/earnings': typeof EarningsRoute
@@ -143,6 +261,20 @@ export interface FileRoutesById {
   '/swap': typeof SwapRoute
   '/transactions': typeof TransactionsRoute
   '/withdraw': typeof WithdrawRoute
+  '/_admin/admin': typeof AdminAdminRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/_admin/admin_/audit-logs': typeof AdminAdminAuditLogsRoute
+  '/_admin/admin_/deposits': typeof AdminAdminDepositsRoute
+  '/_admin/admin_/investments': typeof AdminAdminInvestmentsRoute
+  '/_admin/admin_/notifications': typeof AdminAdminNotificationsRoute
+  '/_admin/admin_/plans': typeof AdminAdminPlansRoute
+  '/_admin/admin_/referrals': typeof AdminAdminReferralsRoute
+  '/_admin/admin_/settings': typeof AdminAdminSettingsRoute
+  '/_admin/admin_/staff': typeof AdminAdminStaffRoute
+  '/_admin/admin_/support': typeof AdminAdminSupportRoute
+  '/_admin/admin_/transactions': typeof AdminAdminTransactionsRoute
+  '/_admin/admin_/users': typeof AdminAdminUsersRoute
+  '/_admin/admin_/withdrawals': typeof AdminAdminWithdrawalsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +293,20 @@ export interface FileRouteTypes {
     | '/swap'
     | '/transactions'
     | '/withdraw'
+    | '/admin'
+    | '/admin/login'
+    | '/admin/audit-logs'
+    | '/admin/deposits'
+    | '/admin/investments'
+    | '/admin/notifications'
+    | '/admin/plans'
+    | '/admin/referrals'
+    | '/admin/settings'
+    | '/admin/staff'
+    | '/admin/support'
+    | '/admin/transactions'
+    | '/admin/users'
+    | '/admin/withdrawals'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,9 +323,24 @@ export interface FileRouteTypes {
     | '/swap'
     | '/transactions'
     | '/withdraw'
+    | '/admin'
+    | '/admin/login'
+    | '/admin/audit-logs'
+    | '/admin/deposits'
+    | '/admin/investments'
+    | '/admin/notifications'
+    | '/admin/plans'
+    | '/admin/referrals'
+    | '/admin/settings'
+    | '/admin/staff'
+    | '/admin/support'
+    | '/admin/transactions'
+    | '/admin/users'
+    | '/admin/withdrawals'
   id:
     | '__root__'
     | '/'
+    | '/_admin'
     | '/auth'
     | '/deposit'
     | '/earnings'
@@ -193,10 +354,25 @@ export interface FileRouteTypes {
     | '/swap'
     | '/transactions'
     | '/withdraw'
+    | '/_admin/admin'
+    | '/admin/login'
+    | '/_admin/admin_/audit-logs'
+    | '/_admin/admin_/deposits'
+    | '/_admin/admin_/investments'
+    | '/_admin/admin_/notifications'
+    | '/_admin/admin_/plans'
+    | '/_admin/admin_/referrals'
+    | '/_admin/admin_/settings'
+    | '/_admin/admin_/staff'
+    | '/_admin/admin_/support'
+    | '/_admin/admin_/transactions'
+    | '/_admin/admin_/users'
+    | '/_admin/admin_/withdrawals'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   DepositRoute: typeof DepositRoute
   EarningsRoute: typeof EarningsRoute
@@ -210,6 +386,7 @@ export interface RootRouteChildren {
   SwapRoute: typeof SwapRoute
   TransactionsRoute: typeof TransactionsRoute
   WithdrawRoute: typeof WithdrawRoute
+  AdminLoginRoute: typeof AdminLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -219,6 +396,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -312,11 +496,144 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WithdrawRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_admin/admin': {
+      id: '/_admin/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminAdminRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_admin/admin_/audit-logs': {
+      id: '/_admin/admin_/audit-logs'
+      path: '/admin/audit-logs'
+      fullPath: '/admin/audit-logs'
+      preLoaderRoute: typeof AdminAdminAuditLogsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/deposits': {
+      id: '/_admin/admin_/deposits'
+      path: '/admin/deposits'
+      fullPath: '/admin/deposits'
+      preLoaderRoute: typeof AdminAdminDepositsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/investments': {
+      id: '/_admin/admin_/investments'
+      path: '/admin/investments'
+      fullPath: '/admin/investments'
+      preLoaderRoute: typeof AdminAdminInvestmentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/notifications': {
+      id: '/_admin/admin_/notifications'
+      path: '/admin/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminAdminNotificationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/plans': {
+      id: '/_admin/admin_/plans'
+      path: '/admin/plans'
+      fullPath: '/admin/plans'
+      preLoaderRoute: typeof AdminAdminPlansRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/referrals': {
+      id: '/_admin/admin_/referrals'
+      path: '/admin/referrals'
+      fullPath: '/admin/referrals'
+      preLoaderRoute: typeof AdminAdminReferralsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/settings': {
+      id: '/_admin/admin_/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminAdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/staff': {
+      id: '/_admin/admin_/staff'
+      path: '/admin/staff'
+      fullPath: '/admin/staff'
+      preLoaderRoute: typeof AdminAdminStaffRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/support': {
+      id: '/_admin/admin_/support'
+      path: '/admin/support'
+      fullPath: '/admin/support'
+      preLoaderRoute: typeof AdminAdminSupportRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/transactions': {
+      id: '/_admin/admin_/transactions'
+      path: '/admin/transactions'
+      fullPath: '/admin/transactions'
+      preLoaderRoute: typeof AdminAdminTransactionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/users': {
+      id: '/_admin/admin_/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminAdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin_/withdrawals': {
+      id: '/_admin/admin_/withdrawals'
+      path: '/admin/withdrawals'
+      fullPath: '/admin/withdrawals'
+      preLoaderRoute: typeof AdminAdminWithdrawalsRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAdminRoute: typeof AdminAdminRoute
+  AdminAdminAuditLogsRoute: typeof AdminAdminAuditLogsRoute
+  AdminAdminDepositsRoute: typeof AdminAdminDepositsRoute
+  AdminAdminInvestmentsRoute: typeof AdminAdminInvestmentsRoute
+  AdminAdminNotificationsRoute: typeof AdminAdminNotificationsRoute
+  AdminAdminPlansRoute: typeof AdminAdminPlansRoute
+  AdminAdminReferralsRoute: typeof AdminAdminReferralsRoute
+  AdminAdminSettingsRoute: typeof AdminAdminSettingsRoute
+  AdminAdminStaffRoute: typeof AdminAdminStaffRoute
+  AdminAdminSupportRoute: typeof AdminAdminSupportRoute
+  AdminAdminTransactionsRoute: typeof AdminAdminTransactionsRoute
+  AdminAdminUsersRoute: typeof AdminAdminUsersRoute
+  AdminAdminWithdrawalsRoute: typeof AdminAdminWithdrawalsRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminRoute: AdminAdminRoute,
+  AdminAdminAuditLogsRoute: AdminAdminAuditLogsRoute,
+  AdminAdminDepositsRoute: AdminAdminDepositsRoute,
+  AdminAdminInvestmentsRoute: AdminAdminInvestmentsRoute,
+  AdminAdminNotificationsRoute: AdminAdminNotificationsRoute,
+  AdminAdminPlansRoute: AdminAdminPlansRoute,
+  AdminAdminReferralsRoute: AdminAdminReferralsRoute,
+  AdminAdminSettingsRoute: AdminAdminSettingsRoute,
+  AdminAdminStaffRoute: AdminAdminStaffRoute,
+  AdminAdminSupportRoute: AdminAdminSupportRoute,
+  AdminAdminTransactionsRoute: AdminAdminTransactionsRoute,
+  AdminAdminUsersRoute: AdminAdminUsersRoute,
+  AdminAdminWithdrawalsRoute: AdminAdminWithdrawalsRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   DepositRoute: DepositRoute,
   EarningsRoute: EarningsRoute,
@@ -330,6 +647,7 @@ const rootRouteChildren: RootRouteChildren = {
   SwapRoute: SwapRoute,
   TransactionsRoute: TransactionsRoute,
   WithdrawRoute: WithdrawRoute,
+  AdminLoginRoute: AdminLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

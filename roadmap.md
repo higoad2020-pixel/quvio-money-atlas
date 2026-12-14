@@ -155,3 +155,13 @@
 - [x] Verify homepage desktop/phone layouts, account handling and profile access rules.
 
 - [x] Turn off email confirmation and verify immediate sign-up access.
+
+# Administration Phase 1
+- [x] Audit existing architecture and live sources; preserve investor workflows.
+- [x] Add server-verified roles, access rules, audit log and manual first-admin setup.
+- [x] Add separate admin navigation, dashboard, users/staff lists and clearly empty future modules.
+- [x] Verify routes, access denial, desktop/mobile, tests, lint and production build. New admin lint passes; full-project lint retains older formatting/hook issues outside this scope.
+- [ ] First administrator assignment. Blocked: requires the owner's chosen account and manual privileged setup.
+- [x] Prepare manual bootstrap instructions specifically for higoad2020@gmail.com, without automatic promotion.
+
+- [ ] Verify actual owner password login after signup and manual assignment. Blocked: owner account does not exist; temporary account password preparation was refused.

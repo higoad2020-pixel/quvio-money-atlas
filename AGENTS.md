@@ -42,7 +42,7 @@ use the editor.
 - Keep the reference-inspired Investments presentation in its own dashboard module; calculate previews only from user-supplied plans in src/data/demo.ts, with profit compounding driven solely by the user's own reinvest setting, leaving actual provider performance unavailable so estimates never imply executed returns.
 
 - Share Deposit and Withdraw payment cards in `src/components/dashboard/payment-methods.tsx`, because both pages must retain identical options, uploaded logos, and selection styling.
-- Keep the existing TanStack file router and demo-only financial logic; Lovable Cloud handles real accounts only, because sign-in must not imply real financial services.
+- Keep the existing TanStack file router and demo-only financial logic; Lovable Cloud handles real accounts and administration records, while financial workflows remain demos because sign-in must not imply real financial services.
 - Keep all illustrative financial fixtures in src/data/demo.ts, because demo values must never be confused with production records.
 - Share dashboard layout and presentation in src/components/dashboard; use individual route files for each page, because all navigation must be directly addressable.
 - Store filters and tab state in validated URL search parameters, because shared and refreshed links must preserve views.
@@ -65,3 +65,9 @@ use the editor.
 - Serve the public homepage at / and the preserved demo Overview at /overview, because marketing and dashboard must retain separate layouts.
 - Use one root auth-state subscriber and owner-only profiles for usernames; treat sign-up as signed in only when Cloud returns a session, respecting the chosen confirmation setting.
 - Keep the isolated homepage in native viewport coordinates rather than body zoom, because scaled iframe controls misalign their click targets.
+
+## Administration architecture
+- Isolate admin presentation and its client-only role gate from investor routes, preserving existing workflows.
+- Read live admin data through bearer-authenticated server functions and role-checked RPCs, never investor fixtures.
+- Keep roles in protected user_roles and bootstrap manually, preventing self-promotion.
+- Keep admin Query options in src/lib/admin.queries.ts and filters in URL state, preserving loader caching and refreshed views.
