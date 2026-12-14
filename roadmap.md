@@ -150,6 +150,8 @@
 
 # Homepage and accounts
 
-- [ ] Make the uploaded page the public homepage and preserve the dashboard at Overview.
-- [ ] Enable real sign-up, login, sign-out and email password recovery with stored usernames.
-- [ ] Verify homepage desktop/phone layouts, account handling and profile access rules.
+- [x] Make the uploaded page the public homepage and preserve the dashboard at Overview.
+- [x] Enable real sign-up, login, sign-out and email password recovery with stored usernames.
+- [x] Verify homepage desktop/phone layouts, account handling and profile access rules.
+
+- [x] Turn off email confirmation and verify immediate sign-up access.

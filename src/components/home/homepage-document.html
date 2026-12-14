@@ -1095,8 +1095,8 @@
               <div class="my-5">
                 <div class="flex items-center justify-between font-mono text-[10px] text-neutral-500 mb-2">
                   <span>DAY 1</span>
-                  <span id="calcCurveMeta" class="text-emerald-400">COMPOUNDING CURVE · 90 DAYS</span>
-                  <span id="calcEndDayLabel">DAY 90</span>
+                  <span id="calcCurveMeta" class="text-emerald-400">LINEAR CURVE · 8 DAYS</span>
+                  <span id="calcEndDayLabel">DAY 8</span>
                 </div>
                 <div class="w-full h-36 rounded-xl bg-[#070707] border border-[#1f1f1f] p-2">
                   <svg id="calcCurveSvg" viewBox="0 0 420 120" class="w-full h-full overflow-visible" preserveAspectRatio="none">
@@ -1153,7 +1153,7 @@
             <div class="rounded-xl bg-black border border-[#202020] p-5">
               <div class="font-mono text-xs text-emerald-400 font-bold mb-2">STEP 02</div>
               <div class="text-sm sm:text-base font-bold text-white">Fund with USDT, BNB, or TRX</div>
-              <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Deposit starting from $100 via TRC20 or BEP20 rails and optionally swap assets inside your account with zero friction.</p>
+              <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Deposit starting from $20 via TRC20 or BEP20 rails and optionally swap assets inside your account with zero friction.</p>
             </div>
             <div class="rounded-xl bg-black border border-[#202020] p-5">
               <div class="font-mono text-xs text-emerald-400 font-bold mb-2">STEP 03</div>
@@ -1463,7 +1463,7 @@
               <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-black border border-[#222222] font-mono text-[10px] text-emerald-400 mb-4">
                 /referrals · team-members
               </div>
-              <h3 class="text-lg sm:text-xl font-bold text-white">3-Tier Partner &amp; Team Rewards</h3>
+              <h3 class="text-lg sm:text-xl font-bold text-white">5-Level Partner &amp; Team Rewards</h3>
               <p class="text-sm text-neutral-400 leading-relaxed mt-2">
                 Share your personal invite link and earn transparent overrides across three network levels, tracked live inside your Team Members ledger.
               </p>
@@ -1572,7 +1572,7 @@
                 <span class="faq-sym font-mono text-emerald-400 text-lg shrink-0">+</span>
               </button>
               <div class="faq-body hidden px-5 pb-4 pt-3 border-t border-[#181818] text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                Starter Spot Vaults begin at <strong class="text-neutral-200">$100 USDT</strong> for a 15-day cycle, Pro Convergence begins at $2,500, and Institutional Quant Pools begin at $25,000.
+                All three paper vault plans start at <strong class="text-neutral-200">$20 USD</strong>: Starter Spot for 8 days, Pro Convergence for 16 days, and Institutional Quant for 24 days.
               </div>
             </div>
           </div>
@@ -2129,7 +2129,7 @@
                         <!-- Status -->
                         <div class="md:col-span-2 flex items-center justify-end">
                           <span class="text-[11px] ${pos ? 'text-emerald-400' : 'text-neutral-500'}">
-                            ${pos ? '● Executable Gap' : '● Monitoring'}
+                            ${pos ? '● Observed Gap' : '● Monitoring'}
                           </span>
                         </div>
                       </div>
@@ -2193,6 +2193,7 @@
         document.querySelectorAll('[data-open-auth]').forEach((b) => {
           b.addEventListener('click', () => openAuth(b.dataset.openAuth));
         });
+        if (__QUVIO_SIGNED_IN__) document.querySelectorAll('[data-open-auth]').forEach(b => { b.textContent = 'Open dashboard →'; });
         // =====================================================================
         // F2. AI ARBITRAGE YIELD CALCULATOR ENGINE
         // =====================================================================
@@ -2431,6 +2432,8 @@
         });
 
         let homePaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("pauseHomepage").textContent = homePaused ? "Resume live updates" : "Pause live updates";
+        document.body.classList.toggle("home-paused", homePaused);
         document.getElementById("pauseHomepage").addEventListener("click", (e) => { homePaused = !homePaused; e.target.textContent = homePaused ? "Resume live updates" : "Pause live updates"; document.body.classList.toggle("home-paused", homePaused); if (!homePaused) { syncLiveFeeds(); requestAnimationFrame(tickFlowPulses); } });
         // Animate traveling signal dots along top & bottom paths
         const flowPulsesGroup = document.getElementById('flowPulsesGroup');

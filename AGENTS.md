@@ -63,4 +63,5 @@ use the editor.
 
 - Keep the uploaded public homepage in a script-only sandbox with precompiled local styles and source-checked navigation messages; credentials stay in native account forms.
 - Serve the public homepage at / and the preserved demo Overview at /overview, because marketing and dashboard must retain separate layouts.
-- Use one root auth-state subscriber and owner-only profiles for usernames; confirmation must finish before treating a sign-up as signed in.
+- Use one root auth-state subscriber and owner-only profiles for usernames; treat sign-up as signed in only when Cloud returns a session, respecting the chosen confirmation setting.
+- Keep the isolated homepage in native viewport coordinates rather than body zoom, because scaled iframe controls misalign their click targets.

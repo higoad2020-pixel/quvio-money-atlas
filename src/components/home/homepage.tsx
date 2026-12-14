@@ -20,5 +20,5 @@ export function HomePage() {
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [navigate, user]);
-  return <iframe ref={frame} title="Quvio homepage" data-testid={hydrated ? "home-ready" : "home-loading"} srcDoc={homepageDocument} sandbox="allow-scripts" className="quvio-home-frame" />;
+  return <iframe ref={frame} title="Quvio homepage" data-testid={hydrated ? "home-ready" : "home-loading"} srcDoc={homepageDocument.replace("__QUVIO_SIGNED_IN__", String(!!user))} sandbox="allow-scripts" className="quvio-home-frame" />;
 }
