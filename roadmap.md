@@ -184,3 +184,8 @@
 - [ ] Save authorized, auditable adjustments: Bonus credits and Penalty debits stored available balances.
 - [x] Verify input validation and mobile/desktop forms using a temporary admin account (164 tests pass); forms verified before balance processing.
 - [ ] Verify saving, permissions and persistence after the owner chooses the balance effect.
+
+# Homepage layout redesign
+- [ ] Replace the compact homepage layout with a spacious editorial design in the existing dark-and-mint palette.
+- [ ] Preserve live feeds, strategy controls, vault estimates, calculator and account links.
+- [ ] Check desktop and phone layouts, navigation and key homepage interactions.

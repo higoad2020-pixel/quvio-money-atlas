@@ -1,0 +1,11 @@
+:root {
+  --home-background: oklch(0.11 0 0);
+  --home-surface: oklch(0.16 0 0);
+  --home-surface-raised: oklch(0.2 0 0);
+  --home-foreground: oklch(0.97 0 0);
+  --home-muted: oklch(0.69 0 0);
+  --home-subtle: oklch(0.56 0 0);
+  --home-primary: oklch(0.79 0.16 165);
+  --home-on-primary: oklch(0.17 0.025 165);
+  --home-border: oklch(1 0 0 / 12%);
+}

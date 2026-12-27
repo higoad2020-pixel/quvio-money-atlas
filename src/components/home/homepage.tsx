@@ -1,10 +1,14 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useHydrated } from "@tanstack/react-router";
 import documentSource from "./homepage-document.html?raw";
+import homepageTheme from "./homepage-theme.css?raw";
+import homepageRedesign from "./homepage-redesign.css?raw";
 import { vaultPlans } from "@/data/demo";
 import { useAccount } from "@/components/auth/account-context";
 
-const homepageDocument = documentSource.replace("__QUVIO_PLANS__", JSON.stringify(vaultPlans.map(p => ({ name: p.name.toUpperCase(), days: p.days, dailyRate: p.rate / 100 }))));
+const homepageDocument = documentSource
+  .replace("</head>", `<style>${homepageTheme}\n${homepageRedesign}</style></head>`)
+  .replace("__QUVIO_PLANS__", JSON.stringify(vaultPlans.map(p => ({ name: p.name.toUpperCase(), days: p.days, dailyRate: p.rate / 100 }))));
 
 export function HomePage() {
   const frame = useRef<HTMLIFrameElement>(null);
